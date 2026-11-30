@@ -4,10 +4,11 @@ import type { NavItem } from "@/types/nav"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
+import { BRAND_NAME } from "./brand"
 import { FEATURES } from "./features"
 
 export const SITE_INFO = {
-  name: USER.displayName,
+  name: BRAND_NAME,
   url: process.env.NEXT_PUBLIC_APP_URL || "https://example.com",
   ogImage: USER.ogImage,
   ogVideo: USER.ogVideo,

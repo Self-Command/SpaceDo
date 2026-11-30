@@ -214,7 +214,7 @@ export function SiteFooterCad() {
 
             <Field label="Approved by">
               <div className="flex h-full flex-col justify-end gap-2">
-                <BrandSignature />
+                <BrandSignature loop hold={2600} text="BY9700" />
                 <span className="border-t border-line pt-2 font-sans text-sm/none font-medium tracking-wide uppercase">
                   {USER.displayName}
                 </span>

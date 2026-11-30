@@ -8,20 +8,26 @@ import { useSound } from "@/hooks/soundcn/use-sound"
 import { useDrawProgress } from "@/hooks/use-draw-progress"
 
 /**
- * Handwritten "SpaceDo" that inks itself in the first time it is seen. The draw
- * is driven by requestAnimationFrame and stops at the end, so it never loops.
- * Clicking signs again and plays the pen scratch.
+ * Handwritten "SpaceDo". With `loop` it writes itself, holds, then starts over
+ * forever, which is how the footer uses it. Clicking signs again immediately
+ * and plays the pen scratch.
  */
 export function BrandSignature({
   className,
   interactive = true,
+  loop = false,
+  hold = 700,
+  text = "SpaceDo",
 }: {
   className?: string
   interactive?: boolean
+  loop?: boolean
+  hold?: number
+  text?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [run, setRun] = useState(0)
-  const { progress } = useDrawProgress(ref, { run })
+  const { progress } = useDrawProgress(ref, { run, loop, hold })
   const [play] = useSound(penScratchSound, { volume: 0.35 })
 
   const handleSignAgain = () => {
@@ -59,7 +65,7 @@ export function BrandSignature({
           className ?? "text-3xl/none"
         )}
       >
-        SpaceDo
+        {text}
       </span>
     </span>
   )

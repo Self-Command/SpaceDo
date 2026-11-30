@@ -4,13 +4,22 @@ import { useEffect, useState } from "react"
 import { useReducedMotion } from "motion/react"
 
 /**
- * Drives a one-shot left to right reveal. It starts when the element scrolls
- * into view, runs once with requestAnimationFrame, and stops at 1 — there is no
- * CSS animation to restart, so it cannot loop. Bump `run` to replay.
+ * Drives a left to right reveal with requestAnimationFrame.
+ *
+ * - `loop: false` draws once, when the element first scrolls into view, and
+ *   stops at 1.
+ * - `loop: true` draws, holds, then starts over from 0 forever.
+ *
+ * Bump `run` to restart either mode. Reduced motion skips the animation.
  */
 export function useDrawProgress(
   ref: React.RefObject<Element | null>,
-  { duration = 1400, run = 0 }: { duration?: number; run?: number } = {}
+  {
+    duration = 1400,
+    hold = 700,
+    loop = false,
+    run = 0,
+  }: { duration?: number; hold?: number; loop?: boolean; run?: number } = {}
 ) {
   const shouldReduceMotion = useReducedMotion()
   const [inView, setInView] = useState(false)
@@ -41,16 +50,25 @@ export function useDrawProgress(
 
     let frame = 0
     const startedAt = performance.now()
+    const cycle = duration + hold
 
     const tick = (now: number) => {
-      const next = Math.min(1, (now - startedAt) / duration)
+      const elapsed = now - startedAt
+
+      if (loop) {
+        setProgress(Math.min(1, (elapsed % cycle) / duration))
+        frame = requestAnimationFrame(tick)
+        return
+      }
+
+      const next = Math.min(1, elapsed / duration)
       setProgress(next)
       if (next < 1) frame = requestAnimationFrame(tick)
     }
 
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [inView, shouldReduceMotion, duration, run])
+  }, [inView, shouldReduceMotion, duration, hold, loop, run])
 
   return {
     progress: shouldReduceMotion ? 1 : progress,

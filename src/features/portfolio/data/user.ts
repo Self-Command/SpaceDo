@@ -1,9 +1,9 @@
 import type { User } from "@/features/portfolio/types/user"
 
 export const USER: User = {
-  firstName: "SpaceDo",
+  firstName: "BY9700",
   lastName: "",
-  displayName: "SpaceDo",
+  displayName: "BY9700",
   username: "hualuo9700",
   gender: "male",
   pronouns: "",

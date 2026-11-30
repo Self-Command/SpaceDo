@@ -1,4 +1,6 @@
-export const BRAND_NAME = "SpaceDo"
+import { BRAND_NAME } from "@/config/brand"
+
+export { BRAND_NAME }
 
 // A system stack, not the site webfont: the exported SVG string is pasted
 // outside the site, where the webfont is not available.

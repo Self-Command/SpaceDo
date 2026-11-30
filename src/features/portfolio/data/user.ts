@@ -13,7 +13,7 @@ export const USER: User = {
     "喜欢新奇，做些有趣的项目。",
     "把想法编译成能跑的东西。",
   ],
-  address: "上海，中国",
+  address: "中国四川",
   phoneNumberB64: "",
   emailB64: "aHVhbHVvOTcwMEBnbWFpbC5jb20=", // hualuo9700@gmail.com
   website: "https://example.com",

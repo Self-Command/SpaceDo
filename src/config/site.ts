@@ -38,7 +38,7 @@ export const SITE_OPEN_GRAPH = {
 
 export const LICENSE = {
   name: "MIT License",
-  url: "https://github.com/Self-Command/chanhdai.com/blob/main/LICENSE",
+  url: "https://github.com/Self-Command/SpaceDo/blob/main/LICENSE",
 }
 
 export const META_THEME_COLORS = {
@@ -73,9 +73,8 @@ export const MOBILE_NAV: NavItem<Route>[] = [
 
 export const X_HANDLE = SOCIAL.x.handle
 export const GITHUB_USERNAME = SOCIAL.github.handle
-export const SOURCE_CODE_GITHUB_REPO = "Self-Command/chanhdai.com"
-export const SOURCE_CODE_GITHUB_URL =
-  "https://github.com/Self-Command/chanhdai.com"
+export const SOURCE_CODE_GITHUB_REPO = "Self-Command/SpaceDo"
+export const SOURCE_CODE_GITHUB_URL = "https://github.com/Self-Command/SpaceDo"
 
 export const SPONSORSHIP_URL = "https://github.com/sponsors/Self-Command"
 

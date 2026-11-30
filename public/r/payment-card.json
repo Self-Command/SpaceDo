@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "payment-card",
   "title": "Payment Card",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Credit or debit card at ISO size, with embossed text and a flippable back.",
   "dependencies": [
     "motion"
@@ -15,7 +15,7 @@
       "target": "@components/payment-card.tsx"
     }
   ],
-  "docs": "https://example.com/components/payment-card",
+  "docs": "https://www.spacedo.org/components/payment-card",
   "categories": [
     "illustrations"
   ],

@@ -2,10 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "team-01",
   "title": "Team 01",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A team section with glowing cards.",
   "registryDependencies": [
-    "http://localhost:3000/r/glow-card-grid.json"
+    "https://www.spacedo.org/r/glow-card-grid.json"
   ],
   "files": [
     {

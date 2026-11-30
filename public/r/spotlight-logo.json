@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spotlight-logo",
   "title": "Spotlight Logo",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "SVG logo with a cursor-tracking gradient highlight and tactile press.",
   "dependencies": [
     "motion"
@@ -39,7 +39,7 @@
       "target": "@hooks/soundcn/use-sound.ts"
     }
   ],
-  "docs": "https://example.com/components/spotlight-logo",
+  "docs": "https://www.spacedo.org/components/spotlight-logo",
   "categories": [
     "effects"
   ],

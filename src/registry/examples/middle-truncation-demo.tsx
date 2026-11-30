@@ -15,7 +15,7 @@ export default function MiddleTruncationDemo() {
           <ExampleItem>
             <ExampleLabel>{`<MiddleTruncation>`}</ExampleLabel>
             <MiddleTruncation>
-              /Users/yourname/Code/example.com/src/components/ui/button.tsx
+              /Users/yourname/Code/spacedo.org/src/components/ui/button.tsx
             </MiddleTruncation>
           </ExampleItem>
 
@@ -29,7 +29,7 @@ export default function MiddleTruncationDemo() {
           <ExampleItem>
             <ExampleLabel>{`<MiddleTruncation minEnd={12}>`}</ExampleLabel>
             <MiddleTruncation minEnd={12}>
-              /Users/yourname/Code/example.com/node_modules/shadcn/package.json
+              /Users/yourname/Code/spacedo.org/node_modules/shadcn/package.json
             </MiddleTruncation>
           </ExampleItem>
 

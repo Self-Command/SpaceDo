@@ -1,4 +1,4 @@
-const ASSETS_URL = "https://assets.example.com"
+const ASSETS_URL = "https://assets.spacedo.org"
 
 // The craft feed tops out around 750px wide, so 2x that is plenty.
 export const MEDIA_MAX_WIDTH = 1600

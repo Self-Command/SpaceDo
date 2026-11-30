@@ -14,6 +14,6 @@ export const lib: Registry["items"] = [
       },
     ],
     categories: ["utilities"],
-    docs: "https://example.com/components/haptic",
+    docs: "https://www.spacedo.org/components/haptic",
   },
 ]

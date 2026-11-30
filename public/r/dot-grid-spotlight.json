@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dot-grid-spotlight",
   "title": "Dot Grid Spotlight",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Interactive dot grid with a cursor-tracking spotlight effect.",
   "files": [
     {
@@ -12,7 +12,7 @@
       "target": "@components/dot-grid-spotlight.tsx"
     }
   ],
-  "docs": "https://example.com/components/dot-grid-spotlight",
+  "docs": "https://www.spacedo.org/components/dot-grid-spotlight",
   "categories": [
     "effects"
   ],

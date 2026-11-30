@@ -9,7 +9,7 @@ import { styles } from "./styles/_registry"
 
 export const registry = {
   name: "your-name-site",
-  homepage: "https://example.com/components",
+  homepage: "https://www.spacedo.org/components",
   items: [
     ...lib,
     ...hook,

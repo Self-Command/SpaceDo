@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "line-nav",
   "title": "Line Nav",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Vertical navigation with a line marker that expands on hover and active state.",
   "dependencies": [
     "motion"
@@ -15,7 +15,7 @@
       "target": "@components/line-nav.tsx"
     }
   ],
-  "docs": "https://example.com/components/line-nav",
+  "docs": "https://www.spacedo.org/components/line-nav",
   "categories": [
     "navigation"
   ],

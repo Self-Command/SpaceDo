@@ -10,8 +10,8 @@ import {
 describe("extractXAvatarUsernames", () => {
   it("finds usernames in TSX and MDX sources", () => {
     const source = `
-      authorAvatar: "https://assets.example.com/avatars/x/shadcn.webp",
-      authorAvatar="https://assets.example.com/avatars/x/evilrabbit_.webp"
+      authorAvatar: "https://assets.spacedo.org/avatars/x/shadcn.webp",
+      authorAvatar="https://assets.spacedo.org/avatars/x/evilrabbit_.webp"
     `
 
     expect(extractXAvatarUsernames(source)).toEqual(["shadcn", "evilrabbit_"])
@@ -19,8 +19,8 @@ describe("extractXAvatarUsernames", () => {
 
   it("ignores other assets and non-webp avatars", () => {
     const source = `
-      "https://assets.example.com/images/og-image.png"
-      "https://assets.example.com/avatars/x/shadcn.jpg"
+      "https://assets.spacedo.org/images/og-image.png"
+      "https://assets.spacedo.org/avatars/x/shadcn.jpg"
     `
 
     expect(extractXAvatarUsernames(source)).toEqual([])
@@ -51,7 +51,7 @@ describe("selectXAvatarUsernames", () => {
 
 describe("getXAvatarKey", () => {
   it("builds a key that the avatar URL scan finds again", () => {
-    const url = `https://assets.example.com/${getXAvatarKey("evilrabbit_")}`
+    const url = `https://assets.spacedo.org/${getXAvatarKey("evilrabbit_")}`
 
     expect(extractXAvatarUsernames(url)).toEqual(["evilrabbit_"])
   })

@@ -83,11 +83,11 @@ export const Index: Record<string, any> = {`
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: "your-name-site",
-      homepage: "https://example.com/components",
+      homepage: "https://www.spacedo.org/components",
       items: publishedItems.map((item) => {
         return {
           ...item,
-          author: item.author ?? "Your Name <you@example.com>",
+          author: item.author ?? "BY9700 <hualuo9700@gmail.com>",
           files:
             item.files?.map((file) => {
               if (file.path.startsWith("src/")) {

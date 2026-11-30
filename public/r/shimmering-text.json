@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "shimmering-text",
   "title": "Shimmering Text",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Smooth, light-sweeping shimmer animation for text.",
   "dependencies": [
     "motion"
@@ -15,7 +15,7 @@
       "target": "@components/shimmering-text.tsx"
     }
   ],
-  "docs": "https://example.com/components/shimmering-text",
+  "docs": "https://www.spacedo.org/components/shimmering-text",
   "categories": [
     "text-effects"
   ],

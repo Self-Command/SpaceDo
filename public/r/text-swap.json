@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text-swap",
   "title": "Text Swap",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Animated text that swaps through items with a fade transition.",
   "dependencies": [
     "motion"
@@ -15,7 +15,7 @@
       "target": "@components/text-swap.tsx"
     }
   ],
-  "docs": "https://example.com/components/text-swap",
+  "docs": "https://www.spacedo.org/components/text-swap",
   "categories": [
     "text-effects"
   ],

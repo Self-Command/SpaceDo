@@ -2,10 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tech-stack-01",
   "title": "Tech Stack 01",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A tech stack section with categorized badges.",
   "registryDependencies": [
-    "http://localhost:3000/r/style.json"
+    "https://www.spacedo.org/r/style.json"
   ],
   "files": [
     {

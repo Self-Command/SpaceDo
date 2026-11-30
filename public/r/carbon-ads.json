@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carbon-ads",
   "title": "Carbon Ads",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Display a Carbon Ads unit in Next.js apps, styled to match your shadcn/ui theme.",
   "files": [
     {
@@ -24,7 +24,7 @@
       "@apply text-xs text-muted-foreground/80 opacity-100": {}
     }
   },
-  "docs": "https://example.com/components/carbon-ads",
+  "docs": "https://www.spacedo.org/components/carbon-ads",
   "categories": [
     "utilities"
   ],

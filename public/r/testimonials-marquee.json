@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "testimonials-marquee",
   "title": "Testimonials Marquee",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Scrolling marquee to showcase user testimonials.",
   "registryDependencies": [
     "@kibo-ui/marquee",
-    "http://localhost:3000/r/testimonial.json"
+    "https://www.spacedo.org/r/testimonial.json"
   ],
   "files": [],
-  "docs": "https://example.com/components/testimonials-marquee",
+  "docs": "https://www.spacedo.org/components/testimonials-marquee",
   "categories": [
     "marketing"
   ],

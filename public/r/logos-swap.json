@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "logos-swap",
   "title": "Logos Swap",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Swap logos one at a time in a scattered order.",
   "dependencies": [
     "motion"
@@ -15,7 +15,7 @@
       "target": "@components/logos-swap.tsx"
     }
   ],
-  "docs": "https://example.com/components/logos-swap",
+  "docs": "https://www.spacedo.org/components/logos-swap",
   "categories": [
     "marketing"
   ],

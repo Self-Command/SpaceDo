@@ -2,6 +2,8 @@
 
 Personal site of **BY9700** — a pixel-first portfolio, writing space and playground for things built with code and AI agents.
 
+Live: https://www.spacedo.org
+
 - Brand: `SpaceDo`
 - Author: `BY9700`
 - Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Motion, MDX

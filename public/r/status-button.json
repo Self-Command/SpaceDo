@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-button",
   "title": "Status Button",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Button that shows loading and success feedback for async actions.",
   "dependencies": [
     "motion",
@@ -10,7 +10,7 @@
   ],
   "registryDependencies": [
     "button",
-    "http://localhost:3000/r/use-controllable-state.json"
+    "https://www.spacedo.org/r/use-controllable-state.json"
   ],
   "files": [
     {
@@ -35,7 +35,7 @@
       }
     }
   },
-  "docs": "https://example.com/components/status-button",
+  "docs": "https://www.spacedo.org/components/status-button",
   "categories": [
     "controls"
   ],

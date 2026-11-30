@@ -27,7 +27,7 @@ const EXPERIENCE: ExperienceItemType[] = [
     id: "acme-studio",
     companyName: "Acme Studio",
     companyLogo: "/brand/placeholder.png",
-    companyWebsite: "https://example.com",
+    companyWebsite: "https://www.spacedo.org",
     positions: [
       {
         id: "1",
@@ -49,7 +49,7 @@ const EXPERIENCE: ExperienceItemType[] = [
     id: "globex-digital",
     companyName: "Globex Digital",
     companyLogo: "/brand/placeholder.png",
-    companyWebsite: "https://example.com",
+    companyWebsite: "https://www.spacedo.org",
     positions: [
       {
         id: "2",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "github-contributions",
   "title": "GitHub Contributions",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Visualize year-long GitHub contribution activity with daily counts, tooltips, and a profile link.",
   "dependencies": [
     "date-fns"
@@ -10,7 +10,7 @@
   "registryDependencies": [
     "tooltip",
     "spinner",
-    "http://localhost:3000/r/contribution-graph.json"
+    "https://www.spacedo.org/r/contribution-graph.json"
   ],
   "files": [
     {
@@ -31,7 +31,7 @@
       "@apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current": {}
     }
   },
-  "docs": "https://example.com/components/github-contributions",
+  "docs": "https://www.spacedo.org/components/github-contributions",
   "categories": [
     "data-display"
   ],

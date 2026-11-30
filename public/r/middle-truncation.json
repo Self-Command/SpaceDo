@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "middle-truncation",
   "title": "Middle Truncation",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Truncate text in the middle while preserving start and end.",
   "files": [
     {
@@ -12,7 +12,7 @@
       "target": "@components/middle-truncation.tsx"
     }
   ],
-  "docs": "https://example.com/components/middle-truncation",
+  "docs": "https://www.spacedo.org/components/middle-truncation",
   "categories": [
     "typography"
   ],

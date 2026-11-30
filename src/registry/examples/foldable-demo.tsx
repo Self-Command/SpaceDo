@@ -21,7 +21,7 @@ const PROFILE = {
 }
 
 const CONTACTS = [
-  { label: "Web", value: "example.com" },
+  { label: "Web", value: "www.spacedo.org" },
   { label: "GitHub", value: "yourname" },
   { label: "X", value: "@yourname" },
   { label: "LinkedIn", value: "yourname" },

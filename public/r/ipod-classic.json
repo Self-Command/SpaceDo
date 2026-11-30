@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ipod-classic",
   "title": "iPod Classic",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "iPod classic with a working click wheel, menus, and music playback.",
   "dependencies": [
     "jotai",
@@ -190,7 +190,7 @@
       "target": "@components/ipod-classic/lib/wheel-scroll.ts"
     }
   ],
-  "docs": "https://example.com/components/ipod-classic",
+  "docs": "https://www.spacedo.org/components/ipod-classic",
   "categories": [
     "illustrations"
   ],

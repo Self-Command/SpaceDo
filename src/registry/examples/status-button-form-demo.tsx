@@ -43,7 +43,7 @@ export default function StatusButtonFormDemo() {
         <Input
           id={id}
           name="email"
-          placeholder="you@example.com"
+          placeholder="you@spacedo.org"
           autoComplete="email"
           disabled={status !== "idle"}
           aria-invalid={error !== null}

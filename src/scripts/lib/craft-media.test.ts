@@ -66,8 +66,8 @@ describe("formatCraftMediaSnippet", () => {
       })
     ).toBe(`media: {
   type: "video",
-  src: "https://assets.example.com/videos/craft/2101608687702053067-1600w.mp4",
-  poster: "https://assets.example.com/images/craft/2101608687702053067.webp",
+  src: "https://assets.spacedo.org/videos/craft/2101608687702053067-1600w.mp4",
+  poster: "https://assets.spacedo.org/images/craft/2101608687702053067.webp",
   width: 1600,
   height: 1004,
 },`)

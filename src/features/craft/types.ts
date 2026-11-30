@@ -1,6 +1,6 @@
 // Media is re-hosted on R2 with `pnpm craft:upload`. Third-party CDNs such as
 // video.twimg.com refuse to serve other sites.
-type AssetUrl = `https://assets.example.com/${string}`
+type AssetUrl = `https://assets.spacedo.org/${string}`
 
 export type CraftImage = {
   src: AssetUrl

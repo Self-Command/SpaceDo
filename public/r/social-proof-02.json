@@ -2,11 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "social-proof-02",
   "title": "Social Proof 02",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A social proof section with a logos swap.",
   "registryDependencies": [
-    "http://localhost:3000/r/style.json",
-    "http://localhost:3000/r/logos-swap.json"
+    "https://www.spacedo.org/r/style.json",
+    "https://www.spacedo.org/r/logos-swap.json"
   ],
   "files": [
     {

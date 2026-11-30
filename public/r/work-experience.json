@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "work-experience",
   "title": "Work Experience",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Display work experiences with role details, company logos, and durations.",
   "dependencies": [
     "react-markdown",
@@ -12,8 +12,8 @@
   "registryDependencies": [
     "collapsible",
     "separator",
-    "http://localhost:3000/r/chevrons-up-down-icon.json",
-    "http://localhost:3000/r/typography.json"
+    "https://www.spacedo.org/r/chevrons-up-down-icon.json",
+    "https://www.spacedo.org/r/typography.json"
   ],
   "files": [
     {
@@ -23,7 +23,7 @@
       "target": "@components/work-experience.tsx"
     }
   ],
-  "docs": "https://example.com/components/work-experience-component",
+  "docs": "https://www.spacedo.org/components/work-experience-component",
   "categories": [
     "marketing"
   ],

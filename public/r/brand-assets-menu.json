@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "brand-assets-menu",
   "title": "Brand Assets Menu",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Context menu for copying brand SVGs and opening asset links.",
   "dependencies": [
     "@rexa-developer/tiks",
@@ -20,7 +20,7 @@
       "target": "@components/brand-assets-menu.tsx"
     }
   ],
-  "docs": "https://example.com/components/brand-assets-menu",
+  "docs": "https://www.spacedo.org/components/brand-assets-menu",
   "categories": [
     "menus"
   ],

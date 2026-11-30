@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "apple-accordion",
   "title": "Apple Accordion",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Accordion whose items morph from pills into cards, inspired by Apple鈥檚 product pages.",
   "dependencies": [
     "@base-ui/react",
@@ -16,7 +16,7 @@
       "target": "@components/apple-accordion.tsx"
     }
   ],
-  "docs": "https://example.com/components/apple-accordion",
+  "docs": "https://www.spacedo.org/components/apple-accordion",
   "categories": [
     "marketing"
   ],

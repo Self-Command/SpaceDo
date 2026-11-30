@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "lightbox",
   "title": "Lightbox",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Image viewer that morphs from the thumbnail, with swipe, zoom, and pull to close.",
   "dependencies": [
     "@ramka/react",
@@ -19,7 +19,7 @@
       "target": "@components/lightbox.tsx"
     }
   ],
-  "docs": "https://example.com/components/lightbox",
+  "docs": "https://www.spacedo.org/components/lightbox",
   "categories": [
     "data-display"
   ],

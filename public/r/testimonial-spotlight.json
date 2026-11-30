@@ -2,10 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "testimonial-spotlight",
   "title": "Testimonial Spotlight",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Testimonial card with spotlight effect on hover.",
   "registryDependencies": [
-    "http://localhost:3000/r/testimonial.json"
+    "https://www.spacedo.org/r/testimonial.json"
   ],
   "files": [
     {
@@ -15,7 +15,7 @@
       "target": "@components/testimonial-spotlight.tsx"
     }
   ],
-  "docs": "https://example.com/components/testimonial-spotlight",
+  "docs": "https://www.spacedo.org/components/testimonial-spotlight",
   "categories": [
     "marketing"
   ],

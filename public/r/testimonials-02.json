@@ -2,12 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "testimonials-02",
   "title": "Testimonials 02",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A testimonials section with a lined layout.",
   "registryDependencies": [
     "https://www.kibo-ui.com/r/marquee.json",
-    "http://localhost:3000/r/style.json",
-    "http://localhost:3000/r/testimonial.json"
+    "https://www.spacedo.org/r/style.json",
+    "https://www.spacedo.org/r/testimonial.json"
   ],
   "files": [
     {

@@ -19,7 +19,7 @@ export type TwemojiProps = {
    *
    * @example
    * ```tsx
-   * source={(codePoint) => `https://cdn.example.com/emoji/${codePoint}.svg`}
+   * source={(codePoint) => `https://cdn.spacedo.org/emoji/${codePoint}.svg`}
    * ```
    * */
   source?: (codePoint: string) => string

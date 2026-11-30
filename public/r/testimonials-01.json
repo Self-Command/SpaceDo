@@ -2,11 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "testimonials-01",
   "title": "Testimonials 01",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A testimonials section with dual marquees.",
   "registryDependencies": [
     "https://www.kibo-ui.com/r/marquee.json",
-    "http://localhost:3000/r/testimonial-spotlight.json"
+    "https://www.spacedo.org/r/testimonial-spotlight.json"
   ],
   "files": [
     {

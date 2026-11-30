@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pull-quote",
   "title": "Pull Quote",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Display a testimonial quote with author attribution and source link.",
   "files": [
     {
@@ -12,7 +12,7 @@
       "target": "@components/pull-quote.tsx"
     }
   ],
-  "docs": "https://example.com/components/pull-quote",
+  "docs": "https://www.spacedo.org/components/pull-quote",
   "categories": [
     "marketing"
   ],

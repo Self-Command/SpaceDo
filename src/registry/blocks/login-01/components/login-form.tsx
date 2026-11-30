@@ -37,7 +37,7 @@ export function LoginForm({
                 <Input
                   id="email"
                   type="email"
-                  placeholder="name@example.com"
+                  placeholder="name@spacedo.org"
                   required
                 />
               </Field>

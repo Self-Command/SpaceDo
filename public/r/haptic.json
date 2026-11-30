@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "haptic",
   "title": "Haptic Feedback",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Trigger haptic feedback on mobile devices.",
   "files": [
     {
@@ -12,7 +12,7 @@
       "target": "@lib/haptic.ts"
     }
   ],
-  "docs": "https://example.com/components/haptic",
+  "docs": "https://www.spacedo.org/components/haptic",
   "categories": [
     "utilities"
   ],

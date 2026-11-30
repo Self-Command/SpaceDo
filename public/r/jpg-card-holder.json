@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "jpg-card-holder",
   "title": "JPG Card Holder",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Leather card holder shaped like a JPG file, with cards you can pull out.",
   "dependencies": [
     "motion"
@@ -15,7 +15,7 @@
       "target": "@components/jpg-card-holder.tsx"
     }
   ],
-  "docs": "https://example.com/components/jpg-card-holder",
+  "docs": "https://www.spacedo.org/components/jpg-card-holder",
   "categories": [
     "illustrations"
   ],

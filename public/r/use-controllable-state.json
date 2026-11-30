@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "use-controllable-state",
   "title": "useControllableState",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "files": [
     {
       "path": "src/registry/hooks/use-controllable-state/use-controllable-state.tsx",

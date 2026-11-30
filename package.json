@@ -2,17 +2,17 @@
   "name": "spacedo",
   "version": "0.1.0",
   "description": "A pixel-perfect dev portfolio and shadcn registry.",
-  "homepage": "https://example.com",
+  "homepage": "https://www.spacedo.org",
   "license": "MIT",
   "author": {
-    "name": "Your Name",
-    "email": "you@example.com",
+    "name": "BY9700",
+    "email": "hualuo9700@gmail.com",
     "url": "https://github.com/Self-Command"
   },
   "contributors": [
     {
-      "name": "Your Name",
-      "email": "you@example.com",
+      "name": "BY9700",
+      "email": "hualuo9700@gmail.com",
       "url": "https://github.com/Self-Command"
     }
   ],

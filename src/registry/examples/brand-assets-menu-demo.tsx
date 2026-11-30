@@ -13,7 +13,7 @@ export default function BrandAssetsMenuDemo() {
         logomark={<BrandMark />}
         logomarkSVG={getMarkSVG()}
         logotypeSVG={getWordmarkSVG()}
-        brandGuidelinesURL="https://example.com/brand-guidelines"
+        brandGuidelinesURL="https://www.spacedo.org/brand-guidelines"
         brandAssetsURL="/brand/icon.svg"
       >
         <Link href="/" aria-label="Home">

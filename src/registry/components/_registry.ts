@@ -17,7 +17,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://example.com/components/theme-switcher",
+    docs: "https://www.spacedo.org/components/theme-switcher",
   },
   {
     name: "text-swap",
@@ -34,7 +34,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/text-swap",
+    docs: "https://www.spacedo.org/components/text-swap",
   },
   {
     name: "apple-hello-effect",
@@ -50,7 +50,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/apple-hello-effect",
+    docs: "https://www.spacedo.org/components/apple-hello-effect",
   },
   {
     name: "apple-hello-effect-hindi",
@@ -66,7 +66,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/apple-hello-effect",
+    docs: "https://www.spacedo.org/components/apple-hello-effect",
   },
   {
     name: "apple-hello-effect-spanish",
@@ -82,7 +82,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/apple-hello-effect",
+    docs: "https://www.spacedo.org/components/apple-hello-effect",
   },
   {
     name: "apple-hello-effect-vietnamese",
@@ -98,7 +98,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/apple-hello-effect",
+    docs: "https://www.spacedo.org/components/apple-hello-effect",
   },
   {
     name: "swipe-actions",
@@ -115,7 +115,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://example.com/components/swipe-actions",
+    docs: "https://www.spacedo.org/components/swipe-actions",
   },
   {
     name: "wheel-picker",
@@ -132,7 +132,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://example.com/components/react-wheel-picker",
+    docs: "https://www.spacedo.org/components/react-wheel-picker",
   },
   {
     name: "chevrons-up-down-icon",
@@ -148,7 +148,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://example.com/components/chevrons-up-down-icon",
+    docs: "https://www.spacedo.org/components/chevrons-up-down-icon",
   },
   {
     name: "typography",
@@ -206,7 +206,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/work-experience-component",
+    docs: "https://www.spacedo.org/components/work-experience-component",
   },
   {
     name: "shimmering-text",
@@ -222,7 +222,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/shimmering-text",
+    docs: "https://www.spacedo.org/components/shimmering-text",
   },
   {
     name: "slide-to-unlock",
@@ -240,7 +240,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://example.com/components/slide-to-unlock",
+    docs: "https://www.spacedo.org/components/slide-to-unlock",
   },
   {
     name: "testimonials-marquee",
@@ -252,7 +252,7 @@ export const components: Registry["items"] = [
       getRegistryItemUrl("testimonial"),
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/testimonials-marquee",
+    docs: "https://www.spacedo.org/components/testimonials-marquee",
   },
   {
     name: "testimonial",
@@ -268,7 +268,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/testimonial",
+    docs: "https://www.spacedo.org/components/testimonial",
   },
   {
     name: "github-stars",
@@ -285,7 +285,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["data-display"],
-    docs: "https://example.com/components/github-stars",
+    docs: "https://www.spacedo.org/components/github-stars",
   },
   {
     name: "scroll-fade-effect",
@@ -383,7 +383,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["effects"],
-    docs: "https://example.com/components/scroll-fade-effect",
+    docs: "https://www.spacedo.org/components/scroll-fade-effect",
   },
   {
     name: "consent-manager",
@@ -402,7 +402,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["utilities"],
-    docs: "https://example.com/components/consent-manager",
+    docs: "https://www.spacedo.org/components/consent-manager",
   },
   {
     name: "copy-button",
@@ -430,7 +430,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["utilities"],
-    docs: "https://example.com/components/copy-button",
+    docs: "https://www.spacedo.org/components/copy-button",
   },
   {
     name: "code-block-command",
@@ -470,7 +470,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["data-display"],
-    docs: "https://example.com/components/code-block-command",
+    docs: "https://www.spacedo.org/components/code-block-command",
   },
   {
     name: "testimonial-spotlight",
@@ -486,7 +486,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/testimonial-spotlight",
+    docs: "https://www.spacedo.org/components/testimonial-spotlight",
   },
   {
     name: "glow-card-grid",
@@ -501,7 +501,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://example.com/components/glow-card-grid",
+    docs: "https://www.spacedo.org/components/glow-card-grid",
   },
   {
     name: "middle-truncation",
@@ -516,7 +516,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["typography"],
-    docs: "https://example.com/components/middle-truncation",
+    docs: "https://www.spacedo.org/components/middle-truncation",
   },
   {
     name: "twemoji",
@@ -547,7 +547,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["typography"],
-    docs: "https://example.com/components/twemoji",
+    docs: "https://www.spacedo.org/components/twemoji",
   },
   {
     name: "elastic-slider",
@@ -565,7 +565,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://example.com/components/elastic-slider",
+    docs: "https://www.spacedo.org/components/elastic-slider",
   },
   {
     name: "contribution-graph",
@@ -615,7 +615,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["data-display"],
-    docs: "https://example.com/components/github-contributions",
+    docs: "https://www.spacedo.org/components/github-contributions",
   },
   {
     name: "toc-minimap",
@@ -634,7 +634,7 @@ export const components: Registry["items"] = [
       ...getSoundcnFiles("u-mini-map-open"),
     ],
     categories: ["navigation"],
-    docs: "https://example.com/components/toc-minimap",
+    docs: "https://www.spacedo.org/components/toc-minimap",
   },
   {
     name: "fluid-gradient-text",
@@ -651,7 +651,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://example.com/components/fluid-gradient-text",
+    docs: "https://www.spacedo.org/components/fluid-gradient-text",
   },
   {
     name: "brand-assets-menu",
@@ -668,7 +668,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["menus"],
-    docs: "https://example.com/components/brand-assets-menu",
+    docs: "https://www.spacedo.org/components/brand-assets-menu",
   },
   {
     name: "icon-swap",
@@ -684,7 +684,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://example.com/components/icon-swap",
+    docs: "https://www.spacedo.org/components/icon-swap",
   },
   {
     name: "dot-grid-spotlight",
@@ -700,7 +700,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://example.com/components/dot-grid-spotlight",
+    docs: "https://www.spacedo.org/components/dot-grid-spotlight",
   },
   {
     name: "spinning-circular-text",
@@ -729,7 +729,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["text-effects"],
-    docs: "https://example.com/components/spinning-circular-text",
+    docs: "https://www.spacedo.org/components/spinning-circular-text",
   },
   {
     name: "mobius-loop-icon",
@@ -746,7 +746,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://example.com/components/mobius-loop-icon",
+    docs: "https://www.spacedo.org/components/mobius-loop-icon",
   },
   {
     name: "logos-carousel",
@@ -762,7 +762,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/logos-carousel",
+    docs: "https://www.spacedo.org/components/logos-carousel",
   },
   {
     name: "logos-flip",
@@ -779,7 +779,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/logos-flip",
+    docs: "https://www.spacedo.org/components/logos-flip",
   },
   {
     name: "logos-swap",
@@ -795,7 +795,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/logos-swap",
+    docs: "https://www.spacedo.org/components/logos-swap",
   },
   {
     name: "pull-quote",
@@ -811,7 +811,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/pull-quote",
+    docs: "https://www.spacedo.org/components/pull-quote",
   },
   {
     name: "line-nav",
@@ -828,7 +828,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["navigation"],
-    docs: "https://example.com/components/line-nav",
+    docs: "https://www.spacedo.org/components/line-nav",
   },
   {
     name: "share-menu",
@@ -846,7 +846,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["menus"],
-    docs: "https://example.com/components/share-menu",
+    docs: "https://www.spacedo.org/components/share-menu",
   },
   {
     name: "spotlight-logo",
@@ -864,7 +864,7 @@ export const components: Registry["items"] = [
       ...getSoundcnFiles("metal-click"),
     ],
     categories: ["effects"],
-    docs: "https://example.com/components/spotlight-logo",
+    docs: "https://www.spacedo.org/components/spotlight-logo",
   },
   {
     name: "timescale",
@@ -880,7 +880,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["data-display"],
-    docs: "https://example.com/components/timescale",
+    docs: "https://www.spacedo.org/components/timescale",
   },
   {
     name: "status-button",
@@ -917,7 +917,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["controls"],
-    docs: "https://example.com/components/status-button",
+    docs: "https://www.spacedo.org/components/status-button",
   },
   {
     name: "carbon-ads",
@@ -946,7 +946,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["utilities"],
-    docs: "https://example.com/components/carbon-ads",
+    docs: "https://www.spacedo.org/components/carbon-ads",
   },
   {
     name: "apple-carousel",
@@ -963,7 +963,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/apple-carousel",
+    docs: "https://www.spacedo.org/components/apple-carousel",
   },
   {
     name: "apple-accordion",
@@ -980,7 +980,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://example.com/components/apple-accordion",
+    docs: "https://www.spacedo.org/components/apple-accordion",
   },
   {
     name: "jpg-card-holder",
@@ -997,7 +997,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://example.com/components/jpg-card-holder",
+    docs: "https://www.spacedo.org/components/jpg-card-holder",
   },
   {
     name: "foldable",
@@ -1015,7 +1015,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://example.com/components/foldable",
+    docs: "https://www.spacedo.org/components/foldable",
   },
   {
     name: "ipod-classic",
@@ -1062,7 +1062,7 @@ export const components: Registry["items"] = [
       target: `@components/ipod-classic/${file}`,
     })),
     categories: ["illustrations"],
-    docs: "https://example.com/components/ipod-classic",
+    docs: "https://www.spacedo.org/components/ipod-classic",
   },
   {
     name: "wallet",
@@ -1078,7 +1078,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://example.com/components/wallet",
+    docs: "https://www.spacedo.org/components/wallet",
   },
   {
     name: "payment-card",
@@ -1095,7 +1095,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://example.com/components/payment-card",
+    docs: "https://www.spacedo.org/components/payment-card",
   },
   {
     name: "bookshelf",
@@ -1111,7 +1111,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://example.com/components/bookshelf",
+    docs: "https://www.spacedo.org/components/bookshelf",
   },
   {
     name: "lightbox",
@@ -1129,7 +1129,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["data-display"],
-    docs: "https://example.com/components/lightbox",
+    docs: "https://www.spacedo.org/components/lightbox",
   },
   {
     name: "cover-flow",
@@ -1180,7 +1180,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["data-display"],
-    docs: "https://example.com/components/cover-flow",
+    docs: "https://www.spacedo.org/components/cover-flow",
   },
 ]
 

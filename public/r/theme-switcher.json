@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-switcher",
   "title": "Theme Switcher",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Toggle between system, light, and dark themes in Next.js apps.",
   "dependencies": [
     "next-themes",
@@ -17,7 +17,7 @@
       "target": "@components/theme-switcher.tsx"
     }
   ],
-  "docs": "https://example.com/components/theme-switcher",
+  "docs": "https://www.spacedo.org/components/theme-switcher",
   "categories": [
     "controls"
   ],

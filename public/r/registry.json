@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "your-name-site",
-  "homepage": "https://example.com/components",
+  "homepage": "https://www.spacedo.org/components",
   "items": [
     {
       "name": "haptic",
@@ -14,12 +14,12 @@
           "target": "@lib/haptic.ts"
         }
       ],
-      "docs": "https://example.com/components/haptic",
+      "docs": "https://www.spacedo.org/components/haptic",
       "categories": [
         "utilities"
       ],
       "type": "registry:lib",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "use-sound",
@@ -43,7 +43,7 @@
         }
       ],
       "type": "registry:hook",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "use-controllable-state",
@@ -56,7 +56,7 @@
         }
       ],
       "type": "registry:hook",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "theme-switcher",
@@ -74,12 +74,12 @@
           "target": "@components/theme-switcher.tsx"
         }
       ],
-      "docs": "https://example.com/components/theme-switcher",
+      "docs": "https://www.spacedo.org/components/theme-switcher",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "text-swap",
@@ -95,12 +95,12 @@
           "target": "@components/text-swap.tsx"
         }
       ],
-      "docs": "https://example.com/components/text-swap",
+      "docs": "https://www.spacedo.org/components/text-swap",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "apple-hello-effect",
@@ -116,12 +116,12 @@
           "target": "@components/apple-hello-effect-english.tsx"
         }
       ],
-      "docs": "https://example.com/components/apple-hello-effect",
+      "docs": "https://www.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "apple-hello-effect-hindi",
@@ -137,12 +137,12 @@
           "target": "@components/apple-hello-effect-hindi.tsx"
         }
       ],
-      "docs": "https://example.com/components/apple-hello-effect",
+      "docs": "https://www.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "apple-hello-effect-spanish",
@@ -158,12 +158,12 @@
           "target": "@components/apple-hello-effect-spanish.tsx"
         }
       ],
-      "docs": "https://example.com/components/apple-hello-effect",
+      "docs": "https://www.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "apple-hello-effect-vietnamese",
@@ -179,12 +179,12 @@
           "target": "@components/apple-hello-effect-vietnamese.tsx"
         }
       ],
-      "docs": "https://example.com/components/apple-hello-effect",
+      "docs": "https://www.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "swipe-actions",
@@ -201,12 +201,12 @@
           "target": "@components/swipe-actions.tsx"
         }
       ],
-      "docs": "https://example.com/components/swipe-actions",
+      "docs": "https://www.spacedo.org/components/swipe-actions",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "wheel-picker",
@@ -222,12 +222,12 @@
           "target": "@components/wheel-picker.tsx"
         }
       ],
-      "docs": "https://example.com/components/react-wheel-picker",
+      "docs": "https://www.spacedo.org/components/react-wheel-picker",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "chevrons-up-down-icon",
@@ -242,12 +242,12 @@
           "target": "@components/chevrons-up-down-icon.tsx"
         }
       ],
-      "docs": "https://example.com/components/chevrons-up-down-icon",
+      "docs": "https://www.spacedo.org/components/chevrons-up-down-icon",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "typography",
@@ -281,7 +281,7 @@
         "typography"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -296,8 +296,8 @@
       "registryDependencies": [
         "collapsible",
         "separator",
-        "http://localhost:3000/r/chevrons-up-down-icon.json",
-        "http://localhost:3000/r/typography.json"
+        "https://www.spacedo.org/r/chevrons-up-down-icon.json",
+        "https://www.spacedo.org/r/typography.json"
       ],
       "files": [
         {
@@ -306,12 +306,12 @@
           "target": "@components/work-experience.tsx"
         }
       ],
-      "docs": "https://example.com/components/work-experience-component",
+      "docs": "https://www.spacedo.org/components/work-experience-component",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "shimmering-text",
@@ -327,12 +327,12 @@
           "target": "@components/shimmering-text.tsx"
         }
       ],
-      "docs": "https://example.com/components/shimmering-text",
+      "docs": "https://www.spacedo.org/components/shimmering-text",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "slide-to-unlock",
@@ -342,7 +342,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/shimmering-text.json"
+        "https://www.spacedo.org/r/shimmering-text.json"
       ],
       "files": [
         {
@@ -351,12 +351,12 @@
           "target": "@components/slide-to-unlock.tsx"
         }
       ],
-      "docs": "https://example.com/components/slide-to-unlock",
+      "docs": "https://www.spacedo.org/components/slide-to-unlock",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "testimonials-marquee",
@@ -364,14 +364,14 @@
       "description": "Scrolling marquee to showcase user testimonials.",
       "registryDependencies": [
         "@kibo-ui/marquee",
-        "http://localhost:3000/r/testimonial.json"
+        "https://www.spacedo.org/r/testimonial.json"
       ],
-      "docs": "https://example.com/components/testimonials-marquee",
+      "docs": "https://www.spacedo.org/components/testimonials-marquee",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -385,12 +385,12 @@
           "target": "@components/testimonial.tsx"
         }
       ],
-      "docs": "https://example.com/components/testimonial",
+      "docs": "https://www.spacedo.org/components/testimonial",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "github-stars",
@@ -407,12 +407,12 @@
           "target": "@components/github-stars.tsx"
         }
       ],
-      "docs": "https://example.com/components/github-stars",
+      "docs": "https://www.spacedo.org/components/github-stars",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "scroll-fade-effect",
@@ -499,12 +499,12 @@
           "animation-fill-mode": "both"
         }
       },
-      "docs": "https://example.com/components/scroll-fade-effect",
+      "docs": "https://www.spacedo.org/components/scroll-fade-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "consent-manager",
@@ -523,12 +523,12 @@
           "target": "@components/consent-manager.tsx"
         }
       ],
-      "docs": "https://example.com/components/consent-manager",
+      "docs": "https://www.spacedo.org/components/consent-manager",
       "categories": [
         "utilities"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "copy-button",
@@ -542,7 +542,7 @@
       ],
       "registryDependencies": [
         "button",
-        "http://localhost:3000/r/icon-swap.json"
+        "https://www.spacedo.org/r/icon-swap.json"
       ],
       "files": [
         {
@@ -556,12 +556,12 @@
           "target": "@hooks/use-copy-to-clipboard.ts"
         }
       ],
-      "docs": "https://example.com/components/copy-button",
+      "docs": "https://www.spacedo.org/components/copy-button",
       "categories": [
         "utilities"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "code-block-command",
@@ -574,8 +574,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/icon-swap.json",
-        "http://localhost:3000/r/copy-button.json"
+        "https://www.spacedo.org/r/icon-swap.json",
+        "https://www.spacedo.org/r/copy-button.json"
       ],
       "files": [
         {
@@ -603,19 +603,19 @@
           "code-foreground": "oklch(0.985 0 0)"
         }
       },
-      "docs": "https://example.com/components/code-block-command",
+      "docs": "https://www.spacedo.org/components/code-block-command",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "testimonial-spotlight",
       "title": "Testimonial Spotlight",
       "description": "Testimonial card with spotlight effect on hover.",
       "registryDependencies": [
-        "http://localhost:3000/r/testimonial.json"
+        "https://www.spacedo.org/r/testimonial.json"
       ],
       "files": [
         {
@@ -624,12 +624,12 @@
           "target": "@components/testimonial-spotlight.tsx"
         }
       ],
-      "docs": "https://example.com/components/testimonial-spotlight",
+      "docs": "https://www.spacedo.org/components/testimonial-spotlight",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "glow-card-grid",
@@ -642,12 +642,12 @@
           "target": "@components/glow-card-grid.tsx"
         }
       ],
-      "docs": "https://example.com/components/glow-card-grid",
+      "docs": "https://www.spacedo.org/components/glow-card-grid",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "middle-truncation",
@@ -660,12 +660,12 @@
           "target": "@components/middle-truncation.tsx"
         }
       ],
-      "docs": "https://example.com/components/middle-truncation",
+      "docs": "https://www.spacedo.org/components/middle-truncation",
       "categories": [
         "typography"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "twemoji",
@@ -694,12 +694,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/twemoji",
+      "docs": "https://www.spacedo.org/components/twemoji",
       "categories": [
         "typography"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "elastic-slider",
@@ -709,7 +709,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/use-controllable-state.json"
+        "https://www.spacedo.org/r/use-controllable-state.json"
       ],
       "files": [
         {
@@ -718,12 +718,12 @@
           "target": "@components/elastic-slider.tsx"
         }
       ],
-      "docs": "https://example.com/components/elastic-slider",
+      "docs": "https://www.spacedo.org/components/elastic-slider",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "contribution-graph",
@@ -744,7 +744,7 @@
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "github-contributions",
@@ -756,7 +756,7 @@
       "registryDependencies": [
         "tooltip",
         "spinner",
-        "http://localhost:3000/r/contribution-graph.json"
+        "https://www.spacedo.org/r/contribution-graph.json"
       ],
       "files": [
         {
@@ -775,12 +775,12 @@
           "@apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current": {}
         }
       },
-      "docs": "https://example.com/components/github-contributions",
+      "docs": "https://www.spacedo.org/components/github-contributions",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "toc-minimap",
@@ -819,12 +819,12 @@
           "target": "@hooks/soundcn/use-sound.ts"
         }
       ],
-      "docs": "https://example.com/components/toc-minimap",
+      "docs": "https://www.spacedo.org/components/toc-minimap",
       "categories": [
         "navigation"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "fluid-gradient-text",
@@ -840,12 +840,12 @@
           "target": "@components/fluid-gradient-text.tsx"
         }
       ],
-      "docs": "https://example.com/components/fluid-gradient-text",
+      "docs": "https://www.spacedo.org/components/fluid-gradient-text",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "brand-assets-menu",
@@ -866,12 +866,12 @@
           "target": "@components/brand-assets-menu.tsx"
         }
       ],
-      "docs": "https://example.com/components/brand-assets-menu",
+      "docs": "https://www.spacedo.org/components/brand-assets-menu",
       "categories": [
         "menus"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "icon-swap",
@@ -887,12 +887,12 @@
           "target": "@components/icon-swap.tsx"
         }
       ],
-      "docs": "https://example.com/components/icon-swap",
+      "docs": "https://www.spacedo.org/components/icon-swap",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "dot-grid-spotlight",
@@ -905,12 +905,12 @@
           "target": "@components/dot-grid-spotlight.tsx"
         }
       ],
-      "docs": "https://example.com/components/dot-grid-spotlight",
+      "docs": "https://www.spacedo.org/components/dot-grid-spotlight",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "spinning-circular-text",
@@ -935,12 +935,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/spinning-circular-text",
+      "docs": "https://www.spacedo.org/components/spinning-circular-text",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "mobius-loop-icon",
@@ -956,12 +956,12 @@
           "target": "@components/mobius-loop-icon.tsx"
         }
       ],
-      "docs": "https://example.com/components/mobius-loop-icon",
+      "docs": "https://www.spacedo.org/components/mobius-loop-icon",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "logos-carousel",
@@ -977,12 +977,12 @@
           "target": "@components/logos-carousel.tsx"
         }
       ],
-      "docs": "https://example.com/components/logos-carousel",
+      "docs": "https://www.spacedo.org/components/logos-carousel",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "logos-flip",
@@ -998,12 +998,12 @@
           "target": "@components/logos-flip.tsx"
         }
       ],
-      "docs": "https://example.com/components/logos-flip",
+      "docs": "https://www.spacedo.org/components/logos-flip",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "logos-swap",
@@ -1019,12 +1019,12 @@
           "target": "@components/logos-swap.tsx"
         }
       ],
-      "docs": "https://example.com/components/logos-swap",
+      "docs": "https://www.spacedo.org/components/logos-swap",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "pull-quote",
@@ -1037,12 +1037,12 @@
           "target": "@components/pull-quote.tsx"
         }
       ],
-      "docs": "https://example.com/components/pull-quote",
+      "docs": "https://www.spacedo.org/components/pull-quote",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "line-nav",
@@ -1058,12 +1058,12 @@
           "target": "@components/line-nav.tsx"
         }
       ],
-      "docs": "https://example.com/components/line-nav",
+      "docs": "https://www.spacedo.org/components/line-nav",
       "categories": [
         "navigation"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "share-menu",
@@ -1084,12 +1084,12 @@
           "target": "@components/share-menu.tsx"
         }
       ],
-      "docs": "https://example.com/components/share-menu",
+      "docs": "https://www.spacedo.org/components/share-menu",
       "categories": [
         "menus"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "spotlight-logo",
@@ -1125,12 +1125,12 @@
           "target": "@hooks/soundcn/use-sound.ts"
         }
       ],
-      "docs": "https://example.com/components/spotlight-logo",
+      "docs": "https://www.spacedo.org/components/spotlight-logo",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "timescale",
@@ -1143,12 +1143,12 @@
           "target": "@components/timescale.tsx"
         }
       ],
-      "docs": "https://example.com/components/timescale",
+      "docs": "https://www.spacedo.org/components/timescale",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "status-button",
@@ -1160,7 +1160,7 @@
       ],
       "registryDependencies": [
         "button",
-        "http://localhost:3000/r/use-controllable-state.json"
+        "https://www.spacedo.org/r/use-controllable-state.json"
       ],
       "files": [
         {
@@ -1184,12 +1184,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/status-button",
+      "docs": "https://www.spacedo.org/components/status-button",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "carbon-ads",
@@ -1214,12 +1214,12 @@
           "@apply text-xs text-muted-foreground/80 opacity-100": {}
         }
       },
-      "docs": "https://example.com/components/carbon-ads",
+      "docs": "https://www.spacedo.org/components/carbon-ads",
       "categories": [
         "utilities"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "apple-carousel",
@@ -1235,12 +1235,12 @@
           "target": "@components/apple-carousel.tsx"
         }
       ],
-      "docs": "https://example.com/components/apple-carousel",
+      "docs": "https://www.spacedo.org/components/apple-carousel",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "apple-accordion",
@@ -1257,12 +1257,12 @@
           "target": "@components/apple-accordion.tsx"
         }
       ],
-      "docs": "https://example.com/components/apple-accordion",
+      "docs": "https://www.spacedo.org/components/apple-accordion",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "jpg-card-holder",
@@ -1278,12 +1278,12 @@
           "target": "@components/jpg-card-holder.tsx"
         }
       ],
-      "docs": "https://example.com/components/jpg-card-holder",
+      "docs": "https://www.spacedo.org/components/jpg-card-holder",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "foldable",
@@ -1302,12 +1302,12 @@
           "target": "@components/foldable.tsx"
         }
       ],
-      "docs": "https://example.com/components/foldable",
+      "docs": "https://www.spacedo.org/components/foldable",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "ipod-classic",
@@ -1469,12 +1469,12 @@
           "target": "@components/ipod-classic/lib/wheel-scroll.ts"
         }
       ],
-      "docs": "https://example.com/components/ipod-classic",
+      "docs": "https://www.spacedo.org/components/ipod-classic",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "wallet",
@@ -1491,12 +1491,12 @@
           "target": "@components/wallet.tsx"
         }
       ],
-      "docs": "https://example.com/components/wallet",
+      "docs": "https://www.spacedo.org/components/wallet",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "payment-card",
@@ -1512,12 +1512,12 @@
           "target": "@components/payment-card.tsx"
         }
       ],
-      "docs": "https://example.com/components/payment-card",
+      "docs": "https://www.spacedo.org/components/payment-card",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "bookshelf",
@@ -1534,12 +1534,12 @@
           "target": "@components/bookshelf.tsx"
         }
       ],
-      "docs": "https://example.com/components/bookshelf",
+      "docs": "https://www.spacedo.org/components/bookshelf",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "lightbox",
@@ -1559,12 +1559,12 @@
           "target": "@components/lightbox.tsx"
         }
       ],
-      "docs": "https://example.com/components/lightbox",
+      "docs": "https://www.spacedo.org/components/lightbox",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "cover-flow",
@@ -1607,12 +1607,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/cover-flow",
+      "docs": "https://www.spacedo.org/components/cover-flow",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "login-01",
@@ -1644,7 +1644,7 @@
         "application"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "hero-01",
@@ -1655,7 +1655,7 @@
       ],
       "registryDependencies": [
         "button",
-        "http://localhost:3000/r/style.json"
+        "https://www.spacedo.org/r/style.json"
       ],
       "files": [
         {
@@ -1676,7 +1676,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "blog-01",
@@ -1708,7 +1708,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "blog-02",
@@ -1720,7 +1720,7 @@
       ],
       "registryDependencies": [
         "button",
-        "http://localhost:3000/r/style.json"
+        "https://www.spacedo.org/r/style.json"
       ],
       "files": [
         {
@@ -1741,7 +1741,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "testimonials-01",
@@ -1749,7 +1749,7 @@
       "description": "A testimonials section with dual marquees.",
       "registryDependencies": [
         "https://www.kibo-ui.com/r/marquee.json",
-        "http://localhost:3000/r/testimonial-spotlight.json"
+        "https://www.spacedo.org/r/testimonial-spotlight.json"
       ],
       "files": [
         {
@@ -1771,7 +1771,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "testimonials-02",
@@ -1779,8 +1779,8 @@
       "description": "A testimonials section with a lined layout.",
       "registryDependencies": [
         "https://www.kibo-ui.com/r/marquee.json",
-        "http://localhost:3000/r/style.json",
-        "http://localhost:3000/r/testimonial.json"
+        "https://www.spacedo.org/r/style.json",
+        "https://www.spacedo.org/r/testimonial.json"
       ],
       "files": [
         {
@@ -1802,7 +1802,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "experience-01",
@@ -1812,8 +1812,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/style.json",
-        "http://localhost:3000/r/work-experience.json"
+        "https://www.spacedo.org/r/style.json",
+        "https://www.spacedo.org/r/work-experience.json"
       ],
       "files": [
         {
@@ -1829,14 +1829,14 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "team-01",
       "title": "Team 01",
       "description": "A team section with glowing cards.",
       "registryDependencies": [
-        "http://localhost:3000/r/glow-card-grid.json"
+        "https://www.spacedo.org/r/glow-card-grid.json"
       ],
       "files": [
         {
@@ -1853,7 +1853,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "metrics-01",
@@ -1865,7 +1865,7 @@
       ],
       "registryDependencies": [
         "@bklit/line-chart",
-        "http://localhost:3000/r/style.json"
+        "https://www.spacedo.org/r/style.json"
       ],
       "files": [
         {
@@ -1887,7 +1887,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "social-links-01",
@@ -1897,7 +1897,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/style.json"
+        "https://www.spacedo.org/r/style.json"
       ],
       "files": [
         {
@@ -1914,15 +1914,15 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "social-proof-01",
       "title": "Social Proof 01",
       "description": "A social proof section with a logos carousel.",
       "registryDependencies": [
-        "http://localhost:3000/r/style.json",
-        "http://localhost:3000/r/logos-carousel.json"
+        "https://www.spacedo.org/r/style.json",
+        "https://www.spacedo.org/r/logos-carousel.json"
       ],
       "files": [
         {
@@ -1939,15 +1939,15 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "social-proof-02",
       "title": "Social Proof 02",
       "description": "A social proof section with a logos swap.",
       "registryDependencies": [
-        "http://localhost:3000/r/style.json",
-        "http://localhost:3000/r/logos-swap.json"
+        "https://www.spacedo.org/r/style.json",
+        "https://www.spacedo.org/r/logos-swap.json"
       ],
       "files": [
         {
@@ -1964,14 +1964,14 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "tech-stack-01",
       "title": "Tech Stack 01",
       "description": "A tech stack section with categorized badges.",
       "registryDependencies": [
-        "http://localhost:3000/r/style.json"
+        "https://www.spacedo.org/r/style.json"
       ],
       "files": [
         {
@@ -1993,7 +1993,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "not-found-01",
@@ -2099,7 +2099,7 @@
         "application"
       ],
       "type": "registry:block",
-      "author": "Your Name <you@example.com>"
+      "author": "BY9700 <hualuo9700@gmail.com>"
     },
     {
       "name": "style",
@@ -2117,7 +2117,7 @@
         }
       },
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2149,12 +2149,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2186,12 +2186,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2223,12 +2223,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2264,12 +2264,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2304,12 +2304,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2356,12 +2356,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2395,12 +2395,12 @@
           }
         }
       },
-      "docs": "https://example.com/components/theme-toggle-effect",
+      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     },
     {
@@ -2424,7 +2424,7 @@
         }
       },
       "type": "registry:style",
-      "author": "Your Name <you@example.com>",
+      "author": "BY9700 <hualuo9700@gmail.com>",
       "files": []
     }
   ]

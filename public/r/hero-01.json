@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hero-01",
   "title": "Hero 01",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A hero section with a golden spiral background.",
   "dependencies": [
     "lucide-react"
   ],
   "registryDependencies": [
     "button",
-    "http://localhost:3000/r/style.json"
+    "https://www.spacedo.org/r/style.json"
   ],
   "files": [
     {

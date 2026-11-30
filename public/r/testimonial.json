@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "testimonial",
   "title": "Testimonial",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Display user feedback with author info, avatar, and verified badge.",
   "files": [
     {
@@ -12,7 +12,7 @@
       "target": "@components/testimonial.tsx"
     }
   ],
-  "docs": "https://example.com/components/testimonial",
+  "docs": "https://www.spacedo.org/components/testimonial",
   "categories": [
     "marketing"
   ],

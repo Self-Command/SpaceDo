@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "typography",
   "title": "Typography",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Custom prose styles for headings, links, inline code, and emphasis.",
   "devDependencies": [
     "@tailwindcss/typography"

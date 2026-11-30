@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "swipe-actions",
   "title": "Swipe Actions",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Swipe a row in a list to reveal actions on the left or right.",
   "dependencies": [
     "@ncdai/react-swipe-actions",
@@ -16,7 +16,7 @@
       "target": "@components/swipe-actions.tsx"
     }
   ],
-  "docs": "https://example.com/components/swipe-actions",
+  "docs": "https://www.spacedo.org/components/swipe-actions",
   "categories": [
     "controls"
   ],

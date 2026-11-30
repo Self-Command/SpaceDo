@@ -2,13 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "elastic-slider",
   "title": "Elastic Slider",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Slider with elastic rubber-band drag and magnetic snap feedback.",
   "dependencies": [
     "motion"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/use-controllable-state.json"
+    "https://www.spacedo.org/r/use-controllable-state.json"
   ],
   "files": [
     {
@@ -18,7 +18,7 @@
       "target": "@components/elastic-slider.tsx"
     }
   ],
-  "docs": "https://example.com/components/elastic-slider",
+  "docs": "https://www.spacedo.org/components/elastic-slider",
   "categories": [
     "controls"
   ],

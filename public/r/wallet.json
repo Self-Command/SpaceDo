@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "wallet",
   "title": "Wallet",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Leather wallet with cards you can peek at and pull out.",
   "dependencies": [
     "@base-ui/react",
@@ -16,7 +16,7 @@
       "target": "@components/wallet.tsx"
     }
   ],
-  "docs": "https://example.com/components/wallet",
+  "docs": "https://www.spacedo.org/components/wallet",
   "categories": [
     "illustrations"
   ],

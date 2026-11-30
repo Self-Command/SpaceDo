@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chevrons-up-down-icon",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Animated chevrons icon that morphs between up and down directions.",
   "dependencies": [
     "motion"
@@ -14,7 +14,7 @@
       "target": "@components/chevrons-up-down-icon.tsx"
     }
   ],
-  "docs": "https://example.com/components/chevrons-up-down-icon",
+  "docs": "https://www.spacedo.org/components/chevrons-up-down-icon",
   "categories": [
     "effects"
   ],

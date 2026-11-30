@@ -2,13 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "social-links-01",
   "title": "Social Links 01",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A social links section with a lined grid layout.",
   "dependencies": [
     "lucide-react"
   ],
   "registryDependencies": [
-    "http://localhost:3000/r/style.json"
+    "https://www.spacedo.org/r/style.json"
   ],
   "files": [
     {

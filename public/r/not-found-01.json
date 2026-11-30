@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "not-found-01",
   "title": "Not Found 01",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "A 404 page with a playable brick breaker game.",
   "dependencies": [
     "p5@^1.9.4",

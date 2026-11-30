@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "timescale",
   "title": "Timescale",
-  "author": "Your Name <you@example.com>",
+  "author": "BY9700 <hualuo9700@gmail.com>",
   "description": "Ruler-style timeline for plotting milestones along a horizontal or vertical axis.",
   "files": [
     {
@@ -12,7 +12,7 @@
       "target": "@components/timescale.tsx"
     }
   ],
-  "docs": "https://example.com/components/timescale",
+  "docs": "https://www.spacedo.org/components/timescale",
   "categories": [
     "data-display"
   ],

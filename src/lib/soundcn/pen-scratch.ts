@@ -7,5 +7,5 @@ export const penScratchSound: SoundAsset = {
   duration: 2.183,
   format: "mp3",
   license: "CC0",
-  author: "ncdai",
+  author: "Soundcn",
 }

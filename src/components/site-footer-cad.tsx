@@ -2,7 +2,7 @@ import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getDeployTarget, getStack } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
-import { BrandMark } from "@/components/brand-mark"
+import { BrandSignature } from "@/components/brand-signature"
 import { BRAND_NAME } from "@/components/brand-wordmark"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
@@ -214,7 +214,7 @@ export function SiteFooterCad() {
 
             <Field label="Approved by">
               <div className="flex h-full flex-col justify-end gap-2">
-                <BrandMark className="size-6" />
+                <BrandSignature />
                 <span className="border-t border-line pt-2 font-sans text-sm/none font-medium tracking-wide uppercase">
                   {USER.displayName}
                 </span>

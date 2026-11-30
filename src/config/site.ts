@@ -49,17 +49,18 @@ export const META_THEME_COLORS = {
 // Nav follows the feature switches, so a section that is off leaves no dead
 // link behind.
 export const MAIN_NAV: NavItem<Route>[] = [
-  ...(FEATURES.components
-    ? [{ title: "Components", href: "/components" as Route }]
-    : []),
-  ...(FEATURES.blocks ? [{ title: "Blocks", href: "/blocks" as Route }] : []),
-  ...(FEATURES.craft ? [{ title: "Craft", href: "/craft" as Route }] : []),
   ...(FEATURES.blog ? [{ title: "Blog", href: "/blog" as Route }] : []),
   ...(FEATURES.bookmarks
     ? [{ title: "Bookmarks", href: "/bookmarks" as Route }]
     : []),
-  ...(FEATURES.sponsors
-    ? [{ title: "Sponsors", href: "/sponsors" as Route }]
+  ...(FEATURES.insights
+    ? [{ title: "Insights", href: "/insights" as Route }]
+    : []),
+  ...(FEATURES.testimonials
+    ? [{ title: "Testimonials", href: "/testimonials" as Route }]
+    : []),
+  ...(FEATURES.timeline
+    ? [{ title: "Timeline", href: "/timeline" as Route }]
     : []),
 ]
 

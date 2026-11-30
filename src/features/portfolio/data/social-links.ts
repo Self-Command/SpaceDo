@@ -10,8 +10,8 @@ import type { SocialProfile } from "@/features/portfolio/types/social-links"
 export const SOCIAL = {
   x: {
     title: "𝕏",
-    handle: "@viliel",
-    href: "https://x.com/viliel",
+    handle: "@hualuo9700",
+    href: "https://x.com/hualuo9700",
     sameAs: true,
   },
   github: {
@@ -22,9 +22,8 @@ export const SOCIAL = {
   },
   bilibili: {
     title: "Bilibili",
-    handle: "viliel",
-    // Replace with your space URL, e.g. https://space.bilibili.com/<uid>
-    href: "https://space.bilibili.com/",
+    handle: "634631343",
+    href: "https://space.bilibili.com/634631343",
   },
 } satisfies Record<string, SocialProfile>
 

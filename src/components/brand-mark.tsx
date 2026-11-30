@@ -1,4 +1,4 @@
-// A 5x5 pixel "V" on a 256-unit square grid. Cells are 51.2 units because five
+// A 5x5 pixel "S" on a 256-unit square grid. Cells are 51.2 units because five
 // equal columns keep the mark balanced at every size the site renders it.
 const CELL_SIZE = 51.2
 
@@ -7,15 +7,17 @@ const CELL_SIZE = 51.2
 const OVERLAP = 0.5
 
 const CELLS = [
-  { x: 0, y: 0 },
-  { x: 204.8, y: 0 },
+  { x: 51.2, y: 0 },
+  { x: 102.4, y: 0 },
+  { x: 153.6, y: 0 },
   { x: 0, y: 51.2 },
-  { x: 204.8, y: 51.2 },
-  { x: 0, y: 102.4 },
-  { x: 204.8, y: 102.4 },
-  { x: 51.2, y: 153.6 },
-  { x: 153.6, y: 153.6 },
+  { x: 51.2, y: 102.4 },
+  { x: 102.4, y: 102.4 },
+  { x: 153.6, y: 102.4 },
+  { x: 204.8, y: 153.6 },
+  { x: 51.2, y: 204.8 },
   { x: 102.4, y: 204.8 },
+  { x: 153.6, y: 204.8 },
 ] as const
 
 const PAINTED_SIZE = CELL_SIZE + OVERLAP * 2

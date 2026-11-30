@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ProfilePage, WithContext } from "schema-dts"
 
 import { AD_PLACEMENTS, CARBON_ADS } from "@/config/ads"
+import { FEATURES } from "@/config/features"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { SITE_INFO, SITE_OPEN_GRAPH } from "@/config/site"
 import { JsonLdScript } from "@/lib/json-ld"
@@ -90,18 +91,26 @@ export default function HomePage() {
           <Separator />
 
           <Hello />
-          {hasSponsors && <SponsorsCarousel />}
+          {FEATURES.sponsors && hasSponsors && <SponsorsCarousel />}
           {hasTestimonials && <Testimonials />}
           {hasNumbers && <Numbers />}
           <Separator />
 
-          <Components />
-          <Separator />
+          {FEATURES.components && (
+            <>
+              <Components />
+              <Separator />
+            </>
+          )}
 
-          <Blocks />
-          <Separator />
+          {FEATURES.blocks && (
+            <>
+              <Blocks />
+              <Separator />
+            </>
+          )}
 
-          {hasBlogPosts && (
+          {FEATURES.blog && hasBlogPosts && (
             <>
               <Blog />
               <Separator />
@@ -143,7 +152,7 @@ export default function HomePage() {
             </>
           )}
 
-          {hasSponsors && <Sponsors />}
+          {FEATURES.sponsors && hasSponsors && <Sponsors />}
         </div>
       </div>
     </>

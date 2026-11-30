@@ -28,6 +28,7 @@ import {
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
+import { FEATURES, isPathEnabled } from "@/config/features"
 import { trackEvent } from "@/lib/events"
 import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
@@ -85,71 +86,73 @@ type BlockItem = {
   categories: string[]
 }
 
-const MENU_LINKS: CommandLinkItem[] = [
-  {
-    title: "Home",
-    href: "/",
-    kind: "page",
-    icon: <BrandMark />,
-    shortcut: "GH",
-  },
-  {
-    title: "Components",
-    href: "/components",
-    kind: "page",
-    icon: <ReactIcon />,
-    shortcut: "GC",
-  },
-  {
-    title: "Blocks",
-    href: "/blocks",
-    kind: "page",
-    icon: <GridViewIcon />,
-    shortcut: "GB",
-  },
-  {
-    title: "Craft",
-    href: "/craft",
-    kind: "page",
-    icon: <HugeiconsIcon icon={PenTool03Icon} aria-hidden />,
-    shortcut: "GR",
-  },
-  {
-    title: "Blog",
-    href: "/blog",
-    kind: "page",
-    icon: <NewsIcon />,
-    shortcut: "GL",
-  },
-  {
-    title: "Sponsors",
-    href: "/sponsors",
-    kind: "page",
-    icon: <FavouriteIcon />,
-    shortcut: "GS",
-  },
-  {
-    title: "Bookmarks",
-    href: "/bookmarks",
-    kind: "page",
-    icon: <BookmarkIcon />,
-    shortcut: "GM",
-  },
-  {
-    title: "Insights",
-    href: "/insights",
-    kind: "page",
-    icon: <LineChartIcon />,
-    shortcut: "GI",
-  },
-  {
-    title: "Testimonials",
-    href: "/testimonials",
-    kind: "page",
-    icon: <QuoteIcon strokeWidth={1.5} />,
-    shortcut: "GT",
-  },
-]
+const MENU_LINKS: CommandLinkItem[] = (
+  [
+    {
+      title: "Home",
+      href: "/",
+      kind: "page",
+      icon: <BrandMark />,
+      shortcut: "GH",
+    },
+    {
+      title: "Components",
+      href: "/components",
+      kind: "page",
+      icon: <ReactIcon />,
+      shortcut: "GC",
+    },
+    {
+      title: "Blocks",
+      href: "/blocks",
+      kind: "page",
+      icon: <GridViewIcon />,
+      shortcut: "GB",
+    },
+    {
+      title: "Craft",
+      href: "/craft",
+      kind: "page",
+      icon: <HugeiconsIcon icon={PenTool03Icon} aria-hidden />,
+      shortcut: "GR",
+    },
+    {
+      title: "Blog",
+      href: "/blog",
+      kind: "page",
+      icon: <NewsIcon />,
+      shortcut: "GL",
+    },
+    {
+      title: "Sponsors",
+      href: "/sponsors",
+      kind: "page",
+      icon: <FavouriteIcon />,
+      shortcut: "GS",
+    },
+    {
+      title: "Bookmarks",
+      href: "/bookmarks",
+      kind: "page",
+      icon: <BookmarkIcon />,
+      shortcut: "GM",
+    },
+    {
+      title: "Insights",
+      href: "/insights",
+      kind: "page",
+      icon: <LineChartIcon />,
+      shortcut: "GI",
+    },
+    {
+      title: "Testimonials",
+      href: "/testimonials",
+      kind: "page",
+      icon: <QuoteIcon strokeWidth={1.5} />,
+      shortcut: "GT",
+    },
+  ] satisfies CommandLinkItem[]
+).filter((item) => isPathEnabled(item.href))
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
   {
@@ -335,7 +338,7 @@ export function CommandMenu({
   )
 
   const componentsGroup = useMemo(() => {
-    if (!components || components.length === 0) {
+    if (!FEATURES.components || !components || components.length === 0) {
       return null
     }
 
@@ -363,7 +366,7 @@ export function CommandMenu({
   }, [components, handleOpenLink])
 
   const blocksGroup = useMemo(() => {
-    if (!blocks || blocks.length === 0) {
+    if (!FEATURES.blocks || !blocks || blocks.length === 0) {
       return null
     }
 
@@ -395,19 +398,21 @@ export function CommandMenu({
 
   const blogLinks = useMemo(
     () =>
-      docs
-        .filter((doc) => doc.category === "blog")
-        .map<CommandLinkItem>((doc) => ({
-          title: doc.title,
-          href: `/blog/${doc.slug}`,
-          kind: "page",
-          keywords: ["blog"],
-        })),
+      FEATURES.blog
+        ? docs
+            .filter((doc) => doc.category === "blog")
+            .map<CommandLinkItem>((doc) => ({
+              title: doc.title,
+              href: `/blog/${doc.slug}`,
+              kind: "page",
+              keywords: ["blog"],
+            }))
+        : [],
     [docs]
   )
 
   const bookmarksGroup = useMemo(() => {
-    if (!bookmarks || bookmarks.length === 0) {
+    if (!FEATURES.bookmarks || !bookmarks || bookmarks.length === 0) {
       return null
     }
 

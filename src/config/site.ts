@@ -4,6 +4,8 @@ import type { NavItem } from "@/types/nav"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
+import { FEATURES } from "./features"
+
 export const SITE_INFO = {
   name: USER.displayName,
   url: process.env.NEXT_PUBLIC_APP_URL || "https://example.com",
@@ -43,27 +45,21 @@ export const META_THEME_COLORS = {
   dark: "#09090b",
 }
 
+// Nav follows the feature switches, so a section that is off leaves no dead
+// link behind.
 export const MAIN_NAV: NavItem<Route>[] = [
-  {
-    title: "Components",
-    href: "/components",
-  },
-  {
-    title: "Blocks",
-    href: "/blocks",
-  },
-  {
-    title: "Craft",
-    href: "/craft",
-  },
-  // {
-  //   title: "Blog",
-  //   href: "/blog",
-  // },
-  {
-    title: "Sponsors",
-    href: "/sponsors",
-  },
+  ...(FEATURES.components
+    ? [{ title: "Components", href: "/components" as Route }]
+    : []),
+  ...(FEATURES.blocks ? [{ title: "Blocks", href: "/blocks" as Route }] : []),
+  ...(FEATURES.craft ? [{ title: "Craft", href: "/craft" as Route }] : []),
+  ...(FEATURES.blog ? [{ title: "Blog", href: "/blog" as Route }] : []),
+  ...(FEATURES.bookmarks
+    ? [{ title: "Bookmarks", href: "/bookmarks" as Route }]
+    : []),
+  ...(FEATURES.sponsors
+    ? [{ title: "Sponsors", href: "/sponsors" as Route }]
+    : []),
 ]
 
 export const MOBILE_NAV: NavItem<Route>[] = [

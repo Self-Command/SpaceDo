@@ -53,3 +53,29 @@ export function getMarkSVG() {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 256">${cells}</svg>`
 }
+
+/** The same 5x5 cells drawn as 1px outlines, for the drafting-sheet hero. */
+export function BrandMarkOutline(props: React.ComponentProps<"svg">) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 256 256"
+      aria-hidden
+      {...props}
+    >
+      {CELLS.map((cell) => (
+        <rect
+          key={`${cell.x}-${cell.y}`}
+          x={cell.x}
+          y={cell.y}
+          width={CELL_SIZE}
+          height={CELL_SIZE}
+          stroke="currentColor"
+          strokeWidth={2}
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+    </svg>
+  )
+}

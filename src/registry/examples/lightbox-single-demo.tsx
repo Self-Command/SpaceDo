@@ -75,7 +75,7 @@ export default function LightboxSingleDemo() {
 }
 
 const IMAGE = {
-  src: "https://assets.chanhdai.com/images/craft/2098000111234343170-2-1000w.webp",
+  src: "/brand/placeholder.png",
   alt: "The whole cabinet from the front: iPhones and their boxes on two shelves, and an iPad with its box on the bottom shelf.",
   caption: "Apple Museum cabinet",
   width: 1000,

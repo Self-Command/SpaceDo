@@ -14,14 +14,15 @@ export default function TestimonialDemo() {
   return (
     <a
       className="block w-80 max-w-full rounded-xl inset-ring-1 inset-ring-foreground/10 transition-[background-color] ease-out hover:bg-accent/50"
-      href="https://x.com/rauchg/status/1978913158514237669"
+      href="https://x.com/example/status/1"
       target="_blank"
       rel="noopener noreferrer"
     >
       <Testimonial>
         <TestimonialQuote className="font-serif">
           <p>
-            awesome. Love the components, especially slide-to-unlock. Great job
+            Clean components and clear docs. I shipped a landing page in a
+            weekend.
           </p>
         </TestimonialQuote>
 
@@ -29,14 +30,14 @@ export default function TestimonialDemo() {
           <TestimonialAvatar>
             <TestimonialAvatarImg
               // Demo avatar only. Replace it with your own URL.
-              src="https://assets.chanhdai.com/avatars/x/rauchg.webp"
-              alt="Guillermo Rauch"
+              src="/brand/avatar.png"
+              alt="Alex Chen"
             />
             <TestimonialAvatarRing />
           </TestimonialAvatar>
 
           <TestimonialAuthorName>
-            Guillermo Rauch
+            Alex Chen
             <TestimonialVerifiedBadge className="text-info">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <path
@@ -46,7 +47,7 @@ export default function TestimonialDemo() {
               </svg>
             </TestimonialVerifiedBadge>
           </TestimonialAuthorName>
-          <TestimonialAuthorTagline>CEO at Vercel</TestimonialAuthorTagline>
+          <TestimonialAuthorTagline>Frontend Engineer</TestimonialAuthorTagline>
         </TestimonialAuthor>
       </Testimonial>
     </a>

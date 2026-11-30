@@ -20,33 +20,33 @@ export default function GlowCardGridDemo() {
 // Demo avatars only. Replace them with your own URLs.
 const CARDS = [
   {
-    name: "shadcn",
-    handle: "@shadcn",
-    avatar: "https://assets.chanhdai.com/avatars/x/shadcn.webp",
+    name: "Alex Chen",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "OrcDev",
-    handle: "@orcdev",
-    avatar: "https://assets.chanhdai.com/avatars/x/orcdev.webp",
+    name: "Priya Nair",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "David Haz",
-    handle: "@davidhaz",
-    avatar: "https://assets.chanhdai.com/avatars/x/davidhaz.webp",
+    name: "Sam Ortiz",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "Shu",
-    handle: "@shuding",
-    avatar: "https://assets.chanhdai.com/avatars/x/shuding.webp",
+    name: "Jordan Lee",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "Emil Kowalski",
-    handle: "@emilkowalski",
-    avatar: "https://assets.chanhdai.com/avatars/x/emilkowalski.webp",
+    name: "Maya Thompson",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "Chánh Đại",
-    handle: "@iamncdai",
-    avatar: "https://assets.chanhdai.com/avatars/x/iamncdai.webp",
+    name: "Daniel Park",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
 ]

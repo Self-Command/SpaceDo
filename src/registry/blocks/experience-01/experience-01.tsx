@@ -24,62 +24,52 @@ export function Experience01() {
 
 const EXPERIENCE: ExperienceItemType[] = [
   {
-    id: "shadcncraft",
-    companyName: "shadcncraft",
-    companyLogo: "https://assets.chanhdai.com/images/companies/shadcncraft.svg",
-    companyWebsite: "https://shadcncraft.com",
+    id: "acme-studio",
+    companyName: "Acme Studio",
+    companyLogo: "/brand/placeholder.png",
+    companyWebsite: "https://example.com",
     positions: [
       {
         id: "1",
-        title: "Design Engineer",
+        title: "Senior Frontend Engineer",
         employmentPeriod: {
           start: "01.2026",
         },
         employmentType: "Full-time",
         icon: <CodeXmlIcon />,
         description:
-          "- Work on the registry and React component library.\n- Design and build Pro application components and blocks, from Figma to production-ready React.",
-        skills: [
-          "TypeScript",
-          "Next.js",
-          "Tailwind CSS",
-          "shadcn/registry",
-          "Figma",
-        ],
+          "- Build and maintain the shared component library.\n- Design and ship new blocks, from Figma to production-ready React.",
+        skills: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Figma"],
         isExpanded: true,
       },
     ],
     isCurrentEmployer: true,
   },
   {
-    id: "quaric",
-    companyName: "Quaric",
-    companyLogo: "https://assets.chanhdai.com/images/companies/quaric.svg",
-    companyWebsite: "https://quaric.com",
+    id: "globex-digital",
+    companyName: "Globex Digital",
+    companyLogo: "/brand/placeholder.png",
+    companyWebsite: "https://example.com",
     positions: [
       {
         id: "2",
-        title: "Design Engineer",
+        title: "Frontend Engineer",
         employmentPeriod: {
           start: "03.2024",
         },
         employmentType: "Part-time",
         icon: <CodeXmlIcon />,
-        description: `- Integrated VNPAY-QR for secure transactions.
-- Registered the e-commerce site with [online.gov.vn](https://online.gov.vn) for compliance.
-- Developed online ordering to streamline purchases.
-- Build and maintain ZaDark.com with Docusaurus, integrating AdSense.
-- Develop and maintain the ZaDark extension for Zalo Web on Chrome, Safari, Edge, and Firefox — with 15,000+ active users via Chrome Web Store.`,
+        description: `- Built the marketing site and blog with Next.js.
+- Shipped a checkout flow and reduced drop-off at the last step.
+- Wrote the shared UI components used by three products.
+- Documented the design tokens and kept the style guide in sync.`,
         skills: [
           "Next.js",
-          "Strapi",
-          "Auth0",
-          "VNPAY-QR",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
           "Docker",
-          "NGINX",
           "Google Cloud",
-          "Docusaurus",
-          "Extension",
           "Research",
           "Project Management",
         ],

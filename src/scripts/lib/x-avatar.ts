@@ -1,5 +1,5 @@
 const AVATAR_URL_PATTERN =
-  /https:\/\/assets\.chanhdai\.com\/avatars\/x\/(\w+)\.webp/g
+  /https:\/\/assets\.example\.com\/avatars\/x\/(\w+)\.webp/g
 
 const PROFILE_IMAGE_PREFIX = "https://pbs.twimg.com/profile_images/"
 

@@ -97,7 +97,7 @@ describe("component docs", () => {
         }
 
         const commands = [
-          ...cli.matchAll(/npx shadcn@latest add @ncdai\/([\w-]+)/g),
+          ...cli.matchAll(/npx shadcn@latest add @yourname\/([\w-]+)/g),
         ].map((match) => match[1])
         const prompts = [
           ...(prompt ?? "").matchAll(/<InstallPrompt name="([^"]+)" \/>/g),

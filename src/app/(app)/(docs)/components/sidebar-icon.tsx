@@ -1,6 +1,6 @@
 export function SidebarIcon(props: React.ComponentPropsWithoutRef<"svg">) {
   return (
-    // Icon designed by @ncdai
+    // Icon designed by the original author
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"

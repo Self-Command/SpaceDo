@@ -64,8 +64,7 @@ export default function AppleAccordionDemo() {
   )
 }
 
-const COVER =
-  "https://assets.chanhdai.com/registry/images/components/apple-carousel/5.webp"
+const COVER = "/brand/placeholder.png"
 
 const ITEMS = [
   {
@@ -73,47 +72,41 @@ const ITEMS = [
     title: "Quang Ninh",
     description:
       "Home to Ha Long Bay, where nearly two thousand limestone islands rise from emerald water.",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/1.webp",
+    image: "/brand/placeholder.png",
   },
   {
     value: "an-giang",
     title: "An Giang",
     description:
       "Rice fields, floating markets, and the Tra Su cajuput forest in the heart of the Mekong Delta.",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/2.webp?v=2",
+    image: "/brand/placeholder.png",
   },
   {
     value: "ninh-binh",
     title: "Ninh Binh",
     description:
       "Boats drift through limestone caves at Trang An, a UNESCO World Heritage site.",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/3.webp",
+    image: "/brand/placeholder.png",
   },
   {
     value: "hue",
     title: "Hue",
     description:
       "The former imperial capital, with its Citadel and royal tombs along the Perfume River.",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/4.webp",
+    image: "/brand/placeholder.png",
   },
   {
     value: "ho-chi-minh-city",
     title: "Ho Chi Minh City",
     description:
       "The country’s largest city, busy day and night, with street food on every corner.",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/6.webp",
+    image: "/brand/placeholder.png",
   },
   {
     value: "da-nang",
     title: "Da Nang",
     description:
       "Long sandy beaches, the Dragon Bridge, and the Marble Mountains just south of the city.",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/7.webp",
+    image: "/brand/placeholder.png",
   },
 ]

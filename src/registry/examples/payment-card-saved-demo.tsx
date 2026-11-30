@@ -24,7 +24,7 @@ export default function PaymentCardSavedDemo() {
             <PaymentCardContactless />
             <PaymentCardNumber value="4242 4242 4242 4242" masked />
             <PaymentCardExpiry>12/30</PaymentCardExpiry>
-            <PaymentCardName>NGUYEN CHANH DAI</PaymentCardName>
+            <PaymentCardName>YOUR NAME</PaymentCardName>
             <PaymentCardBrand brand="visa" />
           </PaymentCardFront>
         </PaymentCard>
@@ -40,7 +40,7 @@ export default function PaymentCardSavedDemo() {
             <PaymentCardContactless />
             <PaymentCardNumber value="5555 5555 5555 4444" masked />
             <PaymentCardExpiry>09/29</PaymentCardExpiry>
-            <PaymentCardName>NGUYEN CHANH DAI</PaymentCardName>
+            <PaymentCardName>YOUR NAME</PaymentCardName>
             <PaymentCardBrand brand="mastercard" />
           </PaymentCardFront>
         </PaymentCard>

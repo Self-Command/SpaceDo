@@ -37,7 +37,7 @@ export default function PaymentCardDemo() {
             <PaymentCardContactless />
             <PaymentCardNumber value="4242 4242 4242 4242" />
             <PaymentCardExpiry>12/30</PaymentCardExpiry>
-            <PaymentCardName>NGUYEN CHANH DAI</PaymentCardName>
+            <PaymentCardName>YOUR NAME</PaymentCardName>
             <PaymentCardBrand brand="visa" />
             <PaymentCardGlare />
           </PaymentCardFront>

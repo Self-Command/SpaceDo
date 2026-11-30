@@ -20,43 +20,23 @@ export default function Team01() {
 // Demo avatars only. Replace them with your own URLs.
 const CARDS = [
   {
-    name: "shadcn",
-    handle: "@shadcn",
-    avatar: "https://assets.chanhdai.com/avatars/x/shadcn.webp",
+    name: "Alex Chen",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "Evil Rabbit",
-    handle: "@evilrabbit_",
-    avatar: "https://assets.chanhdai.com/avatars/x/evilrabbit_.webp",
+    name: "Priya Nair",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "OrcDev",
-    handle: "@orcdev",
-    avatar: "https://assets.chanhdai.com/avatars/x/orcdev.webp",
+    name: "Sam Ortiz",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
   {
-    name: "David Haz",
-    handle: "@davidhaz",
-    avatar: "https://assets.chanhdai.com/avatars/x/davidhaz.webp",
-  },
-  {
-    name: "Shu",
-    handle: "@shuding",
-    avatar: "https://assets.chanhdai.com/avatars/x/shuding.webp",
-  },
-  {
-    name: "Emil Kowalski",
-    handle: "@emilkowalski",
-    avatar: "https://assets.chanhdai.com/avatars/x/emilkowalski.webp",
-  },
-  {
-    name: "Aaron",
-    handle: "@aaronmahlke",
-    avatar: "https://assets.chanhdai.com/avatars/x/aaronmahlke.webp",
-  },
-  {
-    name: "Chánh Đại",
-    handle: "@iamncdai",
-    avatar: "https://assets.chanhdai.com/avatars/x/iamncdai.webp",
+    name: "Jordan Lee",
+    handle: "@example",
+    avatar: "/brand/avatar.png",
   },
 ]

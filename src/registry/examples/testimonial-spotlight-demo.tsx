@@ -15,28 +15,31 @@ export default function TestimonialSpotlightDemo() {
   return (
     <a
       className="block w-72 max-w-full"
-      href="https://x.com/shadcn/status/2032193591133495700"
+      href="https://x.com/example/status/2"
       target="_blank"
       rel="noopener noreferrer"
     >
       <TestimonialSpotlight className="[--spotlight-color:rgba(219,39,119,0.15)] dark:[--spotlight-color:rgba(255,255,255,0.2)]">
         <Testimonial>
           <TestimonialQuote className="font-serif">
-            <p>You’re doing amazing work.</p>
+            <p>
+              The defaults look right in both light and dark mode, so we stopped
+              fighting the styles.
+            </p>
           </TestimonialQuote>
 
           <TestimonialAuthor>
             <TestimonialAvatar>
               <TestimonialAvatarImg
                 // Demo avatar only. Replace it with your own URL.
-                src="https://assets.chanhdai.com/avatars/x/shadcn.webp"
-                alt="shadcn"
+                src="/brand/avatar.png"
+                alt="Priya Nair"
               />
               <TestimonialAvatarRing />
             </TestimonialAvatar>
 
             <TestimonialAuthorName>
-              shadcn
+              Priya Nair
               <TestimonialVerifiedBadge className="text-info">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                   <path
@@ -47,9 +50,7 @@ export default function TestimonialSpotlightDemo() {
               </TestimonialVerifiedBadge>
             </TestimonialAuthorName>
 
-            <TestimonialAuthorTagline>
-              Creator of shadcn/ui
-            </TestimonialAuthorTagline>
+            <TestimonialAuthorTagline>Design Lead</TestimonialAuthorTagline>
           </TestimonialAuthor>
         </Testimonial>
       </TestimonialSpotlight>

@@ -1,14 +1,14 @@
 ---
 title: Brand Assets Menu
 description: Context menu for copying brand SVGs and opening asset links.
-image: https://assets.chanhdai.com/images/blog/brand-assets-menu.webp
+image: /brand/placeholder.png
 createdAt: 2026-05-07
 updatedAt: 2026-05-07
 ---
 
 <ComponentPreview
   name="brand-assets-menu-demo"
-  openInV0Url="https://chanhdai.com/r/brand-assets-menu.json"
+  openInV0Url="https://example.com/r/brand-assets-menu.json"
 />
 
 <DocDependencies name="brand-assets-menu" />
@@ -28,7 +28,7 @@ updatedAt: 2026-05-07
 <TabsContent value="cli">
 
 ```bash
-npx shadcn@latest add @ncdai/brand-assets-menu
+npx shadcn@latest add @yourname/brand-assets-menu
 ```
 
 </TabsContent>
@@ -85,11 +85,11 @@ import { BrandAssetsMenu } from "@/components/brand-assets-menu"
 
 ```tsx
 <BrandAssetsMenu
-  logomark={<ChanhDaiMark />}
+  logomark={<BrandMark />}
   logomarkSVG="<svg>...</svg>"
   logotypeSVG="<svg>...</svg>"
-  brandGuidelinesURL="https://chanhdai.com/blog/chanhdai-brand"
-  brandAssetsURL="https://assets.chanhdai.com/chanhdai-brand.zip"
+  brandGuidelinesURL="https://example.com/blog"
+  brandAssetsURL="/brand/placeholder.png"
 >
   <Link />
 </BrandAssetsMenu>

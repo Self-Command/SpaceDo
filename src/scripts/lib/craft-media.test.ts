@@ -10,14 +10,14 @@ import {
 describe("parseXPostId", () => {
   it("reads the ID from a post URL", () => {
     expect(
-      parseXPostId("https://x.com/iamncdai/status/2101608687702053067")
+      parseXPostId("https://x.com/example/status/2101608687702053067")
     ).toBe("2101608687702053067")
   })
 
   it("ignores query strings and trailing paths", () => {
     expect(
       parseXPostId(
-        "https://twitter.com/iamncdai/status/2101608687702053067/video/1?s=20"
+        "https://twitter.com/example/status/2101608687702053067/video/1?s=20"
       )
     ).toBe("2101608687702053067")
   })
@@ -27,7 +27,7 @@ describe("parseXPostId", () => {
   })
 
   it("rejects anything that is not a post", () => {
-    expect(parseXPostId("https://x.com/iamncdai")).toBeNull()
+    expect(parseXPostId("https://x.com/example")).toBeNull()
     expect(parseXPostId("business-card")).toBeNull()
   })
 })
@@ -66,8 +66,8 @@ describe("formatCraftMediaSnippet", () => {
       })
     ).toBe(`media: {
   type: "video",
-  src: "https://assets.chanhdai.com/videos/craft/2101608687702053067-1600w.mp4",
-  poster: "https://assets.chanhdai.com/images/craft/2101608687702053067.webp",
+  src: "https://assets.example.com/videos/craft/2101608687702053067-1600w.mp4",
+  poster: "https://assets.example.com/images/craft/2101608687702053067.webp",
   width: 1600,
   height: 1004,
 },`)

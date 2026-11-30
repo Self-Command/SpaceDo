@@ -46,50 +46,38 @@ type Article = {
 const articles: Article[] = [
   {
     id: "1",
-    title:
-      "Apple unveils iPhone 17 Pro: Aluminum frame returns, new colors, upgraded camera",
-    coverUrl:
-      "https://assets.chanhdai.com/registry/images/blocks/blog-01/1.webp",
+    title: "A practical guide to design tokens in a component library",
+    coverUrl: "/brand/placeholder.png",
     createdAt: "2025-09-13",
   },
   {
     id: "2",
-    title:
-      'While the world is expecting AGI, François Chollet is showing just how "naive" AI can be',
-    coverUrl:
-      "https://assets.chanhdai.com/registry/images/blocks/blog-01/2.webp",
+    title: "Building accessible forms with React server actions",
+    coverUrl: "/brand/placeholder.png",
     createdAt: "2025-04-21",
   },
   {
     id: "3",
-    title:
-      "Apple introduces iPhone 16e: A powerful new model for the iPhone 16 lineup",
-    coverUrl:
-      "https://assets.chanhdai.com/registry/images/blocks/blog-01/3.webp",
+    title: "Lessons from shipping dark mode across forty screens",
+    coverUrl: "/brand/placeholder.png",
     createdAt: "2025-02-20",
   },
   {
     id: "4",
-    title:
-      "Apple unveils MacBook Pro M4: Same design, base model now with 16GB RAM, priced from $1,599",
-    coverUrl:
-      "https://assets.chanhdai.com/registry/images/blocks/blog-01/4.webp",
+    title: "Structuring a Next.js app that stays easy to change",
+    coverUrl: "/brand/placeholder.png",
     createdAt: "2024-10-31",
   },
   {
     id: "5",
-    title:
-      "Apple unveils new Mac mini M4: Smaller, 16GB RAM on the base model, priced from $599",
-    coverUrl:
-      "https://assets.chanhdai.com/registry/images/blocks/blog-01/5.webp",
+    title: "Notes on motion design for interface components",
+    coverUrl: "/brand/placeholder.png",
     createdAt: "2024-10-31",
   },
   {
     id: "6",
-    title:
-      "Apple unveils iMac M4: Unchanged design, more powerful M4 chip, RAM starts at 16GB, priced from $1,299",
-    coverUrl:
-      "https://assets.chanhdai.com/registry/images/blocks/blog-01/6.webp",
+    title: "A blog post about design systems",
+    coverUrl: "/brand/placeholder.png",
     createdAt: "2024-10-29",
   },
 ]

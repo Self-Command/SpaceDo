@@ -11,7 +11,7 @@ import {
 import { useSound } from "@/registry/hooks/sound/use-sound"
 
 export default function SlideToUnlockDemo() {
-  const [play] = useSound("https://assets.chanhdai.com/sounds/ios/unlock.mp3", {
+  const [play] = useSound("/sounds/ios/unlock.wav", {
     volume: 0.5,
   })
 

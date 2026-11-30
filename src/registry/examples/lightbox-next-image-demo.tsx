@@ -88,14 +88,14 @@ export default function LightboxNextImageDemo() {
 
 const PHOTOS = [
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/6-2048w.webp",
+    src: "/brand/placeholder.png",
     alt: "Skyscrapers along the Saigon River at sunset, with the Bitexco Financial Tower in the middle.",
     caption: "Saigon River, Ho Chi Minh City",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/7-2048w.webp",
+    src: "/brand/placeholder.png",
     alt: "The Dragon Bridge lit up at night under a purple sky, reflected in the river.",
     caption: "Dragon Bridge, Da Nang",
     width: 2048,

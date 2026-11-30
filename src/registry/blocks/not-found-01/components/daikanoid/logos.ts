@@ -19,15 +19,6 @@ export interface LogoDef {
   rowOffset?: number
 }
 
-const chanhdai: LogoDef = {
-  name: "ChanhDai",
-  brickWidth: 80,
-  rowScale: 3,
-  colOffset: 1,
-  rowOffset: 0,
-  pattern: [".XX.XXX.", "X...X..X", "X...X..X", ".XX.XXX."],
-}
-
 const vercel: LogoDef = {
   name: "Vercel",
   brickWidth: 40,
@@ -49,7 +40,7 @@ const vercel: LogoDef = {
   ],
 }
 
-export const LOGOS: LogoDef[] = [chanhdai, vercel]
+export const LOGOS: LogoDef[] = [vercel]
 
 export function getLogoIndex(name?: string | null): number {
   if (!name) return 0

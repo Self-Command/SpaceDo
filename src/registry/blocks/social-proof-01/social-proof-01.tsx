@@ -193,7 +193,7 @@ const COMPANY_LIST = [
     },
   },
   {
-    name: "shadcncraft",
+    name: "Example Co",
     logo: function (props: React.ComponentProps<"svg">) {
       return (
         <svg viewBox="0 0 320 96" fill="currentColor" {...props}>

@@ -9,34 +9,30 @@ export default function WorkExperienceDemo() {
 
 const WORK_EXPERIENCE: ExperienceItemType[] = [
   {
-    id: "quaric",
-    companyName: "Quaric",
-    companyLogo: "https://assets.chanhdai.com/images/companies/quaric.svg",
-    companyWebsite: "https://quaric.com",
+    id: "globex-digital",
+    companyName: "Globex Digital",
+    companyLogo: "/brand/placeholder.png",
+    companyWebsite: "https://example.com",
     positions: [
       {
         id: "2",
-        title: "Design Engineer",
+        title: "Frontend Engineer",
         employmentPeriod: {
           start: "03.2024",
         },
         employmentType: "Part-time",
         icon: <CodeXmlIcon />,
-        description: `- Integrated VNPAY-QR for secure transactions.
-- Registered the e-commerce site with [online.gov.vn](https://online.gov.vn) for compliance.
-- Developed online ordering to streamline purchases.
-- Build and maintain ZaDark.com with Docusaurus, integrating AdSense.
-- Develop and maintain the ZaDark extension for Zalo Web on Chrome, Safari, Edge, and Firefox — with 15,000+ active users via Chrome Web Store.`,
+        description: `- Built the marketing site and blog with Next.js.
+- Shipped a checkout flow and reduced drop-off at the last step.
+- Wrote the shared UI components used by three products.
+- Documented the design tokens and kept the style guide in sync.`,
         skills: [
           "Next.js",
-          "Strapi",
-          "Auth0",
-          "VNPAY-QR",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
           "Docker",
-          "NGINX",
           "Google Cloud",
-          "Docusaurus",
-          "Extension",
           "Research",
           "Project Management",
         ],

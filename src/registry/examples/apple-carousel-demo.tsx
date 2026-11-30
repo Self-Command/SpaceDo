@@ -53,44 +53,37 @@ export default function AppleCarouselDemo() {
 const ITEMS = [
   {
     title: "Quang Ninh",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/1.webp",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/Quảng_Ninh_province",
   },
   {
     title: "An Giang",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/2.webp?v=2",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/An_Giang_province",
   },
   {
     title: "Ninh Binh",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/3.webp",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/Ninh_Bình_province",
   },
   {
     title: "Hue",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/4.webp",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/Huế",
   },
   {
     title: "Ninh Binh",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/5.webp",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/Ninh_Bình_province",
   },
   {
     title: "Ho Chi Minh City",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/6.webp",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City",
   },
   {
     title: "Da Nang",
-    image:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/7.webp",
+    image: "/brand/placeholder.png",
     href: "https://en.wikipedia.org/wiki/Da_Nang",
   },
 ]

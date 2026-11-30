@@ -3,10 +3,10 @@ import { PullQuote } from "@/registry/components/pull-quote"
 export default function PullQuoteDemo() {
   return (
     <PullQuote
-      authorName="Guillermo Rauch"
-      authorTagline="CEO at Vercel"
-      url="https://x.com/rauchg/status/1978913158514237669"
-      quote="awesome. Love the components, especially slide-to-unlock. Great job"
+      authorName="Jordan Lee"
+      authorTagline="Staff Engineer"
+      url="https://x.com/example/status/3"
+      quote="Every block fits together without custom overrides."
     />
   )
 }

@@ -8,13 +8,6 @@ const fontSans = GeistSans
 
 const fontSerif = GeistSerif
 
-const fontHandwritten = localFont({
-  src: "../assets/fonts/ChanhDaiNotes-Regular.woff2",
-  weight: "400",
-  display: "swap",
-  variable: "--font-handwritten",
-})
-
 const fontMono = localFont({
   src: "../assets/fonts/PaperMono[wght].woff2",
   display: "swap",
@@ -34,8 +27,10 @@ export const fontVariables = cn(
   fontSans.variable,
   fontMono.variable,
   fontSerif.variable,
-  fontHandwritten.variable,
   fontChicagoKare.variable,
   "[--font-sans:var(--font-geist-sans)]",
-  "[--font-serif:var(--font-geist-serif)]"
+  "[--font-serif:var(--font-geist-serif)]",
+  // The margin notes use a system handwriting face so the repo ships no
+  // third-party script font.
+  "[--font-handwritten:'Segoe_Script','Bradley_Hand',cursive]"
 )

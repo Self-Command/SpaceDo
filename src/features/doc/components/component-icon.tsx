@@ -49,7 +49,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   "apple-hello-effect": <AppleIcon />,
   "shimmering-text": <ZapIcon />,
   "slide-to-unlock": (
-    // Icon designed by @ncdai
+    // Icon designed by the original author
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -69,7 +69,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   "testimonials-marquee": <GalleryHorizontalEndIcon />,
   "github-stars": <Star />,
   "github-contributions": (
-    // Icon designed by @ncdai
+    // Icon designed by the original author
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden>
       <path
         fill="currentColor"
@@ -98,7 +98,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   twemoji: <XIcon />,
   "theme-toggle-effect": <PaintbrushIcon />,
   "elastic-slider": (
-    // Icon designed by @ncdai
+    // Icon designed by the original author
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -111,7 +111,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
     </svg>
   ),
   "toc-minimap": (
-    // Icon designed by @ncdai
+    // Icon designed by the original author
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -151,7 +151,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   "share-menu": <ShareIcon />,
   "spotlight-logo": <BrandMark />,
   timescale: (
-    // Icon designed by @ncdai
+    // Icon designed by the original author
     <svg
       viewBox="0 0 24 24"
       stroke="currentColor"

@@ -100,63 +100,56 @@ export default function LightboxThumbnailsDemo() {
 
 const PHOTOS = [
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/1-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/1-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "Limestone islands rising from turquoise water in Ha Long Bay, with tour boats near a sandy beach.",
     caption: "Ha Long Bay, Quang Ninh",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/2-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/2-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "A narrow waterway under an arch of cajuput trees, their trunks reflected in the still green water.",
     caption: "Tra Su Forest, An Giang",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/3-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/3-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "A traditional pavilion on the water at the foot of steep limestone mountains.",
     caption: "Trang An, Ninh Binh",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/4-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/4-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "A gate tower with tiered roofs on top of an old stone wall, framed by bare trees.",
     caption: "Imperial City, Hue",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/5-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/5-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "An aerial view of a pagoda complex among trees, with a lake and mountains in the distance.",
     caption: "Bai Dinh Pagoda, Ninh Binh",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/6-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/6-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "Skyscrapers along the Saigon River at sunset, with the Bitexco Financial Tower in the middle.",
     caption: "Saigon River, Ho Chi Minh City",
     width: 2048,
     height: 1152,
   },
   {
-    src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/7-2048w.webp",
-    thumbnail:
-      "https://assets.chanhdai.com/registry/images/components/apple-carousel/7-640w.webp",
+    src: "/brand/placeholder.png",
+    thumbnail: "/brand/placeholder.png",
     alt: "The Dragon Bridge lit up at night under a purple sky, reflected in the river.",
     caption: "Dragon Bridge, Da Nang",
     width: 2048,

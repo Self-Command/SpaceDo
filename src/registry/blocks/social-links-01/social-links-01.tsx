@@ -67,33 +67,33 @@ function SocialLinkItem({ icon, title, href }: SocialLink) {
 
 const SOCIAL_LINKS: SocialLink[] = [
   {
-    icon: "https://assets.chanhdai.com/images/link-icons/x.webp",
+    icon: "/brand/placeholder.png",
     title: "X",
-    href: "https://x.com/iamncdai",
+    href: "https://x.com/yourname",
   },
   {
-    icon: "https://assets.chanhdai.com/images/link-icons/github.webp",
+    icon: "/brand/placeholder.png",
     title: "GitHub",
-    href: "https://github.com/ncdai",
+    href: "https://github.com/yourname",
   },
   {
-    icon: "https://assets.chanhdai.com/images/link-icons/linkedin.webp",
+    icon: "/brand/placeholder.png",
     title: "LinkedIn",
-    href: "https://linkedin.com/in/ncdai",
+    href: "https://linkedin.com/in/yourname",
   },
   {
-    icon: "https://assets.chanhdai.com/images/link-icons/dailydotdev.webp",
+    icon: "/brand/placeholder.png",
     title: "daily.dev",
-    href: "https://app.daily.dev/ncdai",
+    href: "https://app.daily.dev/yourname",
   },
   {
-    icon: "https://assets.chanhdai.com/images/link-icons/discord.webp",
+    icon: "/brand/placeholder.png",
     title: "Discord",
-    href: "https://discord.com/users/1186630645443739651",
+    href: "https://discord.com/invite/yourname",
   },
   {
-    icon: "https://assets.chanhdai.com/images/link-icons/youtube.webp",
+    icon: "/brand/placeholder.png",
     title: "YouTube",
-    href: "https://www.youtube.com/@ncdai",
+    href: "https://www.youtube.com/@yourname",
   },
 ]

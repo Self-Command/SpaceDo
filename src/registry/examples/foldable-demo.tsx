@@ -12,19 +12,19 @@ import {
 } from "@/registry/components/foldable"
 
 const PROFILE = {
-  username: "ncdai",
-  displayName: "Chánh Đại",
+  username: "yourname",
+  displayName: "Your Name",
   jobTitle: "Design Engineer",
-  bio: "Creating with code. Small details matter.",
+  bio: "Your one-line bio goes here.",
   pronouns: "he/him",
-  avatar: "https://assets.chanhdai.com/images/chanhdai-avatar-ghibli.webp",
+  avatar: "/brand/placeholder.png",
 }
 
 const CONTACTS = [
-  { label: "Web", value: "chanhdai.com" },
-  { label: "GitHub", value: "ncdai" },
-  { label: "X", value: "@iamncdai" },
-  { label: "LinkedIn", value: "ncdai" },
+  { label: "Web", value: "example.com" },
+  { label: "GitHub", value: "yourname" },
+  { label: "X", value: "@yourname" },
+  { label: "LinkedIn", value: "yourname" },
 ]
 
 export default function FoldableDemo() {

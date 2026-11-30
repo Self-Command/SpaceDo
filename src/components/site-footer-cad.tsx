@@ -21,7 +21,6 @@ const INSPIRED_BY = [
   "Devouring Details",
   "Skiper UI",
   "Making Software",
-  "shadcncraft",
 ]
 
 const OPENPANEL_URL =

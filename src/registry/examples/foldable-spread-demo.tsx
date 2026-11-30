@@ -12,11 +12,11 @@ import {
 } from "@/registry/components/foldable"
 
 const PROFILE = {
-  displayName: "Chánh Đại",
+  displayName: "Your Name",
   jobTitle: "Design Engineer",
-  bio: "Creating with code. Small details matter.",
-  address: "Ho Chi Minh City, Viet Nam",
-  avatar: "https://assets.chanhdai.com/images/chanhdai-avatar-ghibli.webp",
+  bio: "Your one-line bio goes here.",
+  address: "Your City, Your Country",
+  avatar: "/brand/placeholder.png",
 }
 
 type Post = {

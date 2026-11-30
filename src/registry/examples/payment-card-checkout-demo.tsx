@@ -89,7 +89,7 @@ export default function PaymentCardCheckoutDemo() {
           <Input
             id={`${id}-name`}
             autoComplete="cc-name"
-            placeholder="NGUYEN CHANH DAI"
+            placeholder="YOUR NAME"
             value={name}
             onChange={(event) => setName(event.target.value)}
           />

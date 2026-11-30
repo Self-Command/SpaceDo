@@ -2,6 +2,7 @@ import { SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import { USER } from "@/features/portfolio/data/user"
 
 import packageJson from "../../package.json"
+import localBuild from "./build-info.generated.json"
 
 /**
  * Reads the Vercel deployment environment variables, which are server-side
@@ -45,17 +46,21 @@ function resolveEnvironment(): BuildEnvironment {
 
 export function getBuildInfo(): BuildInfo {
   const environment = resolveEnvironment()
-  const commitSha = process.env.VERCEL_GIT_COMMIT_SHA
+  const commitSha = process.env.VERCEL_GIT_COMMIT_SHA ?? localBuild.commitSha
 
   return {
-    commitShortSha: commitSha?.slice(0, SHORT_SHA_LENGTH) ?? null,
-    commitUrl:
-      commitSha && environment !== "development"
-        ? `${SOURCE_CODE_GITHUB_URL}/commit/${commitSha}`
-        : null,
+    commitShortSha: commitSha ? commitSha.slice(0, SHORT_SHA_LENGTH) : null,
+    commitUrl: commitSha
+      ? `${SOURCE_CODE_GITHUB_URL}/commit/${commitSha}`
+      : null,
     environment,
     date: BUILD_DATE,
   }
+}
+
+/** Where the site is running: Vercel when deployed, Local otherwise. */
+export function getDeployTarget(): "Vercel" | "Local" {
+  return process.env.VERCEL ? "Vercel" : "Local"
 }
 
 const STACK_DEPENDENCIES = [

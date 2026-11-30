@@ -1,14 +1,15 @@
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
-import { getBuildInfo, getStack } from "@/lib/build-info"
+import { getBuildInfo, getDeployTarget, getStack } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
+import { BrandMark } from "@/components/brand-mark"
+import { BRAND_NAME } from "@/components/brand-wordmark"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
 // Imported here rather than through `@/config/site`, which client components
 // pull in, to keep the manifest out of client bundles.
-import packageJson from "../../package.json"
 // Precomputed by `pnpm registry:build`, so the count costs no registry import.
 import registryStats from "../../registry-stats.json"
 
@@ -28,9 +29,9 @@ const OPENPANEL_URL =
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
 // would read `yourname.localhost` in dev.
-const SITE_TITLE = "Your Name"
+const SITE_TITLE = BRAND_NAME
 
-const SITE_SUBTITLE = packageJson.description
+const SITE_SUBTITLE = "放下世俗、享受孤独！"
 
 export function SiteFooterCad() {
   const xLink = SOCIAL.x
@@ -39,6 +40,8 @@ export function SiteFooterCad() {
 
   const build = getBuildInfo()
   const stack = getStack()
+  const deployTarget = getDeployTarget()
+  const analyticsEnabled = Boolean(process.env.NEXT_PUBLIC_OPENPANEL_CLIENT_ID)
 
   return (
     <footer className="max-w-screen overflow-x-clip px-2">
@@ -79,12 +82,7 @@ export function SiteFooterCad() {
 
             <Field label="Registry">{registryStats.total} items</Field>
 
-            <Field label="Deployed on">
-              <span className="font-sans" aria-hidden>
-                ▲
-              </span>
-              <span className="sr-only">Vercel</span>
-            </Field>
+            <Field label="Deployed on">{deployTarget}</Field>
 
             <Field label="Source code">
               <a
@@ -130,14 +128,18 @@ export function SiteFooterCad() {
             </Field>
 
             <Field label="Analytics">
-              <a
-                className="link-underline"
-                href={OPENPANEL_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                OpenPanel
-              </a>
+              {analyticsEnabled ? (
+                <a
+                  className="link-underline"
+                  href={OPENPANEL_URL}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  OpenPanel
+                </a>
+              ) : (
+                <span className="text-muted-foreground">Off</span>
+              )}
             </Field>
 
             <Field label="For agents">
@@ -212,6 +214,7 @@ export function SiteFooterCad() {
 
             <Field label="Approved by">
               <div className="flex h-full flex-col justify-end gap-2">
+                <BrandMark className="size-6" />
                 <span className="border-t border-line pt-2 font-sans text-sm/none font-medium tracking-wide uppercase">
                   {USER.displayName}
                 </span>

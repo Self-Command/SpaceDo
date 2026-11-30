@@ -39,7 +39,7 @@ describe("getInstallExpectations", () => {
 
     expect(getInstallExpectations("alpha", items)).toMatchObject({
       shadcnItems: ["tooltip", "button"],
-      registryItems: ["@ncdai/beta", "@acme/thing"],
+      registryItems: ["@yourname/beta", "@acme/thing"],
       packages: ["motion", "jotai"],
       hasCss: true,
     })

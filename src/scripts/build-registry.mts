@@ -1,4 +1,4 @@
-// Thanks @shadcn for the inspiration and some code references in this file.
+﻿// Thanks @shadcn for the inspiration and some code references in this file.
 
 import { promises as fs } from "node:fs"
 import path from "node:path"
@@ -82,12 +82,12 @@ export const Index: Record<string, any> = {`
   const registryJSON = JSON.stringify(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "ncdai",
-      homepage: "https://chanhdai.com/components",
+      name: "your-name-site",
+      homepage: "https://example.com/components",
       items: publishedItems.map((item) => {
         return {
           ...item,
-          author: item.author ?? "ncdai <dai@chanhdai.com>",
+          author: item.author ?? "Your Name <you@example.com>",
           files:
             item.files?.map((file) => {
               if (file.path.startsWith("src/")) {
@@ -107,7 +107,7 @@ export const Index: Record<string, any> = {`
   )
 
   // Build registry.json
-  console.log("📦 Building registry.json...")
+  console.log("馃摝 Building registry.json...")
   await rimraf(path.join(process.cwd(), "registry.json"))
   await fs.writeFile(
     path.join(process.cwd(), "registry.json"),
@@ -115,9 +115,9 @@ export const Index: Record<string, any> = {`
     "utf8"
   )
 
-  // Build registry-stats.json — the counts alone, so consumers that need only
+  // Build registry-stats.json 鈥?the counts alone, so consumers that need only
   // a number never import the whole registry.
-  console.log("\n📦 Building registry-stats.json...")
+  console.log("\n馃摝 Building registry-stats.json...")
   const countByType = publishedItems.reduce<Record<string, number>>(
     (counts, item) => {
       counts[item.type] = (counts[item.type] ?? 0) + 1
@@ -133,7 +133,7 @@ export const Index: Record<string, any> = {`
   )
 
   // Build src/registry/__index__.tsx
-  console.log("\n📦 Building src/registry/__index__.tsx...")
+  console.log("\n馃摝 Building src/registry/__index__.tsx...")
   await rimraf(path.join(REGISTRY_PATH, "__index__.tsx"))
   await fs.writeFile(path.join(REGISTRY_PATH, "__index__.tsx"), index, "utf8")
 }
@@ -167,11 +167,11 @@ try {
 
   await buildRegistry(result.data)
 
-  console.log("\n🗂️ Building src/registry/__blocks__.json...")
+  console.log("\n馃梻锔?Building src/registry/__blocks__.json...")
   await buildBlocksIndex()
 
   const elapsed = ((performance.now() - totalStart) / 1000).toFixed(2)
-  console.log(`\n✅ Build complete in ${elapsed}s!`)
+  console.log(`\n鉁?Build complete in ${elapsed}s!`)
 } catch (error) {
   console.error(error)
   process.exit(1)

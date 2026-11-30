@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
 
@@ -11,7 +11,7 @@ export default function BrandAssetsMenuDemo() {
         logomark={<ChanhDaiMark />}
         logomarkSVG={LOGOMARK_SVG}
         logotypeSVG={LOGOTYPE_SVG}
-        brandGuidelinesURL="https://chanhdai.com/blog/chanhdai-brand"
+        brandGuidelinesURL="https://example.com/blog/chanhdai-brand"
         brandAssetsURL="https://assets.chanhdai.com/chanhdai-brand.zip"
       >
         <Link href="/" aria-label="Home">

@@ -1,4 +1,4 @@
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
+import { BrandMark } from "@/components/brand-mark"
 import {
   PaymentCard,
   PaymentCardBrand,
@@ -18,7 +18,7 @@ export default function PaymentCardSavedDemo() {
         <PaymentCard className="w-72">
           <PaymentCardFront className="bg-primary text-primary-foreground">
             <PaymentCardIssuer>
-              <ChanhDaiMark />
+              <BrandMark />
             </PaymentCardIssuer>
             <PaymentCardChip />
             <PaymentCardContactless />
@@ -34,7 +34,7 @@ export default function PaymentCardSavedDemo() {
         <PaymentCard className="w-72">
           <PaymentCardFront>
             <PaymentCardIssuer>
-              <ChanhDaiMark />
+              <BrandMark />
             </PaymentCardIssuer>
             <PaymentCardChip />
             <PaymentCardContactless />

@@ -5,7 +5,7 @@ import { getBlogPosts, getComponentDocs } from "@/features/doc/data/documents"
 const allComponents = getComponentDocs()
 const allPosts = getBlogPosts()
 
-const content = `# chanhdai.com
+const content = `# ${SITE_INFO.name}
 
 > A pixel-perfect dev portfolio and shadcn registry showcasing my work as a Design Engineer.
 

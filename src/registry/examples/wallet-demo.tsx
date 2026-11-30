@@ -5,7 +5,7 @@ import {
   WalletMinimalIcon,
 } from "lucide-react"
 
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
+import { BrandMark } from "@/components/brand-mark"
 import {
   Wallet,
   WalletCard,
@@ -88,7 +88,7 @@ export default function WalletDemo() {
 
       <WalletPocket>
         <WalletLabel>
-          <ChanhDaiMark />
+          <BrandMark />
           Wallet
         </WalletLabel>
       </WalletPocket>

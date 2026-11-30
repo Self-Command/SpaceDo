@@ -636,7 +636,7 @@ export function FavouriteIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-// Designed by @ncdai
+// Designed by the original author
 export function TrustedRegistryIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg

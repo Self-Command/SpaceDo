@@ -11,7 +11,6 @@ import { USER } from "@/features/portfolio/data/user"
 import packageJson from "../../package.json"
 // Precomputed by `pnpm registry:build`, so the count costs no registry import.
 import registryStats from "../../registry-stats.json"
-import { ChanhDaiSignature } from "./chanhdai-signature"
 
 const INSPIRED_BY = [
   "Tailwind CSS",
@@ -26,11 +25,11 @@ const INSPIRED_BY = [
 ]
 
 const OPENPANEL_URL =
-  "https://openpanel.dev?utm_source=chanhdai.com&utm_medium=referral&utm_campaign=footer"
+  "https://openpanel.dev?utm_source=example.com&utm_medium=referral&utm_campaign=footer"
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
-// would read `ncdai.localhost` in dev.
-const SITE_TITLE = "chanhdai.com"
+// would read `yourname.localhost` in dev.
+const SITE_TITLE = "Your Name"
 
 const SITE_SUBTITLE = packageJson.description
 
@@ -214,7 +213,6 @@ export function SiteFooterCad() {
 
             <Field label="Approved by">
               <div className="flex h-full flex-col justify-end gap-2">
-                <ChanhDaiSignature className="w-36 max-w-full self-start text-blue-900 dark:text-foreground" />
                 <span className="border-t border-line pt-2 font-sans text-sm/none font-medium tracking-wide uppercase">
                   {USER.displayName}
                 </span>

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "ncdai",
-  "homepage": "https://chanhdai.com/components",
+  "name": "your-name-site",
+  "homepage": "https://example.com/components",
   "items": [
     {
       "name": "haptic",
@@ -14,12 +14,12 @@
           "target": "@lib/haptic.ts"
         }
       ],
-      "docs": "https://chanhdai.com/components/haptic",
+      "docs": "https://example.com/components/haptic",
       "categories": [
         "utilities"
       ],
       "type": "registry:lib",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "use-sound",
@@ -43,7 +43,7 @@
         }
       ],
       "type": "registry:hook",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "use-controllable-state",
@@ -56,7 +56,7 @@
         }
       ],
       "type": "registry:hook",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "theme-switcher",
@@ -74,12 +74,12 @@
           "target": "@components/theme-switcher.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/theme-switcher",
+      "docs": "https://example.com/components/theme-switcher",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "text-swap",
@@ -95,17 +95,17 @@
           "target": "@components/text-swap.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/text-swap",
+      "docs": "https://example.com/components/text-swap",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "apple-hello-effect",
       "title": "Apple Hello Effect",
-      "description": "SVG writing animation inspired by Apple’s Hello screen.",
+      "description": "SVG writing animation inspired by Apple鈥檚 Hello screen.",
       "dependencies": [
         "motion"
       ],
@@ -116,17 +116,17 @@
           "target": "@components/apple-hello-effect-english.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/apple-hello-effect",
+      "docs": "https://example.com/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "apple-hello-effect-hindi",
       "title": "Apple Hello Effect - Hindi",
-      "description": "SVG writing animation inspired by Apple’s Hello screen.",
+      "description": "SVG writing animation inspired by Apple鈥檚 Hello screen.",
       "dependencies": [
         "motion"
       ],
@@ -137,17 +137,17 @@
           "target": "@components/apple-hello-effect-hindi.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/apple-hello-effect",
+      "docs": "https://example.com/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "apple-hello-effect-spanish",
       "title": "Apple Hello Effect - Spanish",
-      "description": "SVG writing animation inspired by Apple’s Hello screen.",
+      "description": "SVG writing animation inspired by Apple鈥檚 Hello screen.",
       "dependencies": [
         "motion"
       ],
@@ -158,17 +158,17 @@
           "target": "@components/apple-hello-effect-spanish.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/apple-hello-effect",
+      "docs": "https://example.com/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "apple-hello-effect-vietnamese",
       "title": "Apple Hello Effect - Vietnamese",
-      "description": "SVG writing animation inspired by Apple’s Hello screen.",
+      "description": "SVG writing animation inspired by Apple鈥檚 Hello screen.",
       "dependencies": [
         "motion"
       ],
@@ -179,12 +179,12 @@
           "target": "@components/apple-hello-effect-vietnamese.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/apple-hello-effect",
+      "docs": "https://example.com/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "swipe-actions",
@@ -201,12 +201,12 @@
           "target": "@components/swipe-actions.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/swipe-actions",
+      "docs": "https://example.com/components/swipe-actions",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "wheel-picker",
@@ -222,12 +222,12 @@
           "target": "@components/wheel-picker.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/react-wheel-picker",
+      "docs": "https://example.com/components/react-wheel-picker",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "chevrons-up-down-icon",
@@ -242,12 +242,12 @@
           "target": "@components/chevrons-up-down-icon.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/chevrons-up-down-icon",
+      "docs": "https://example.com/components/chevrons-up-down-icon",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "typography",
@@ -281,7 +281,7 @@
         "typography"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -296,8 +296,8 @@
       "registryDependencies": [
         "collapsible",
         "separator",
-        "https://chanhdai.com/r/chevrons-up-down-icon.json",
-        "https://chanhdai.com/r/typography.json"
+        "http://localhost:3000/r/chevrons-up-down-icon.json",
+        "http://localhost:3000/r/typography.json"
       ],
       "files": [
         {
@@ -306,12 +306,12 @@
           "target": "@components/work-experience.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/work-experience-component",
+      "docs": "https://example.com/components/work-experience-component",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "shimmering-text",
@@ -327,22 +327,22 @@
           "target": "@components/shimmering-text.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/shimmering-text",
+      "docs": "https://example.com/components/shimmering-text",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "slide-to-unlock",
       "title": "Slide to Unlock",
-      "description": "Interactive slider inspired by the classic iPhone “slide to unlock” gesture.",
+      "description": "Interactive slider inspired by the classic iPhone 鈥渟lide to unlock鈥?gesture.",
       "dependencies": [
         "motion"
       ],
       "registryDependencies": [
-        "https://chanhdai.com/r/shimmering-text.json"
+        "http://localhost:3000/r/shimmering-text.json"
       ],
       "files": [
         {
@@ -351,12 +351,12 @@
           "target": "@components/slide-to-unlock.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/slide-to-unlock",
+      "docs": "https://example.com/components/slide-to-unlock",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "testimonials-marquee",
@@ -364,14 +364,14 @@
       "description": "Scrolling marquee to showcase user testimonials.",
       "registryDependencies": [
         "@kibo-ui/marquee",
-        "https://chanhdai.com/r/testimonial.json"
+        "http://localhost:3000/r/testimonial.json"
       ],
-      "docs": "https://chanhdai.com/components/testimonials-marquee",
+      "docs": "https://example.com/components/testimonials-marquee",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -385,12 +385,12 @@
           "target": "@components/testimonial.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/testimonial",
+      "docs": "https://example.com/components/testimonial",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "github-stars",
@@ -407,12 +407,12 @@
           "target": "@components/github-stars.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/github-stars",
+      "docs": "https://example.com/components/github-stars",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "scroll-fade-effect",
@@ -499,12 +499,12 @@
           "animation-fill-mode": "both"
         }
       },
-      "docs": "https://chanhdai.com/components/scroll-fade-effect",
+      "docs": "https://example.com/components/scroll-fade-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "consent-manager",
@@ -523,12 +523,12 @@
           "target": "@components/consent-manager.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/consent-manager",
+      "docs": "https://example.com/components/consent-manager",
       "categories": [
         "utilities"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "copy-button",
@@ -542,7 +542,7 @@
       ],
       "registryDependencies": [
         "button",
-        "https://chanhdai.com/r/icon-swap.json"
+        "http://localhost:3000/r/icon-swap.json"
       ],
       "files": [
         {
@@ -556,12 +556,12 @@
           "target": "@hooks/use-copy-to-clipboard.ts"
         }
       ],
-      "docs": "https://chanhdai.com/components/copy-button",
+      "docs": "https://example.com/components/copy-button",
       "categories": [
         "utilities"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "code-block-command",
@@ -574,8 +574,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://chanhdai.com/r/icon-swap.json",
-        "https://chanhdai.com/r/copy-button.json"
+        "http://localhost:3000/r/icon-swap.json",
+        "http://localhost:3000/r/copy-button.json"
       ],
       "files": [
         {
@@ -603,19 +603,19 @@
           "code-foreground": "oklch(0.985 0 0)"
         }
       },
-      "docs": "https://chanhdai.com/components/code-block-command",
+      "docs": "https://example.com/components/code-block-command",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "testimonial-spotlight",
       "title": "Testimonial Spotlight",
       "description": "Testimonial card with spotlight effect on hover.",
       "registryDependencies": [
-        "https://chanhdai.com/r/testimonial.json"
+        "http://localhost:3000/r/testimonial.json"
       ],
       "files": [
         {
@@ -624,12 +624,12 @@
           "target": "@components/testimonial-spotlight.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/testimonial-spotlight",
+      "docs": "https://example.com/components/testimonial-spotlight",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "glow-card-grid",
@@ -642,12 +642,12 @@
           "target": "@components/glow-card-grid.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/glow-card-grid",
+      "docs": "https://example.com/components/glow-card-grid",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "middle-truncation",
@@ -660,12 +660,12 @@
           "target": "@components/middle-truncation.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/middle-truncation",
+      "docs": "https://example.com/components/middle-truncation",
       "categories": [
         "typography"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "twemoji",
@@ -694,12 +694,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/twemoji",
+      "docs": "https://example.com/components/twemoji",
       "categories": [
         "typography"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "elastic-slider",
@@ -709,7 +709,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://chanhdai.com/r/use-controllable-state.json"
+        "http://localhost:3000/r/use-controllable-state.json"
       ],
       "files": [
         {
@@ -718,12 +718,12 @@
           "target": "@components/elastic-slider.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/elastic-slider",
+      "docs": "https://example.com/components/elastic-slider",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "contribution-graph",
@@ -744,7 +744,7 @@
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "github-contributions",
@@ -756,7 +756,7 @@
       "registryDependencies": [
         "tooltip",
         "spinner",
-        "https://chanhdai.com/r/contribution-graph.json"
+        "http://localhost:3000/r/contribution-graph.json"
       ],
       "files": [
         {
@@ -775,12 +775,12 @@
           "@apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current": {}
         }
       },
-      "docs": "https://chanhdai.com/components/github-contributions",
+      "docs": "https://example.com/components/github-contributions",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "toc-minimap",
@@ -819,12 +819,12 @@
           "target": "@hooks/soundcn/use-sound.ts"
         }
       ],
-      "docs": "https://chanhdai.com/components/toc-minimap",
+      "docs": "https://example.com/components/toc-minimap",
       "categories": [
         "navigation"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "fluid-gradient-text",
@@ -840,12 +840,12 @@
           "target": "@components/fluid-gradient-text.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/fluid-gradient-text",
+      "docs": "https://example.com/components/fluid-gradient-text",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "brand-assets-menu",
@@ -866,12 +866,12 @@
           "target": "@components/brand-assets-menu.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/brand-assets-menu",
+      "docs": "https://example.com/components/brand-assets-menu",
       "categories": [
         "menus"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "icon-swap",
@@ -887,12 +887,12 @@
           "target": "@components/icon-swap.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/icon-swap",
+      "docs": "https://example.com/components/icon-swap",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "dot-grid-spotlight",
@@ -905,12 +905,12 @@
           "target": "@components/dot-grid-spotlight.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/dot-grid-spotlight",
+      "docs": "https://example.com/components/dot-grid-spotlight",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "spinning-circular-text",
@@ -935,12 +935,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/spinning-circular-text",
+      "docs": "https://example.com/components/spinning-circular-text",
       "categories": [
         "text-effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "mobius-loop-icon",
@@ -956,12 +956,12 @@
           "target": "@components/mobius-loop-icon.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/mobius-loop-icon",
+      "docs": "https://example.com/components/mobius-loop-icon",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "logos-carousel",
@@ -977,12 +977,12 @@
           "target": "@components/logos-carousel.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/logos-carousel",
+      "docs": "https://example.com/components/logos-carousel",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "logos-flip",
@@ -998,12 +998,12 @@
           "target": "@components/logos-flip.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/logos-flip",
+      "docs": "https://example.com/components/logos-flip",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "logos-swap",
@@ -1019,12 +1019,12 @@
           "target": "@components/logos-swap.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/logos-swap",
+      "docs": "https://example.com/components/logos-swap",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "pull-quote",
@@ -1037,12 +1037,12 @@
           "target": "@components/pull-quote.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/pull-quote",
+      "docs": "https://example.com/components/pull-quote",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "line-nav",
@@ -1058,12 +1058,12 @@
           "target": "@components/line-nav.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/line-nav",
+      "docs": "https://example.com/components/line-nav",
       "categories": [
         "navigation"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "share-menu",
@@ -1084,12 +1084,12 @@
           "target": "@components/share-menu.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/share-menu",
+      "docs": "https://example.com/components/share-menu",
       "categories": [
         "menus"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "spotlight-logo",
@@ -1125,12 +1125,12 @@
           "target": "@hooks/soundcn/use-sound.ts"
         }
       ],
-      "docs": "https://chanhdai.com/components/spotlight-logo",
+      "docs": "https://example.com/components/spotlight-logo",
       "categories": [
         "effects"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "timescale",
@@ -1143,12 +1143,12 @@
           "target": "@components/timescale.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/timescale",
+      "docs": "https://example.com/components/timescale",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "status-button",
@@ -1160,7 +1160,7 @@
       ],
       "registryDependencies": [
         "button",
-        "https://chanhdai.com/r/use-controllable-state.json"
+        "http://localhost:3000/r/use-controllable-state.json"
       ],
       "files": [
         {
@@ -1184,12 +1184,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/status-button",
+      "docs": "https://example.com/components/status-button",
       "categories": [
         "controls"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "carbon-ads",
@@ -1214,17 +1214,17 @@
           "@apply text-xs text-muted-foreground/80 opacity-100": {}
         }
       },
-      "docs": "https://chanhdai.com/components/carbon-ads",
+      "docs": "https://example.com/components/carbon-ads",
       "categories": [
         "utilities"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "apple-carousel",
       "title": "Apple Carousel",
-      "description": "Infinite autoplay carousel with progress dots, inspired by Apple’s website.",
+      "description": "Infinite autoplay carousel with progress dots, inspired by Apple鈥檚 website.",
       "dependencies": [
         "motion"
       ],
@@ -1235,17 +1235,17 @@
           "target": "@components/apple-carousel.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/apple-carousel",
+      "docs": "https://example.com/components/apple-carousel",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "apple-accordion",
       "title": "Apple Accordion",
-      "description": "Accordion whose items morph from pills into cards, inspired by Apple’s product pages.",
+      "description": "Accordion whose items morph from pills into cards, inspired by Apple鈥檚 product pages.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -1257,12 +1257,12 @@
           "target": "@components/apple-accordion.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/apple-accordion",
+      "docs": "https://example.com/components/apple-accordion",
       "categories": [
         "marketing"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "jpg-card-holder",
@@ -1278,12 +1278,12 @@
           "target": "@components/jpg-card-holder.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/jpg-card-holder",
+      "docs": "https://example.com/components/jpg-card-holder",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "foldable",
@@ -1302,12 +1302,12 @@
           "target": "@components/foldable.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/foldable",
+      "docs": "https://example.com/components/foldable",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "ipod-classic",
@@ -1469,12 +1469,12 @@
           "target": "@components/ipod-classic/lib/wheel-scroll.ts"
         }
       ],
-      "docs": "https://chanhdai.com/components/ipod-classic",
+      "docs": "https://example.com/components/ipod-classic",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "wallet",
@@ -1491,12 +1491,12 @@
           "target": "@components/wallet.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/wallet",
+      "docs": "https://example.com/components/wallet",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "payment-card",
@@ -1512,12 +1512,12 @@
           "target": "@components/payment-card.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/payment-card",
+      "docs": "https://example.com/components/payment-card",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "bookshelf",
@@ -1534,12 +1534,12 @@
           "target": "@components/bookshelf.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/bookshelf",
+      "docs": "https://example.com/components/bookshelf",
       "categories": [
         "illustrations"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "lightbox",
@@ -1559,12 +1559,12 @@
           "target": "@components/lightbox.tsx"
         }
       ],
-      "docs": "https://chanhdai.com/components/lightbox",
+      "docs": "https://example.com/components/lightbox",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "cover-flow",
@@ -1607,12 +1607,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/cover-flow",
+      "docs": "https://example.com/components/cover-flow",
       "categories": [
         "data-display"
       ],
       "type": "registry:component",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "login-01",
@@ -1644,7 +1644,7 @@
         "application"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "hero-01",
@@ -1655,7 +1655,7 @@
       ],
       "registryDependencies": [
         "button",
-        "https://chanhdai.com/r/style.json"
+        "http://localhost:3000/r/style.json"
       ],
       "files": [
         {
@@ -1676,7 +1676,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "blog-01",
@@ -1708,7 +1708,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "blog-02",
@@ -1720,7 +1720,7 @@
       ],
       "registryDependencies": [
         "button",
-        "https://chanhdai.com/r/style.json"
+        "http://localhost:3000/r/style.json"
       ],
       "files": [
         {
@@ -1741,7 +1741,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "testimonials-01",
@@ -1749,7 +1749,7 @@
       "description": "A testimonials section with dual marquees.",
       "registryDependencies": [
         "https://www.kibo-ui.com/r/marquee.json",
-        "https://chanhdai.com/r/testimonial-spotlight.json"
+        "http://localhost:3000/r/testimonial-spotlight.json"
       ],
       "files": [
         {
@@ -1771,7 +1771,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "testimonials-02",
@@ -1779,8 +1779,8 @@
       "description": "A testimonials section with a lined layout.",
       "registryDependencies": [
         "https://www.kibo-ui.com/r/marquee.json",
-        "https://chanhdai.com/r/style.json",
-        "https://chanhdai.com/r/testimonial.json"
+        "http://localhost:3000/r/style.json",
+        "http://localhost:3000/r/testimonial.json"
       ],
       "files": [
         {
@@ -1802,7 +1802,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "experience-01",
@@ -1812,8 +1812,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://chanhdai.com/r/style.json",
-        "https://chanhdai.com/r/work-experience.json"
+        "http://localhost:3000/r/style.json",
+        "http://localhost:3000/r/work-experience.json"
       ],
       "files": [
         {
@@ -1829,14 +1829,14 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "team-01",
       "title": "Team 01",
       "description": "A team section with glowing cards.",
       "registryDependencies": [
-        "https://chanhdai.com/r/glow-card-grid.json"
+        "http://localhost:3000/r/glow-card-grid.json"
       ],
       "files": [
         {
@@ -1853,7 +1853,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "metrics-01",
@@ -1865,7 +1865,7 @@
       ],
       "registryDependencies": [
         "@bklit/line-chart",
-        "https://chanhdai.com/r/style.json"
+        "http://localhost:3000/r/style.json"
       ],
       "files": [
         {
@@ -1887,7 +1887,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "social-links-01",
@@ -1897,7 +1897,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://chanhdai.com/r/style.json"
+        "http://localhost:3000/r/style.json"
       ],
       "files": [
         {
@@ -1914,15 +1914,15 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "social-proof-01",
       "title": "Social Proof 01",
       "description": "A social proof section with a logos carousel.",
       "registryDependencies": [
-        "https://chanhdai.com/r/style.json",
-        "https://chanhdai.com/r/logos-carousel.json"
+        "http://localhost:3000/r/style.json",
+        "http://localhost:3000/r/logos-carousel.json"
       ],
       "files": [
         {
@@ -1939,15 +1939,15 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "social-proof-02",
       "title": "Social Proof 02",
       "description": "A social proof section with a logos swap.",
       "registryDependencies": [
-        "https://chanhdai.com/r/style.json",
-        "https://chanhdai.com/r/logos-swap.json"
+        "http://localhost:3000/r/style.json",
+        "http://localhost:3000/r/logos-swap.json"
       ],
       "files": [
         {
@@ -1964,14 +1964,14 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "tech-stack-01",
       "title": "Tech Stack 01",
       "description": "A tech stack section with categorized badges.",
       "registryDependencies": [
-        "https://chanhdai.com/r/style.json"
+        "http://localhost:3000/r/style.json"
       ],
       "files": [
         {
@@ -1993,7 +1993,7 @@
         "marketing"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "not-found-01",
@@ -2099,7 +2099,7 @@
         "application"
       ],
       "type": "registry:block",
-      "author": "ncdai <dai@chanhdai.com>"
+      "author": "Your Name <you@example.com>"
     },
     {
       "name": "style",
@@ -2117,7 +2117,7 @@
         }
       },
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2149,12 +2149,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2186,12 +2186,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2223,12 +2223,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2264,12 +2264,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2304,12 +2304,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2356,12 +2356,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2395,12 +2395,12 @@
           }
         }
       },
-      "docs": "https://chanhdai.com/components/theme-toggle-effect",
+      "docs": "https://example.com/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     },
     {
@@ -2424,7 +2424,7 @@
         }
       },
       "type": "registry:style",
-      "author": "ncdai <dai@chanhdai.com>",
+      "author": "Your Name <you@example.com>",
       "files": []
     }
   ]

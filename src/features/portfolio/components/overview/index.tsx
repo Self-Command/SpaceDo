@@ -50,8 +50,9 @@ export function Overview() {
 
         <EmailItem emailB64={USER.emailB64} />
 
-        <PhoneItem phoneNumberB64={USER.phoneNumberB64} />
-
+        {USER.phoneNumberB64 && (
+          <PhoneItem phoneNumberB64={USER.phoneNumberB64} />
+        )}
         {/* <IntroItem>
           <IntroItemIcon>
             <LinkIcon />

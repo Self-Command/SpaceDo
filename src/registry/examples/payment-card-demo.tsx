@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
+import { BrandMark } from "@/components/brand-mark"
 import {
   PaymentCard,
   PaymentCardBack,
@@ -31,7 +31,7 @@ export default function PaymentCardDemo() {
         <PaymentCard flipped={flipped}>
           <PaymentCardFront className="bg-primary text-primary-foreground">
             <PaymentCardIssuer>
-              <ChanhDaiMark />
+              <BrandMark />
             </PaymentCardIssuer>
             <PaymentCardChip />
             <PaymentCardContactless />

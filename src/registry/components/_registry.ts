@@ -1,4 +1,4 @@
-import { getRegistryItemUrl } from "@/utils/registry"
+﻿import { getRegistryItemUrl } from "@/utils/registry"
 import type { Registry } from "shadcn/schema"
 
 export const components: Registry["items"] = [
@@ -17,7 +17,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://chanhdai.com/components/theme-switcher",
+    docs: "https://example.com/components/theme-switcher",
   },
   {
     name: "text-swap",
@@ -34,13 +34,13 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/text-swap",
+    docs: "https://example.com/components/text-swap",
   },
   {
     name: "apple-hello-effect",
     type: "registry:component",
     title: "Apple Hello Effect",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     dependencies: ["motion"],
     files: [
       {
@@ -50,13 +50,13 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/apple-hello-effect",
+    docs: "https://example.com/components/apple-hello-effect",
   },
   {
     name: "apple-hello-effect-hindi",
     type: "registry:component",
     title: "Apple Hello Effect - Hindi",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     dependencies: ["motion"],
     files: [
       {
@@ -66,13 +66,13 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/apple-hello-effect",
+    docs: "https://example.com/components/apple-hello-effect",
   },
   {
     name: "apple-hello-effect-spanish",
     type: "registry:component",
     title: "Apple Hello Effect - Spanish",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     dependencies: ["motion"],
     files: [
       {
@@ -82,13 +82,13 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/apple-hello-effect",
+    docs: "https://example.com/components/apple-hello-effect",
   },
   {
     name: "apple-hello-effect-vietnamese",
     type: "registry:component",
     title: "Apple Hello Effect - Vietnamese",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     dependencies: ["motion"],
     files: [
       {
@@ -98,7 +98,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/apple-hello-effect",
+    docs: "https://example.com/components/apple-hello-effect",
   },
   {
     name: "swipe-actions",
@@ -115,7 +115,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://chanhdai.com/components/swipe-actions",
+    docs: "https://example.com/components/swipe-actions",
   },
   {
     name: "wheel-picker",
@@ -132,7 +132,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://chanhdai.com/components/react-wheel-picker",
+    docs: "https://example.com/components/react-wheel-picker",
   },
   {
     name: "chevrons-up-down-icon",
@@ -148,7 +148,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/chevrons-up-down-icon",
+    docs: "https://example.com/components/chevrons-up-down-icon",
   },
   {
     name: "typography",
@@ -206,7 +206,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/work-experience-component",
+    docs: "https://example.com/components/work-experience-component",
   },
   {
     name: "shimmering-text",
@@ -222,14 +222,14 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/shimmering-text",
+    docs: "https://example.com/components/shimmering-text",
   },
   {
     name: "slide-to-unlock",
     type: "registry:component",
     title: "Slide to Unlock",
     description:
-      "Interactive slider inspired by the classic iPhone “slide to unlock” gesture.",
+      "Interactive slider inspired by the classic iPhone 鈥渟lide to unlock鈥?gesture.",
     dependencies: ["motion"],
     registryDependencies: [getRegistryItemUrl("shimmering-text")],
     files: [
@@ -240,7 +240,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://chanhdai.com/components/slide-to-unlock",
+    docs: "https://example.com/components/slide-to-unlock",
   },
   {
     name: "testimonials-marquee",
@@ -252,7 +252,7 @@ export const components: Registry["items"] = [
       getRegistryItemUrl("testimonial"),
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/testimonials-marquee",
+    docs: "https://example.com/components/testimonials-marquee",
   },
   {
     name: "testimonial",
@@ -268,7 +268,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/testimonial",
+    docs: "https://example.com/components/testimonial",
   },
   {
     name: "github-stars",
@@ -285,7 +285,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["data-display"],
-    docs: "https://chanhdai.com/components/github-stars",
+    docs: "https://example.com/components/github-stars",
   },
   {
     name: "scroll-fade-effect",
@@ -383,7 +383,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/scroll-fade-effect",
+    docs: "https://example.com/components/scroll-fade-effect",
   },
   {
     name: "consent-manager",
@@ -402,7 +402,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["utilities"],
-    docs: "https://chanhdai.com/components/consent-manager",
+    docs: "https://example.com/components/consent-manager",
   },
   {
     name: "copy-button",
@@ -430,7 +430,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["utilities"],
-    docs: "https://chanhdai.com/components/copy-button",
+    docs: "https://example.com/components/copy-button",
   },
   {
     name: "code-block-command",
@@ -470,7 +470,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["data-display"],
-    docs: "https://chanhdai.com/components/code-block-command",
+    docs: "https://example.com/components/code-block-command",
   },
   {
     name: "testimonial-spotlight",
@@ -486,7 +486,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/testimonial-spotlight",
+    docs: "https://example.com/components/testimonial-spotlight",
   },
   {
     name: "glow-card-grid",
@@ -501,7 +501,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/glow-card-grid",
+    docs: "https://example.com/components/glow-card-grid",
   },
   {
     name: "middle-truncation",
@@ -516,7 +516,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["typography"],
-    docs: "https://chanhdai.com/components/middle-truncation",
+    docs: "https://example.com/components/middle-truncation",
   },
   {
     name: "twemoji",
@@ -547,7 +547,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["typography"],
-    docs: "https://chanhdai.com/components/twemoji",
+    docs: "https://example.com/components/twemoji",
   },
   {
     name: "elastic-slider",
@@ -565,7 +565,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["controls"],
-    docs: "https://chanhdai.com/components/elastic-slider",
+    docs: "https://example.com/components/elastic-slider",
   },
   {
     name: "contribution-graph",
@@ -615,7 +615,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["data-display"],
-    docs: "https://chanhdai.com/components/github-contributions",
+    docs: "https://example.com/components/github-contributions",
   },
   {
     name: "toc-minimap",
@@ -634,7 +634,7 @@ export const components: Registry["items"] = [
       ...getSoundcnFiles("u-mini-map-open"),
     ],
     categories: ["navigation"],
-    docs: "https://chanhdai.com/components/toc-minimap",
+    docs: "https://example.com/components/toc-minimap",
   },
   {
     name: "fluid-gradient-text",
@@ -651,7 +651,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/fluid-gradient-text",
+    docs: "https://example.com/components/fluid-gradient-text",
   },
   {
     name: "brand-assets-menu",
@@ -668,7 +668,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["menus"],
-    docs: "https://chanhdai.com/components/brand-assets-menu",
+    docs: "https://example.com/components/brand-assets-menu",
   },
   {
     name: "icon-swap",
@@ -684,7 +684,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/icon-swap",
+    docs: "https://example.com/components/icon-swap",
   },
   {
     name: "dot-grid-spotlight",
@@ -700,7 +700,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/dot-grid-spotlight",
+    docs: "https://example.com/components/dot-grid-spotlight",
   },
   {
     name: "spinning-circular-text",
@@ -729,7 +729,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["text-effects"],
-    docs: "https://chanhdai.com/components/spinning-circular-text",
+    docs: "https://example.com/components/spinning-circular-text",
   },
   {
     name: "mobius-loop-icon",
@@ -746,7 +746,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/mobius-loop-icon",
+    docs: "https://example.com/components/mobius-loop-icon",
   },
   {
     name: "logos-carousel",
@@ -762,7 +762,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/logos-carousel",
+    docs: "https://example.com/components/logos-carousel",
   },
   {
     name: "logos-flip",
@@ -779,7 +779,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/logos-flip",
+    docs: "https://example.com/components/logos-flip",
   },
   {
     name: "logos-swap",
@@ -795,7 +795,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/logos-swap",
+    docs: "https://example.com/components/logos-swap",
   },
   {
     name: "pull-quote",
@@ -811,7 +811,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/pull-quote",
+    docs: "https://example.com/components/pull-quote",
   },
   {
     name: "line-nav",
@@ -828,7 +828,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["navigation"],
-    docs: "https://chanhdai.com/components/line-nav",
+    docs: "https://example.com/components/line-nav",
   },
   {
     name: "share-menu",
@@ -846,7 +846,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["menus"],
-    docs: "https://chanhdai.com/components/share-menu",
+    docs: "https://example.com/components/share-menu",
   },
   {
     name: "spotlight-logo",
@@ -864,7 +864,7 @@ export const components: Registry["items"] = [
       ...getSoundcnFiles("metal-click"),
     ],
     categories: ["effects"],
-    docs: "https://chanhdai.com/components/spotlight-logo",
+    docs: "https://example.com/components/spotlight-logo",
   },
   {
     name: "timescale",
@@ -880,7 +880,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["data-display"],
-    docs: "https://chanhdai.com/components/timescale",
+    docs: "https://example.com/components/timescale",
   },
   {
     name: "status-button",
@@ -917,7 +917,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["controls"],
-    docs: "https://chanhdai.com/components/status-button",
+    docs: "https://example.com/components/status-button",
   },
   {
     name: "carbon-ads",
@@ -946,14 +946,14 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["utilities"],
-    docs: "https://chanhdai.com/components/carbon-ads",
+    docs: "https://example.com/components/carbon-ads",
   },
   {
     name: "apple-carousel",
     type: "registry:component",
     title: "Apple Carousel",
     description:
-      "Infinite autoplay carousel with progress dots, inspired by Apple’s website.",
+      "Infinite autoplay carousel with progress dots, inspired by Apple鈥檚 website.",
     dependencies: ["motion"],
     files: [
       {
@@ -963,14 +963,14 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/apple-carousel",
+    docs: "https://example.com/components/apple-carousel",
   },
   {
     name: "apple-accordion",
     type: "registry:component",
     title: "Apple Accordion",
     description:
-      "Accordion whose items morph from pills into cards, inspired by Apple’s product pages.",
+      "Accordion whose items morph from pills into cards, inspired by Apple鈥檚 product pages.",
     dependencies: ["@base-ui/react", "lucide-react"],
     files: [
       {
@@ -980,7 +980,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["marketing"],
-    docs: "https://chanhdai.com/components/apple-accordion",
+    docs: "https://example.com/components/apple-accordion",
   },
   {
     name: "jpg-card-holder",
@@ -997,7 +997,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://chanhdai.com/components/jpg-card-holder",
+    docs: "https://example.com/components/jpg-card-holder",
   },
   {
     name: "foldable",
@@ -1015,7 +1015,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://chanhdai.com/components/foldable",
+    docs: "https://example.com/components/foldable",
   },
   {
     name: "ipod-classic",
@@ -1062,7 +1062,7 @@ export const components: Registry["items"] = [
       target: `@components/ipod-classic/${file}`,
     })),
     categories: ["illustrations"],
-    docs: "https://chanhdai.com/components/ipod-classic",
+    docs: "https://example.com/components/ipod-classic",
   },
   {
     name: "wallet",
@@ -1078,7 +1078,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://chanhdai.com/components/wallet",
+    docs: "https://example.com/components/wallet",
   },
   {
     name: "payment-card",
@@ -1095,7 +1095,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://chanhdai.com/components/payment-card",
+    docs: "https://example.com/components/payment-card",
   },
   {
     name: "bookshelf",
@@ -1111,7 +1111,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["illustrations"],
-    docs: "https://chanhdai.com/components/bookshelf",
+    docs: "https://example.com/components/bookshelf",
   },
   {
     name: "lightbox",
@@ -1129,7 +1129,7 @@ export const components: Registry["items"] = [
       },
     ],
     categories: ["data-display"],
-    docs: "https://chanhdai.com/components/lightbox",
+    docs: "https://example.com/components/lightbox",
   },
   {
     name: "cover-flow",
@@ -1180,7 +1180,7 @@ export const components: Registry["items"] = [
       },
     },
     categories: ["data-display"],
-    docs: "https://chanhdai.com/components/cover-flow",
+    docs: "https://example.com/components/cover-flow",
   },
 ]
 

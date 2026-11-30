@@ -4,7 +4,7 @@ import { useId, useState } from "react"
 
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
+import { BrandMark } from "@/components/brand-mark"
 import {
   getPaymentCardBrand,
   PaymentCard,
@@ -51,7 +51,7 @@ export default function PaymentCardCheckoutDemo() {
       <PaymentCard flipped={flipped} className="w-full">
         <PaymentCardFront className="bg-primary text-primary-foreground">
           <PaymentCardIssuer>
-            <ChanhDaiMark />
+            <BrandMark />
           </PaymentCardIssuer>
           <PaymentCardChip />
           <PaymentCardContactless />

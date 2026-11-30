@@ -5,17 +5,17 @@ import { getBookmarkExternalHref } from "./bookmark-link"
 describe("getBookmarkExternalHref", () => {
   it("appends utm_source", () => {
     expect(getBookmarkExternalHref("https://example.com/page")).toBe(
-      "https://example.com/page?utm_source=chanhdai.com"
+      "https://example.com/page?utm_source=example.com"
     )
   })
 
   it("preserves params already on the url", () => {
-    const href = getBookmarkExternalHref("https://example.com?atp=ncdai")
+    const href = getBookmarkExternalHref("https://example.com?atp=example")
 
-    expect(href).toContain("atp=ncdai")
-    expect(href).toContain("utm_source=chanhdai.com")
-    expect(href.indexOf("atp=ncdai")).toBeLessThan(
-      href.indexOf("utm_source=chanhdai.com")
+    expect(href).toContain("atp=example")
+    expect(href).toContain("utm_source=example.com")
+    expect(href.indexOf("atp=example")).toBeLessThan(
+      href.indexOf("utm_source=example.com")
     )
   })
 

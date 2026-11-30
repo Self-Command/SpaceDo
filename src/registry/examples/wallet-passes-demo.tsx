@@ -5,7 +5,7 @@ import {
   SixteenthNotesIcon,
 } from "lucide-react"
 
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
+import { BrandMark } from "@/components/brand-mark"
 import {
   Wallet,
   WalletCard,
@@ -94,7 +94,7 @@ export default function WalletPassesDemo() {
 
       <WalletPocket>
         <WalletLabel>
-          <ChanhDaiMark />
+          <BrandMark />
           Passes
         </WalletLabel>
       </WalletPocket>

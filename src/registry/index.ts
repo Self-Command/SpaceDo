@@ -1,4 +1,4 @@
-import type { Registry } from "shadcn/schema"
+﻿import type { Registry } from "shadcn/schema"
 
 import { blocks } from "./blocks/_registry"
 import { components } from "./components/_registry"
@@ -8,8 +8,8 @@ import { lib } from "./lib/_registry"
 import { styles } from "./styles/_registry"
 
 export const registry = {
-  name: "ncdai",
-  homepage: "https://chanhdai.com/components",
+  name: "your-name-site",
+  homepage: "https://example.com/components",
   items: [
     ...lib,
     ...hook,

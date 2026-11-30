@@ -7,6 +7,7 @@ import { SITE_INFO, SITE_OPEN_GRAPH } from "@/config/site"
 import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
+import { getBlogPosts } from "@/features/doc/data/documents"
 import { Blocks } from "@/features/portfolio/components/blocks"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Components } from "@/features/portfolio/components/components"
@@ -26,7 +27,18 @@ import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { SponsorsCarousel } from "@/features/portfolio/components/sponsors-carousel"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { Testimonials } from "@/features/portfolio/components/testimonials"
+import { EDUCATION } from "@/features/portfolio/data/education"
+import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { NUMBERS } from "@/features/portfolio/data/numbers"
+import { PROJECTS } from "@/features/portfolio/data/projects"
+import { RECOGNITION } from "@/features/portfolio/data/recognition"
+import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
+import {
+  TESTIMONIALS_1,
+  TESTIMONIALS_2,
+} from "@/features/portfolio/data/testimonials"
 import { USER } from "@/features/portfolio/data/user"
+import { INDIVIDUAL_SPONSORS, SPONSORS } from "@/features/sponsor/data"
 
 export const metadata: Metadata = {
   alternates: {
@@ -34,22 +46,33 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...SITE_OPEN_GRAPH,
-    videos: [
-      {
-        url: SITE_INFO.ogVideo,
-        type: "video/mp4",
-        width: 1920,
-        height: 1080,
-      },
-    ],
+    ...(SITE_INFO.ogVideo
+      ? {
+          videos: [
+            {
+              url: SITE_INFO.ogVideo,
+              type: "video/mp4",
+              width: 1920,
+              height: 1080,
+            },
+          ],
+        }
+      : {}),
   },
 }
 
 export default function HomePage() {
+  // Sections render only when they have content, so an empty data file removes
+  // the whole block instead of leaving a heading with nothing under it.
+  const hasTestimonials = TESTIMONIALS_1.length + TESTIMONIALS_2.length > 0
+  const hasNumbers = Object.values(NUMBERS).some(
+    (value) => typeof value === "number" && value > 0
+  )
+  const hasSponsors = SPONSORS.length + INDIVIDUAL_SPONSORS.length > 0
+  const hasBlogPosts = getBlogPosts().length > 0
+
   return (
     <>
-      {/* React hoists this into <head> in the server HTML; portfolios.here reads it to verify the profile. */}
-      <link rel="me" href="https://portfolios.here/chanh-dai" />
       <JsonLdScript data={getProfilePageJsonLd()} />
       {CARBON_ADS && AD_PLACEMENTS.home && <FloatingCarbonAds />}
 
@@ -67,9 +90,9 @@ export default function HomePage() {
           <Separator />
 
           <Hello />
-          <SponsorsCarousel />
-          <Testimonials />
-          <Numbers />
+          {hasSponsors && <SponsorsCarousel />}
+          {hasTestimonials && <Testimonials />}
+          {hasNumbers && <Numbers />}
           <Separator />
 
           <Components />
@@ -78,25 +101,49 @@ export default function HomePage() {
           <Blocks />
           <Separator />
 
-          <Blog />
-          <Separator />
+          {hasBlogPosts && (
+            <>
+              <Blog />
+              <Separator />
+            </>
+          )}
 
-          <TechStack />
-          <Separator />
+          {TECH_STACK.length > 0 && (
+            <>
+              <TechStack />
+              <Separator />
+            </>
+          )}
 
-          <Experiences />
-          <Separator />
+          {EXPERIENCES.length > 0 && (
+            <>
+              <Experiences />
+              <Separator />
+            </>
+          )}
 
-          <Education />
-          <Separator />
+          {EDUCATION.length > 0 && (
+            <>
+              <Education />
+              <Separator />
+            </>
+          )}
 
-          <Projects />
-          <Separator />
+          {PROJECTS.length > 0 && (
+            <>
+              <Projects />
+              <Separator />
+            </>
+          )}
 
-          <Recognition />
-          <Separator />
+          {RECOGNITION.length > 0 && (
+            <>
+              <Recognition />
+              <Separator />
+            </>
+          )}
 
-          <Sponsors />
+          {hasSponsors && <Sponsors />}
         </div>
       </div>
     </>
@@ -125,14 +172,6 @@ function Separator({ className, children }: React.ComponentProps<"div">) {
       )}
     >
       {children}
-      {/* <div
-        className="absolute -top-1.25 -left-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      />
-      <div
-        className="absolute -top-1.25 -right-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      /> */}
     </div>
   )
 }

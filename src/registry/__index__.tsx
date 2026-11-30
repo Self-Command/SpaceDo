@@ -102,7 +102,7 @@ export const Index: Record<string, any> = {
   },
   "apple-hello-effect": {
     name: "apple-hello-effect",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/apple-hello-effect/apple-hello-effect-english.tsx",
@@ -119,7 +119,7 @@ export const Index: Record<string, any> = {
   },
   "apple-hello-effect-hindi": {
     name: "apple-hello-effect-hindi",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/apple-hello-effect/apple-hello-effect-hindi.tsx",
@@ -136,7 +136,7 @@ export const Index: Record<string, any> = {
   },
   "apple-hello-effect-spanish": {
     name: "apple-hello-effect-spanish",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/apple-hello-effect/apple-hello-effect-spanish.tsx",
@@ -153,7 +153,7 @@ export const Index: Record<string, any> = {
   },
   "apple-hello-effect-vietnamese": {
     name: "apple-hello-effect-vietnamese",
-    description: "SVG writing animation inspired by Apple’s Hello screen.",
+    description: "SVG writing animation inspired by Apple鈥檚 Hello screen.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/apple-hello-effect/apple-hello-effect-vietnamese.tsx",
@@ -255,7 +255,7 @@ export const Index: Record<string, any> = {
   },
   "slide-to-unlock": {
     name: "slide-to-unlock",
-    description: "Interactive slider inspired by the classic iPhone “slide to unlock” gesture.",
+    description: "Interactive slider inspired by the classic iPhone 鈥渟lide to unlock鈥?gesture.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/slide-to-unlock/slide-to-unlock.tsx",
@@ -830,7 +830,7 @@ export const Index: Record<string, any> = {
   },
   "apple-carousel": {
     name: "apple-carousel",
-    description: "Infinite autoplay carousel with progress dots, inspired by Apple’s website.",
+    description: "Infinite autoplay carousel with progress dots, inspired by Apple鈥檚 website.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/apple-carousel/apple-carousel.tsx",
@@ -847,7 +847,7 @@ export const Index: Record<string, any> = {
   },
   "apple-accordion": {
     name: "apple-accordion",
-    description: "Accordion whose items morph from pills into cards, inspired by Apple’s product pages.",
+    description: "Accordion whose items morph from pills into cards, inspired by Apple鈥檚 product pages.",
     type: "registry:component",
     files: [{
       path: "src/registry/components/apple-accordion/apple-accordion.tsx",

@@ -1,62 +1,34 @@
 import type { User } from "@/features/portfolio/types/user"
 
+/**
+ * Placeholder identity. Replace every value here with your own; the rest of the
+ * site reads this object, so most branding changes happen in this one file.
+ */
 export const USER: User = {
-  firstName: "Chánh Đại",
-  lastName: "Nguyễn",
-  displayName: "Chánh Đại",
-  username: "ncdai",
+  firstName: "Your",
+  lastName: "Name",
+  displayName: "Your Name",
+  username: "yourname",
   gender: "male",
   pronouns: "he/him",
-  bio: "Creating with code. Small details matter.",
-  taglines: [
-    "Creating with code. Small details matter.",
-    "Design Engineer.",
-    "Open source contributor.",
-    "I own a vintage iPhone.",
-  ],
-  address: "Ho Chi Minh City, Viet Nam",
-  phoneNumberB64: "Kzg0Nzc3ODg4MTQ4", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
-  emailB64: "ZGFpQGNoYW5oZGFpLmNvbQ==", // base64 encoded
-  website: "https://chanhdai.com",
-  jobTitle: "Design Engineer",
-  jobs: [
-    {
-      title: "Design Engineer",
-      company: "shadcncraft",
-      website: "https://shadcncraft.com?atp=ncdai",
-      experienceId: "shadcncraft",
-    },
-    // {
-    //   title: "Founder",
-    //   company: "Quaric",
-    //   website: "https://quaric.com",
-    //   experienceId: "quaric",
-    // },
-  ],
-  about: `- I’m a Design Engineer with 5+ years of experience crafting polished, detail-driven interfaces.
-- I created [chanhdai.com](https://github.com/ncdai/chanhdai.com) (2.4K stars), [React Wheel Picker](https://react-wheel-picker.chanhdai.com) (1.9M+ downloads, ▲ Vercel OSS Program 2025), and [ZaDark](https://zadark.com) (80K+ downloads, 30K+ users).
+  bio: "Your one-line bio goes here.",
+  taglines: ["Your one-line bio goes here.", "Your role.", "Your company."],
+  address: "Your City, Your Country",
+  phoneNumberB64: "",
+  emailB64: "eW91QGV4YW1wbGUuY29t", // you@example.com, base64 encoded
+  website: "https://example.com",
+  jobTitle: "Your role",
+  jobs: [],
+  about: `- Write a short paragraph about yourself here.
+- Add a second line if you want one.
 `,
-  avatar: "https://assets.chanhdai.com/images/chanhdai-avatar-ghibli.webp",
-  avatarOutline:
-    "https://assets.chanhdai.com/images/avatar-macbook-outline.webp?t=1793321200",
-  avatarMonochrome:
-    "https://assets.chanhdai.com/images/avatar-macbook-monochrome.webp?t=1793321200",
-  ogImage:
-    "https://assets.chanhdai.com/images/screenshot-og-image-dark.png?t=1778602757",
-  ogVideo: "https://assets.chanhdai.com/videos/og-video-dark.mp4?t=1794217231",
-  namePronunciationUrl: "https://assets.chanhdai.com/audio/chanhdai.mp3",
-  timeZone: "Asia/Ho_Chi_Minh",
-  keywords: [
-    "ncdai",
-    "nguyenchanhdai",
-    "nguyen chanh dai",
-    "chanhdai",
-    "chanh dai",
-    "iamncdai",
-    "quaric",
-    "zadark",
-    "nguyễn chánh đại",
-    "chánh đại",
-  ],
-  dateCreated: "2023-10-20", // YYYY-MM-DD
+  avatar: "/brand/avatar.png",
+  avatarOutline: "/brand/avatar.png",
+  avatarMonochrome: "/brand/avatar-monochrome.png",
+  ogImage: "/brand/og.png",
+  ogVideo: "",
+  namePronunciationUrl: "",
+  timeZone: "Asia/Shanghai",
+  keywords: ["your name", "yourname"],
+  dateCreated: "2026-11-30",
 }

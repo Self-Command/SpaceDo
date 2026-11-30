@@ -7,7 +7,7 @@ export const PROJECTS: Project[] = [
   {
     id: "spacedo",
     title: "SpaceDo",
-    period: { start: "Nov 2026" },
+    period: { start: "Nov 30, 2026", end: "Nov 30, 2026" },
     link: "https://github.com/Self-Command/SpaceDo",
     skills: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     description:
@@ -18,7 +18,7 @@ export const PROJECTS: Project[] = [
   {
     id: "ai-key-scanner",
     title: "AI Key Scanner",
-    period: { start: "Nov 2026" },
+    period: { start: "Nov 25, 2026", end: "Nov 30, 2026" },
     link: "https://github.com/Self-Command/ai-key-scanner",
     skills: ["Python", "FastAPI", "Next.js"],
     description:
@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
   {
     id: "roamlog",
     title: "Roamlog",
-    period: { start: "Nov 2026" },
+    period: { start: "Nov 17, 2026", end: "Nov 27, 2026" },
     link: "https://github.com/Self-Command/roamlog",
     skills: ["Next.js", "NestJS", "Prisma", "Redis", "S3", "BullMQ"],
     description:
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
   {
     id: "opencode-hermes-gateway",
     title: "OpenCode Hermes Gateway",
-    period: { start: "Nov 2026" },
+    period: { start: "Nov 9, 2026", end: "Nov 20, 2026" },
     link: "https://github.com/Self-Command/opencode-hermes-gateway",
     skills: ["Go", "Hermes", "IPv6"],
     description:
@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
   {
     id: "chaoxing-workbench-mcp",
     title: "Chaoxing Workbench MCP",
-    period: { start: "Oct 2026" },
+    period: { start: "Oct 23, 2026", end: "Oct 24, 2026" },
     link: "https://github.com/Self-Command/chaoxing-workbench-mcp",
     skills: ["Python", "MCP"],
     description:
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
   {
     id: "agora-weave",
     title: "Agora Weave",
-    period: { start: "Oct 2026" },
+    period: { start: "Oct 13, 2026", end: "Oct 17, 2026" },
     link: "https://github.com/Self-Command/agora-weave",
     skills: ["TypeScript", "Expo", "Supabase"],
     description:
@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
   {
     id: "live-event-wall",
     title: "Live Event Wall",
-    period: { start: "Aug 2026" },
+    period: { start: "Aug 11, 2026", end: "Aug 11, 2026" },
     link: "https://github.com/Self-Command/live-event-wall",
     skills: ["JavaScript", "Realtime"],
     description:

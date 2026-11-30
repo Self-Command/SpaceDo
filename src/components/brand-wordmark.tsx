@@ -1,4 +1,4 @@
-export const BRAND_NAME = "Your Name"
+export const BRAND_NAME = "Viliel"
 
 // A system stack, not the site webfont: the exported SVG string is pasted
 // outside the site, where the webfont is not available.

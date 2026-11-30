@@ -35,7 +35,7 @@ const SITE_SUBTITLE = packageJson.description
 export function SiteFooterCad() {
   const xLink = SOCIAL.x
   const githubLink = SOCIAL.github
-  const linkedinLink = SOCIAL.linkedin
+  const bilibiliLink = SOCIAL.bilibili
 
   const build = getBuildInfo()
   const stack = getStack()
@@ -200,11 +200,11 @@ export function SiteFooterCad() {
                 <li>
                   <a
                     className="link-underline"
-                    href={linkedinLink.href}
+                    href={bilibiliLink.href}
                     target="_blank"
                     rel="noopener"
                   >
-                    LinkedIn
+                    Bilibili
                   </a>
                 </li>
               </ul>

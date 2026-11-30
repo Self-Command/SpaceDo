@@ -5,14 +5,13 @@ import type { SocialProfile } from "@/features/portfolio/types/social-links"
  * bound separately in `social-link-icons.tsx` (keyed by the same `SocialName`),
  * so adding a profile here forces the icon map to stay in sync at compile time.
  *
- * Replace the placeholder handles below with your own. `github.handle` also
- * feeds the contributions graph on the home page.
+ * `github.handle` also feeds the contributions graph on the home page.
  */
 export const SOCIAL = {
   x: {
     title: "𝕏",
-    handle: "@yourname",
-    href: "https://x.com/yourname",
+    handle: "@viliel",
+    href: "https://x.com/viliel",
     sameAs: true,
   },
   github: {
@@ -21,11 +20,11 @@ export const SOCIAL = {
     href: "https://github.com/Self-Command",
     sameAs: true,
   },
-  linkedin: {
-    title: "LinkedIn",
-    handle: "yourname",
-    href: "https://linkedin.com/in/yourname",
-    sameAs: true,
+  bilibili: {
+    title: "Bilibili",
+    handle: "viliel",
+    // Replace with your space URL, e.g. https://space.bilibili.com/<uid>
+    href: "https://space.bilibili.com/",
   },
 } satisfies Record<string, SocialProfile>
 

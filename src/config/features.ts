@@ -15,13 +15,13 @@ export const FEATURES = {
   /** Blog list and posts */
   blog: true,
   /** Bookmarks page */
-  bookmarks: true,
+  bookmarks: false,
   /** Insights page */
-  insights: true,
+  insights: false,
   /** Testimonials page */
-  testimonials: true,
+  testimonials: false,
   /** Timeline page */
-  timeline: true,
+  timeline: false,
 } as const
 
 export type FeatureKey = keyof typeof FEATURES

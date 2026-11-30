@@ -1,56 +1,66 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { motion, useInView, useReducedMotion } from "motion/react"
 
 import { penScratchSound } from "@/lib/soundcn/pen-scratch"
 import { cn } from "@/lib/utils"
 import { useSound } from "@/hooks/soundcn/use-sound"
+import { useDrawProgress } from "@/hooks/use-draw-progress"
 
 /**
- * Handwritten "SpaceDo" that inks itself in when it scrolls into view. Click it
- * to sign again, with the pen scratch that the original template shipped.
+ * Handwritten "SpaceDo" that inks itself in the first time it is seen. The draw
+ * is driven by requestAnimationFrame and stops at the end, so it never loops.
+ * Clicking signs again and plays the pen scratch.
  */
-export function BrandSignature({ className }: { className?: string }) {
-  const ref = useRef<HTMLButtonElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" })
-  const shouldReduceMotion = useReducedMotion()
-  const [play] = useSound(penScratchSound, { volume: 0.35 })
+export function BrandSignature({
+  className,
+  interactive = true,
+}: {
+  className?: string
+  interactive?: boolean
+}) {
+  const ref = useRef<HTMLSpanElement>(null)
   const [run, setRun] = useState(0)
+  const { progress } = useDrawProgress(ref, { run })
+  const [play] = useSound(penScratchSound, { volume: 0.35 })
 
   const handleSignAgain = () => {
     setRun((value) => value + 1)
     play()
   }
 
-  const revealed = shouldReduceMotion || inView
-
   return (
-    <button
+    <span
       ref={ref}
-      type="button"
-      onClick={handleSignAgain}
-      aria-label="Sign again"
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-label={interactive ? "Sign again" : undefined}
+      onClick={interactive ? handleSignAgain : undefined}
+      onKeyDown={
+        interactive
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                handleSignAgain()
+              }
+            }
+          : undefined
+      }
       className={cn(
-        "block w-fit cursor-pointer text-left select-none",
-        className
+        "inline-flex w-fit select-none",
+        interactive && "cursor-pointer"
       )}
     >
-      <motion.span
-        key={run}
-        initial={{
-          clipPath: shouldReduceMotion
-            ? "inset(0 0% 0 0)"
-            : "inset(0 100% 0 0)",
-        }}
-        animate={{
-          clipPath: revealed ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)",
-        }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-        className="inline-block -rotate-3 font-handwritten text-3xl/none text-blue-900 dark:text-foreground"
+      <span
+        style={{ clipPath: `inset(0 ${(1 - progress) * 100}% 0 0)` }}
+        className={cn(
+          "inline-block -rotate-3 font-handwritten text-blue-900",
+          "dark:text-foreground",
+          className ?? "text-3xl/none"
+        )}
       >
         SpaceDo
-      </motion.span>
-    </button>
+      </span>
+    </span>
   )
 }

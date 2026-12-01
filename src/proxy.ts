@@ -49,6 +49,18 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 307)
   }
 
+  // Next's standalone server can turn next-intl's default-locale rewrite into
+  // an external redirect to the same path. Keep the public URL unprefixed but
+  // rewrite it internally to the default locale route.
+  if (!hasLocalePrefix(pathname)) {
+    const url = request.nextUrl.clone()
+    url.pathname =
+      pathname === "/"
+        ? `/${routing.defaultLocale}`
+        : `/${routing.defaultLocale}${pathname}`
+    return NextResponse.rewrite(url)
+  }
+
   return handleI18nRouting(request)
 }
 

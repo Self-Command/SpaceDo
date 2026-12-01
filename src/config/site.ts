@@ -8,7 +8,7 @@ import { FEATURES } from "./features"
 
 export const SITE_INFO = {
   name: BRAND_NAME,
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://www.spacedo.org",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://dev.spacedo.org",
   ogImage: USER.ogImage,
   ogVideo: USER.ogVideo,
   description: USER.bio,
@@ -102,5 +102,5 @@ export const SOURCE_CODE_GITHUB_URL = "https://github.com/Self-Command/SpaceDo"
 export const SPONSORSHIP_URL = "https://github.com/sponsors/Self-Command"
 
 export const UTM_PARAMS = {
-  utm_source: "www.spacedo.org",
+  utm_source: "dev.spacedo.org",
 }

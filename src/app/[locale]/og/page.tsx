@@ -9,7 +9,7 @@ export default function Page() {
           <span className="size-2.5 rounded-full bg-zinc-300" />
           <span className="size-2.5 rounded-full bg-zinc-300" />
           <div className="ml-4 flex h-8 flex-1 items-center rounded-full border border-zinc-200 bg-white px-4 font-mono text-xs text-zinc-500">
-            spacedo.org
+            dev.spacedo.org
           </div>
         </div>
         <div className="flex min-h-128 flex-col justify-center bg-zinc-950 p-8 text-zinc-50 sm:p-16">

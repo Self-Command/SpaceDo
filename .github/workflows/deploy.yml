@@ -38,10 +38,10 @@ jobs:
 
       - name: Build standalone release
         env:
-          NEXT_PUBLIC_APP_URL: https://www.spacedo.org
+          NEXT_PUBLIC_APP_URL: https://dev.spacedo.org
           NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL: https://github-contributions-api.jogruber.de/v4
           NEXT_PUBLIC_REGISTRY_NAMESPACE: "@yourname"
-          NEXT_PUBLIC_REGISTRY_NAMESPACE_URL: https://www.spacedo.org/r/{name}.json
+          NEXT_PUBLIC_REGISTRY_NAMESPACE_URL: https://dev.spacedo.org/r/{name}.json
           NEXT_TELEMETRY_DISABLED: "1"
         run: pnpm build
 
@@ -119,4 +119,4 @@ jobs:
           "
 
       - name: Verify HTTPS
-        run: curl -fsS --retry 8 --retry-delay 3 https://www.spacedo.org/console/login >/dev/null
+        run: curl -fsS --retry 8 --retry-delay 3 https://dev.spacedo.org/console/login >/dev/null

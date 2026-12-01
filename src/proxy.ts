@@ -5,12 +5,8 @@ import {
   getFeatureRedirect,
   hasLocalePrefix,
   isNonLocalizedPath,
-  stripLocalePrefix,
 } from "@/i18n/path"
 import { routing, type AppLocale } from "@/i18n/routing"
-import createMiddleware from "next-intl/middleware"
-
-const handleI18nRouting = createMiddleware(routing)
 
 /**
  * Feature routes redirect to the home page in their own locale. Locale routing
@@ -35,33 +31,24 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 307)
   }
 
-  if (
-    !hasLocalePrefix(pathname) &&
-    cookieLocale &&
-    cookieLocale !== routing.defaultLocale
-  ) {
+  if (!hasLocalePrefix(pathname) && cookieLocale === "en") {
     const url = request.nextUrl.clone()
-    const unlocalizedPathname = stripLocalePrefix(pathname).pathname
-    url.pathname =
-      unlocalizedPathname === "/"
-        ? `/${cookieLocale}`
-        : `/${cookieLocale}${unlocalizedPathname}`
+    url.pathname = pathname === "/" ? "/en" : `/en${pathname}`
     return NextResponse.redirect(url, 307)
   }
 
-  // Next's standalone server can turn next-intl's default-locale rewrite into
-  // an external redirect to the same path. Keep the public URL unprefixed but
-  // rewrite it internally to the default locale route.
-  if (!hasLocalePrefix(pathname)) {
-    const url = request.nextUrl.clone()
-    url.pathname =
-      pathname === "/"
-        ? `/${routing.defaultLocale}`
-        : `/${routing.defaultLocale}${pathname}`
-    return NextResponse.rewrite(url)
+  if (hasLocalePrefix(pathname)) {
+    return NextResponse.next()
   }
 
-  return handleI18nRouting(request)
+  // The public default-locale URL stays unprefixed. The rewritten `/zh` path
+  // is handled by this proxy again and intentionally falls through to `next`.
+  const url = request.nextUrl.clone()
+  url.pathname =
+    pathname === "/"
+      ? `/${routing.defaultLocale}`
+      : `/${routing.defaultLocale}${pathname}`
+  return NextResponse.rewrite(url)
 }
 
 function getCookieLocale(request: NextRequest): AppLocale | null {

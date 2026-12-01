@@ -6,7 +6,7 @@ describe("extractMediaKeys", () => {
   it("finds keys in Markdown images and links", () => {
     const markdown = [
       "![Cover](/media/cover-a1b2c3.webp)",
-      "See [my CV](https://www.spacedo.org/media/cv-x9y8z7.pdf).",
+      "See [my CV](https://dev.spacedo.org/media/cv-x9y8z7.pdf).",
     ].join("\n")
 
     expect(extractMediaKeys(markdown)).toEqual([

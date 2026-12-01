@@ -1,4 +1,4 @@
-﻿// Thanks @shadcn for the inspiration and some code references in this file.
+// Thanks @shadcn for the inspiration and some code references in this file.
 
 import { promises as fs } from "node:fs"
 import path from "node:path"
@@ -83,7 +83,7 @@ export const Index: Record<string, any> = {`
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: "your-name-site",
-      homepage: "https://www.spacedo.org/components",
+      homepage: "https://dev.spacedo.org/components",
       items: publishedItems.map((item) => {
         return {
           ...item,

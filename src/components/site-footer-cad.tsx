@@ -30,7 +30,7 @@ const INSPIRED_BY = [
 ]
 
 const OPENPANEL_URL =
-  "https://openpanel.dev?utm_source=www.spacedo.org&utm_medium=referral&utm_campaign=footer"
+  "https://openpanel.dev?utm_source=dev.spacedo.org&utm_medium=referral&utm_campaign=footer"
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
 // would read `yourname.localhost` in dev.

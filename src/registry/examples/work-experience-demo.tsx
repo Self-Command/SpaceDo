@@ -12,7 +12,7 @@ const WORK_EXPERIENCE: ExperienceItemType[] = [
     id: "globex-digital",
     companyName: "Globex Digital",
     companyLogo: "/brand/placeholder.png",
-    companyWebsite: "https://www.spacedo.org",
+    companyWebsite: "https://dev.spacedo.org",
     positions: [
       {
         id: "2",

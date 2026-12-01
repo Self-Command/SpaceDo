@@ -16,13 +16,13 @@ export const USER: User = {
   address: "中国四川",
   phoneNumberB64: "",
   emailB64: "aHVhbHVvOTcwMEBnbWFpbC5jb20=", // hualuo9700@gmail.com
-  website: "https://www.spacedo.org",
+  website: "https://dev.spacedo.org",
   jobTitle: "独立开发者",
   jobs: [
     {
       title: "独立开发者",
       company: "Independent",
-      website: "https://www.spacedo.org",
+      website: "https://dev.spacedo.org",
       icon: "developer",
     },
   ],

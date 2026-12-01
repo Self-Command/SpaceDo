@@ -2,9 +2,9 @@
 
 SpaceDo 是 BY9700 的个人作品集、写作空间和内容管理系统。站点以中文为默认语言，支持英文切换，并提供完整的 PostgreSQL 内容后台、Plate 富文本编辑器、AI 写作、媒体库、双语博客、SEO、RSS、Markdown 镜像和资源注册表。
 
-- 生产站点：<https://www.spacedo.org>
-- 管理控制台：<https://www.spacedo.org/console>
-- 英文控制台：<https://www.spacedo.org/en/console>
+- 生产站点：<https://dev.spacedo.org>
+- 管理控制台：<https://dev.spacedo.org/console>
+- 英文控制台：<https://dev.spacedo.org/en/console>
 - 源码仓库：<https://github.com/Self-Command/SpaceDo>
 
 ## 功能
@@ -90,7 +90,7 @@ pnpm smoke:admin
 | 变量 | 说明 |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL 连接串 |
-| `BETTER_AUTH_URL` | 站点公网地址，生产为 `https://www.spacedo.org` |
+| `BETTER_AUTH_URL` | 站点公网地址，生产为 `https://dev.spacedo.org` |
 | `BETTER_AUTH_SECRET` | Better Auth 签名密钥，至少 32 字节 |
 | `NEXT_PUBLIC_APP_URL` | 构建和分享链接使用的公网地址 |
 | `ADMIN_GITHUB_USERNAME` | 允许登录控制台的 GitHub 用户名，逗号分隔 |
@@ -105,7 +105,7 @@ pnpm smoke:admin
 回调地址：
 
 ```text
-https://www.spacedo.org/api/auth/callback/github
+https://dev.spacedo.org/api/auth/callback/github
 ```
 
 设置：
@@ -231,8 +231,8 @@ systemctl enable spacedo
 ### Nginx
 
 ```bash
-cp deploy/nginx/www.spacedo.org.conf /etc/nginx/sites-available/www.spacedo.org.conf
-ln -sfn /etc/nginx/sites-available/www.spacedo.org.conf /etc/nginx/sites-enabled/www.spacedo.org.conf
+cp deploy/nginx/dev.spacedo.org.conf /etc/nginx/sites-available/dev.spacedo.org.conf
+ln -sfn /etc/nginx/sites-available/dev.spacedo.org.conf /etc/nginx/sites-enabled/dev.spacedo.org.conf
 nginx -t
 systemctl reload nginx
 ```
@@ -241,15 +241,15 @@ systemctl reload nginx
 
 ```bash
 certbot --nginx \
-  -d www.spacedo.org \
-  -d spacedo.org \
+  -d dev.spacedo.org \
+  -d dev.spacedo.org \
   --redirect \
   --agree-tos \
   --non-interactive
 ```
 
-证书签发后，将 `spacedo.org` 的 443 入口单独改为 301 到
-`https://www.spacedo.org`，保留 `www` 的反向代理。
+证书签发后，将 `dev.spacedo.org` 的 443 入口单独改为 301 到
+`https://dev.spacedo.org`，保留 `www` 的反向代理。
 
 ### 运行与排障
 
@@ -257,7 +257,7 @@ certbot --nginx \
 systemctl status spacedo --no-pager
 journalctl -u spacedo -n 200 --no-pager
 curl -fsS http://127.0.0.1:3400/console/login
-curl -fsS https://www.spacedo.org/console/login
+curl -fsS https://dev.spacedo.org/console/login
 nginx -t
 ```
 

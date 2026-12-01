@@ -6,7 +6,7 @@ import { sortBookmarksNewestFirst } from "./sort"
 function bookmark(title: string, bookmarkedAt: string): Bookmark {
   return {
     title,
-    url: `https://www.spacedo.org/${title}`,
+    url: `https://dev.spacedo.org/${title}`,
     category: BookmarkCategory.ARTICLE,
     bookmarkedAt,
   }

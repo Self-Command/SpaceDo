@@ -1,4 +1,4 @@
-﻿import type { Registry } from "shadcn/schema"
+import type { Registry } from "shadcn/schema"
 
 import { blocks } from "./blocks/_registry"
 import { components } from "./components/_registry"
@@ -9,7 +9,7 @@ import { styles } from "./styles/_registry"
 
 export const registry = {
   name: "your-name-site",
-  homepage: "https://www.spacedo.org/components",
+  homepage: "https://dev.spacedo.org/components",
   items: [
     ...lib,
     ...hook,

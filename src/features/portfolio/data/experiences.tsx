@@ -7,7 +7,7 @@ export const EXPERIENCES: Experience[] = [
     id: "independent",
     companyName: "Independent",
     companyIcon: <BriefcaseBusinessIcon />,
-    companyWebsite: "https://www.spacedo.org",
+    companyWebsite: "https://dev.spacedo.org",
     location: "四川",
     locationType: "Remote",
     isCurrentEmployer: true,

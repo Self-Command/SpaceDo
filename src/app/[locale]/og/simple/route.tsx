@@ -96,7 +96,7 @@ export async function GET(request: Request) {
               fontSize: 14,
             }}
           >
-            spacedo.org
+            dev.spacedo.org
           </div>
         </div>
 
@@ -184,7 +184,7 @@ export async function GET(request: Request) {
             }}
           >
             <span>SPACEDO · 30°</span>
-            <span>www.spacedo.org</span>
+            <span>dev.spacedo.org</span>
           </div>
         </div>
       </div>

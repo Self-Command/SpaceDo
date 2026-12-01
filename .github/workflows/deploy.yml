@@ -16,12 +16,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
-    env:
-      NEXT_PUBLIC_APP_URL: https://www.spacedo.org
-      NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL: https://github-contributions-api.jogruber.de/v4
-      NEXT_PUBLIC_REGISTRY_NAMESPACE: spacedo
-      NEXT_PUBLIC_REGISTRY_NAMESPACE_URL: https://www.spacedo.org/r
-      NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +37,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build standalone release
+        env:
+          NEXT_PUBLIC_APP_URL: https://www.spacedo.org
+          NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL: https://github-contributions-api.jogruber.de/v4
+          NEXT_PUBLIC_REGISTRY_NAMESPACE: "@yourname"
+          NEXT_PUBLIC_REGISTRY_NAMESPACE_URL: https://www.spacedo.org/r/{name}.json
+          NEXT_TELEMETRY_DISABLED: "1"
         run: pnpm build
 
       - name: Typecheck

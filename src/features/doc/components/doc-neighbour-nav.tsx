@@ -1,16 +1,19 @@
 import Link from "next/link"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import type { Doc } from "@/features/doc/types/document"
 
-export function DocNeighbourNav({
+export async function DocNeighbourNav({
   previous,
   next,
 }: {
   previous: Doc | null
   next: Doc | null
 }) {
+  const t = await getTranslations("a11y")
+
   return (
     <div className="max-sm:hidden">
       <div className="screen-dashed-line-top before:opacity-80">
@@ -19,7 +22,7 @@ export function DocNeighbourNav({
 
       <nav
         className="flex justify-between gap-4 p-4"
-        aria-label="Previous and next"
+        aria-label={t("previousAndNext")}
       >
         {previous && (
           <Button
@@ -30,7 +33,7 @@ export function DocNeighbourNav({
             render={<Link href={`/components/${previous.slug}`} />}
           >
             <ArrowLeftIcon data-icon="inline-start" />
-            <span className="sr-only">Previous: </span>
+            <span className="sr-only">{t("previousPrefix")}</span>
             <span className="truncate">{previous.metadata.title}</span>
           </Button>
         )}
@@ -43,7 +46,7 @@ export function DocNeighbourNav({
             nativeButton={false}
             render={<Link href={`/components/${next.slug}`} />}
           >
-            <span className="sr-only">Next: </span>
+            <span className="sr-only">{t("nextPrefix")}</span>
             <span className="truncate">{next.metadata.title}</span>
             <ArrowRightIcon data-icon="inline-end" />
           </Button>

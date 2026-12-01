@@ -1,5 +1,7 @@
+import { formatDate, toFormatLocale } from "@/utils/format"
 import { addQueryParams } from "@/utils/url"
 import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { UTM_PARAMS } from "@/config/site"
 import {
@@ -21,16 +23,24 @@ import { Markdown } from "@/components/markdown"
 
 import type { Project } from "../../types/projects"
 
-export function ProjectItem({
+export async function ProjectItem({
   className,
   project,
 }: {
   className?: string
   project: Project
 }) {
+  const t = await getTranslations("portfolio")
+  const formatLocale = toFormatLocale(await getLocale())
   const { start, end } = project.period
   const isOngoing = !end
   const isSinglePeriod = end === start
+  const formatPeriod = (value: string) =>
+    formatDate(value, formatLocale, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    })
 
   return (
     <Collapsible className={className} defaultOpen={project.isExpanded}>
@@ -49,19 +59,19 @@ export function ProjectItem({
             </h3>
 
             <dl className="text-sm text-muted-foreground">
-              <dt className="sr-only">Period</dt>
+              <dt className="sr-only">{t("labels.period")}</dt>
               <dd className="flex items-center gap-0.5">
-                <span>{start}</span>
+                <span>{formatPeriod(start)}</span>
                 {!isSinglePeriod && (
                   <>
                     <span className="font-mono">—</span>
                     {isOngoing ? (
                       <InfinityIcon
                         className="size-4.5 translate-y-[0.5px]"
-                        aria-label="Present"
+                        aria-label={t("labels.present")}
                       />
                     ) : (
-                      <span>{end}</span>
+                      <span>{formatPeriod(end)}</span>
                     )}
                   </>
                 )}
@@ -77,14 +87,14 @@ export function ProjectItem({
                   href={addQueryParams(project.link, UTM_PARAMS)}
                   target="_blank"
                   rel="noopener"
-                  aria-label="Open project"
+                  aria-label={t("labels.openProject")}
                 >
                   <LinkIcon className="pointer-events-none size-4" />
                 </a>
               }
             />
             <TooltipContent>
-              <p>Open project</p>
+              <p>{t("labels.openProject")}</p>
             </TooltipContent>
           </Tooltip>
 

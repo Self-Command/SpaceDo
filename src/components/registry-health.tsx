@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache"
 import { addQueryParams } from "@/utils/url"
 import { TZDate } from "@date-fns/tz"
 import { format } from "date-fns"
+import { getTranslations } from "next-intl/server"
 import { z } from "zod"
 
 import { registryConfig } from "@/config/registry"
@@ -46,23 +47,26 @@ const registriesSchema = z.array(
 
 type Health = z.infer<typeof healthSchema>
 
-const STATUS: Record<Health["status"], { label: string; className: string }> = {
-  observing: { label: "Observing", className: "bg-muted-foreground" },
-  healthy: { label: "Healthy", className: "bg-success" },
-  degraded: { label: "Degraded", className: "bg-amber-500" },
-  unavailable: { label: "Unavailable", className: "bg-destructive" },
-}
+const STATUS = {
+  observing: { labelKey: "statusObserving", className: "bg-muted-foreground" },
+  healthy: { labelKey: "statusHealthy", className: "bg-success" },
+  degraded: { labelKey: "statusDegraded", className: "bg-amber-500" },
+  unavailable: { labelKey: "statusUnavailable", className: "bg-destructive" },
+} as const satisfies Record<
+  Health["status"],
+  { labelKey: string; className: string }
+>
 
-const BREAKDOWN: {
+const BREAKDOWN = [
+  { key: "reliability", labelKey: "breakdownReliability", max: 45 },
+  { key: "correctness", labelKey: "breakdownCorrectness", max: 25 },
+  { key: "installability", labelKey: "breakdownInstallability", max: 20 },
+  { key: "hygiene", labelKey: "breakdownSetup", max: 10 },
+] as const satisfies ReadonlyArray<{
   key: keyof Health["breakdown"]
-  label: string
+  labelKey: string
   max: number
-}[] = [
-  { key: "reliability", label: "Reliability", max: 45 },
-  { key: "correctness", label: "Correctness", max: 25 },
-  { key: "installability", label: "Installability", max: 20 },
-  { key: "hygiene", label: "Setup", max: 10 },
-]
+}>
 
 const POINTS_FORMATTER = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
@@ -107,6 +111,7 @@ async function getHealth(): Promise<Health | null> {
 }
 
 export async function RegistryHealth({ className }: { className?: string }) {
+  const t = await getTranslations("a11y")
   const health = await getHealth()
 
   if (!health) {
@@ -134,11 +139,11 @@ export async function RegistryHealth({ className }: { className?: string }) {
               className={cn("size-2 rounded-full", status.className)}
               aria-hidden
             />
-            <span className="sr-only">Registry health: </span>
-            {status.label}
+            <span className="sr-only">{t("registryHealth")}: </span>
+            {t(status.labelKey)}
             <span className="text-muted-foreground tabular-nums">
               {POINTS_FORMATTER.format(health.score)}
-              <span className="sr-only"> out of 100</span>
+              <span className="sr-only"> {t("outOf100")}</span>
             </span>
           </Button>
         }
@@ -146,16 +151,16 @@ export async function RegistryHealth({ className }: { className?: string }) {
 
       <PopoverContent className="gap-0 rounded-2xl bg-surface p-0" side="top">
         <PopoverHeader className="px-4 pt-4 pb-3">
-          <PopoverTitle>Registry health</PopoverTitle>
+          <PopoverTitle>{t("registryHealth")}</PopoverTitle>
           <PopoverDescription className="text-pretty">
             {health.statusReason.message}
           </PopoverDescription>
         </PopoverHeader>
 
         <dl className="mx-1 grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 rounded-xl bg-background p-3 tabular-nums ring-1 ring-border">
-          {BREAKDOWN.map(({ key, label, max }) => (
+          {BREAKDOWN.map(({ key, labelKey, max }) => (
             <div key={key} className="contents">
-              <dt className="text-muted-foreground">{label}</dt>
+              <dt className="text-muted-foreground">{t(labelKey)}</dt>
               <dd className="text-right">
                 {POINTS_FORMATTER.format(health.breakdown[key])}
                 <span className="text-muted-foreground"> / {max}</span>
@@ -166,8 +171,9 @@ export async function RegistryHealth({ className }: { className?: string }) {
 
         <div className="flex flex-col gap-1 px-4 py-3 text-xs text-muted-foreground">
           <p>
-            Checked{" "}
-            {format(new TZDate(health.checkedAt, "UTC"), "d MMM, HH:mm")} UTC
+            {t("checkedAt")}{" "}
+            {format(new TZDate(health.checkedAt, "UTC"), "yyyy-MM-dd HH:mm")}{" "}
+            UTC
           </p>
           <a
             className="w-fit text-foreground link-underline"
@@ -175,7 +181,7 @@ export async function RegistryHealth({ className }: { className?: string }) {
             target="_blank"
             rel="noopener"
           >
-            How health is scored
+            {t("howHealthScored")}
           </a>
         </div>
       </PopoverContent>

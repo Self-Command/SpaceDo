@@ -1,31 +1,7 @@
-import { format } from "date-fns"
+import { getBlogMarkdown } from "@/features/llms/localized-content"
+import { createRootLlmsRoute } from "@/features/llms/root-route"
 
-import { SITE_INFO } from "@/config/site"
-import { markdownResponse } from "@/lib/markdown-response"
-import { getBlogPosts } from "@/features/doc/data/documents"
+export const revalidate = 300
+export const dynamic = "force-dynamic"
 
-const allPosts = getBlogPosts()
-  .slice()
-  .sort(
-    (a, b) =>
-      new Date(b.metadata.createdAt).getTime() -
-      new Date(a.metadata.createdAt).getTime()
-  )
-
-const content = `# Blog
-
-> Stories, milestones, and things I learn along the way.
-
-Each link below returns the full post as Markdown. Drop the \`.md\` extension for the web page.
-
-## All posts (${allPosts.length})
-
-${allPosts.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/blog/${item.slug}.md) (${format(new Date(item.metadata.createdAt), "yyyy-MM-dd")}): ${item.metadata.description}`).join("\n")}
-`
-
-export const revalidate = false
-export const dynamic = "force-static"
-
-export async function GET() {
-  return markdownResponse(content)
-}
+export const GET = createRootLlmsRoute(getBlogMarkdown)

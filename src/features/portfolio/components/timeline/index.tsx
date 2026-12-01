@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import { cn } from "@/lib/utils"
 import { Markdown } from "@/components/markdown"
 import {
@@ -17,15 +19,17 @@ import {
   TIMELINE_MILESTONES,
 } from "@/features/portfolio/data/timeline"
 
-export function Timeline({
+export async function Timeline({
   className,
   ...props
 }: React.ComponentProps<typeof TimescaleRoot>) {
+  const t = await getTranslations("timeline")
+
   return (
     <TimescaleRoot className={cn("w-full", className)} {...props}>
       <TimescaleHeader>
-        <TimescaleAge>Age</TimescaleAge>
-        <TimescaleYear>Years</TimescaleYear>
+        <TimescaleAge>{t("age")}</TimescaleAge>
+        <TimescaleYear>{t("years")}</TimescaleYear>
       </TimescaleHeader>
 
       <TimescaleViewport>

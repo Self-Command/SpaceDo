@@ -531,6 +531,10 @@ export const Index: Record<string, any> = {
       path: "src/hooks/soundcn/use-sound.ts",
       type: "registry:hook",
       target: "@hooks/soundcn/use-sound.ts",
+    },{
+      path: "src/hooks/use-sound-enabled.ts",
+      type: "registry:hook",
+      target: "@hooks/use-sound-enabled.ts",
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/components/toc-minimap/toc-minimap.tsx")
@@ -768,6 +772,10 @@ export const Index: Record<string, any> = {
       path: "src/hooks/soundcn/use-sound.ts",
       type: "registry:hook",
       target: "@hooks/soundcn/use-sound.ts",
+    },{
+      path: "src/hooks/use-sound-enabled.ts",
+      type: "registry:hook",
+      target: "@hooks/use-sound-enabled.ts",
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/components/spotlight-logo/spotlight-logo.tsx")

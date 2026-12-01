@@ -1,0 +1,130 @@
+---
+title: 中间截断
+description: 截断中间的文本，同时保留开头和结尾。
+image: /brand/placeholder.png
+createdAt: 2026-04-01
+updatedAt: 2026-04-01
+---
+
+<ComponentPreview
+  name="middle-truncation-demo"
+  openInV0Url="https://www.spacedo.org/r/middle-truncation.json"
+/>
+
+<DocDependencies name="middle-truncation" />
+
+## 功能
+
+- 三种截断策略：固定端、最小灵活、甚至分裂。
+- 基于实际渲染文本宽度的像素精确测量。
+- 当容器调整大小时自动重新计算。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/middle-truncation
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="middle-truncation" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="middle-truncation"
+  title="components/middle-truncation.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { MiddleTruncation } from "@/components/middle-truncation"
+```
+
+```tsx
+<MiddleTruncation>
+  /Users/yourname/Code/spacedo.org/src/components/ui/button.tsx
+</MiddleTruncation>
+```
+
+## API 参考
+
+### 中间截断
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="MiddleTruncationProps"
+/>
+
+## 示例
+
+### 固定结束
+
+始终在末尾保留固定数量的字符。
+
+```tsx
+<MiddleTruncation end={4}>
+  FY26_Q1_Consolidated_Financial_Statements.pdf
+</MiddleTruncation>
+```
+
+### 灵活，最低限度
+
+均匀分割文本，但确保末尾至少有最少的字符数。
+
+```tsx
+<MiddleTruncation minEnd={12}>
+  /Users/yourname/Code/spacedo.org/node_modules/shadcn/package.json
+</MiddleTruncation>
+```
+
+### 平分
+
+当没有提供约束时，将文本均匀地从中间分割。
+
+```tsx
+<MiddleTruncation>
+  /Users/yourname/Code/spacedo.org/src/components/ui/button.tsx
+</MiddleTruncation>
+```
+
+## 致谢
+
+- [@pqoqubbw](https://x.com/pqoqubbw/status/2039034994581000700)

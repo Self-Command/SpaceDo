@@ -1,0 +1,146 @@
+---
+title: 书架
+description: 书架上的书脊转动后露出封面。
+image: /brand/placeholder.png
+createdAt: 2026-11-07
+updatedAt: 2026-11-07
+---
+
+<ComponentPreview name="bookshelf-demo" />
+
+<DocDependencies name="bookshelf" />
+
+## 功能
+
+- 书脊和封面可容纳任何内容，包括图像。
+- 从你自己的状态控制打开的书。
+
+## 使用场景
+
+- 个人网站上的阅读列表或最喜爱的书籍。
+- 登陆页面上的课程或电子书目录。
+- 带有封面艺术的唱片或游戏收藏。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/bookshelf
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="bookshelf" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install @base-ui/react motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="bookshelf" title="components/bookshelf.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Bookshelf,
+  BookshelfCover,
+  BookshelfItem,
+  BookshelfSpine,
+  BookshelfTrigger,
+} from "@/components/bookshelf"
+```
+
+```tsx
+<Bookshelf>
+  <BookshelfItem spineWidth={40} coverWidth={168} className="h-60">
+    <BookshelfTrigger>
+      <BookshelfSpine className="bg-sky-500 text-white">
+        <span className="[writing-mode:vertical-rl]">Clean Code</span>
+      </BookshelfSpine>
+      <BookshelfCover>
+        <img src="/clean-code.jpg" alt="" className="size-full object-cover" />
+      </BookshelfCover>
+    </BookshelfTrigger>
+  </BookshelfItem>
+</Bookshelf>
+```
+
+给每个项目一个高度。
+
+## 成分
+
+使用以下组合构建 `Bookshelf`
+
+```text
+Bookshelf
+└── BookshelfItem
+    └── BookshelfTrigger
+        ├── BookshelfSpine
+        └── BookshelfCover
+```
+
+## API 参考
+
+每个部分都接受 `render` 属性来更改其元素。
+
+### 书架
+
+<AutoTypeTable path="src/features/doc/content/props.ts" name="BookshelfProps" />
+
+### 书架项目
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="BookshelfItemProps"
+/>
+
+### 数据属性
+
+| 属性        | 元素           | 出现时间                 |
+| ----------- | -------------- | ------------------------ |
+| `data-open` | 除 `Bookshelf` | 之外的所有部分书已打开。 |
+
+## 无障碍
+
+- 每本书都是一个带有`aria-expanded`的按钮。
+- `Enter` 或 `Space` 切换焦点书籍，`Escape` 关闭它。
+- 封闭的封面对屏幕阅读器来说是隐藏的，因此书脊为这本书命名。
+- 键盘更改跳过回合。
+- 使用`prefers-reduced-motion`时，书籍会褪色而不是翻转并且不会升起。
+
+## 致谢
+
+- [火卫二](https://deimos.evilrabbit.com)

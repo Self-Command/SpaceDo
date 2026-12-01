@@ -2,6 +2,7 @@
 
 import type { ImageProps } from "next/image"
 import Image from "next/image"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 import {
@@ -38,6 +39,7 @@ export function CraftGallery({
   label: string
   imageLoading?: ImageProps["loading"]
 }) {
+  const t = useTranslations("a11y")
   const count = images.length
   const tiles = images.slice(0, MAX_TILES)
   const hiddenCount = count - tiles.length
@@ -139,7 +141,7 @@ export function CraftGallery({
 
             <LightboxFooter>
               <LightboxThumbnailStrip>
-                <LightboxThumbnailStripTrack aria-label="Photos">
+                <LightboxThumbnailStripTrack aria-label={t("photos")}>
                   {images.map((image, index) => (
                     <LightboxThumbnail key={image.src} index={index}>
                       <Image

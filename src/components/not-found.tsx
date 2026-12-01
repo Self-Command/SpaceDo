@@ -1,10 +1,14 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ArrowRightIcon } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { Daikanoid } from "@/registry/blocks/not-found-01/components/daikanoid"
 
-export function NotFound() {
+export async function NotFound() {
+  const locale = await getLocale()
+  const t = await getTranslations({ locale, namespace: "errors" })
+
   return (
     <div className="grid min-h-svh place-items-center py-6">
       <section className="max-lg:hidden">
@@ -18,7 +22,7 @@ export function NotFound() {
           nativeButton={false}
           render={
             <Link href="/">
-              Go to Home
+              {t("goHome")}
               <ArrowRightIcon />
             </Link>
           }

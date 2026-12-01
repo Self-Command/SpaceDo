@@ -12,6 +12,7 @@ import { useTiks } from "@rexa-developer/tiks/react"
 import { useAtom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 import { CheckIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { trackEvent } from "@/lib/events"
 import { Button } from "@/components/ui/button"
@@ -26,20 +27,6 @@ import {
   type DocFeedbackVote,
 } from "@/features/doc/lib/doc-feedback"
 
-const VOTE_OPTIONS = [
-  { value: "yes", label: "Yes", icon: <ThumbsUpIcon className="-mr-0.5" /> },
-  { value: "no", label: "No", icon: <ThumbsDownIcon /> },
-] as const satisfies ReadonlyArray<{
-  value: DocFeedbackVote
-  label: string
-  icon: React.ReactElement
-}>
-
-const NOTE_PROMPT: Record<DocFeedbackVote, string> = {
-  yes: "What did you like? (optional)",
-  no: "What could be better? (optional)",
-}
-
 const feedbackVotesAtom = atomWithStorage<Record<string, DocFeedbackVote>>(
   "doc_feedback_v1",
   {}
@@ -53,6 +40,7 @@ type DocFeedbackProps = {
 }
 
 export function DocFeedback({ category, slug }: DocFeedbackProps) {
+  const t = useTranslations("common")
   const headingId = useId()
   const messageId = useId()
   const errorId = `${messageId}-error`
@@ -81,6 +69,26 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
 
   const hasError = noteState.status === "error"
   const noteSent = noteState.status === "success"
+  const voteOptions = [
+    {
+      value: "yes",
+      label: t("yes"),
+      icon: <ThumbsUpIcon className="-mr-0.5" />,
+    },
+    {
+      value: "no",
+      label: t("no"),
+      icon: <ThumbsDownIcon />,
+    },
+  ] as const satisfies ReadonlyArray<{
+    value: DocFeedbackVote
+    label: string
+    icon: React.ReactElement
+  }>
+  const notePrompt: Record<DocFeedbackVote, string> = {
+    yes: t("feedbackPromptYes"),
+    no: t("feedbackPromptNo"),
+  }
 
   // Keeps the form mounted until the send button has finished its success state.
   const [sendConfirmed, setSendConfirmed] = useState(false)
@@ -120,7 +128,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
       <section className="flex flex-col gap-2 p-4" aria-labelledby={headingId}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <h2 id={headingId} className="text-sm font-medium">
-            Was this helpful?
+            {t("wasThisHelpful")}
           </h2>
 
           <div
@@ -128,7 +136,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
             role="group"
             aria-labelledby={headingId}
           >
-            {VOTE_OPTIONS.map((option) => {
+            {voteOptions.map((option) => {
               const selected = vote === option.value
 
               return (
@@ -157,9 +165,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
               icon={<CheckIcon />}
               tabIndex={-1}
             >
-              {noteSent
-                ? "Your note has been sent. Thanks for taking the time to write."
-                : "Thanks for your feedback!"}
+              {noteSent ? t("noteSent") : t("thanksFeedback")}
             </Callout>
 
             {!sendConfirmed && (
@@ -191,7 +197,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
                   {/* The placeholder repeats it, but a placeholder alone is not
                       an accessible name. */}
                   <FieldLabel className="sr-only" htmlFor={messageId}>
-                    {NOTE_PROMPT[vote]}
+                    {notePrompt[vote]}
                   </FieldLabel>
 
                   <Textarea
@@ -199,7 +205,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
                     id={messageId}
                     name="message"
                     className="resize-none rounded-xl px-4 pt-3"
-                    placeholder={NOTE_PROMPT[vote]}
+                    placeholder={notePrompt[vote]}
                     maxLength={DOC_FEEDBACK_MESSAGE_MAX_LENGTH}
                     disabled={isSending || noteSent}
                     aria-invalid={hasError}
@@ -230,9 +236,9 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
                       setSendConfirmed(true)
                     }
                   }}
-                  successLabel="Sent"
+                  successLabel={t("sent")}
                 >
-                  Send
+                  {t("send")}
                 </StatusButton>
               </form>
             )}

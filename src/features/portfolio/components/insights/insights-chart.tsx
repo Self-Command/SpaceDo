@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import { cn } from "@/lib/utils"
 import Grid from "@/components/charts/grid"
 import LineChart, { Line } from "@/components/charts/line-chart"
@@ -8,10 +10,16 @@ import type { InsightsSeriesItem } from "@/features/portfolio/data/insights"
 
 const ID = "page-views"
 
-export function InsightsChart({ series }: { series: InsightsSeriesItem[] }) {
+export async function InsightsChart({
+  series,
+}: {
+  series: InsightsSeriesItem[]
+}) {
+  const t = await getTranslations("insights")
+
   return (
     <section id={ID}>
-      <InsightsChartHeading />
+      <InsightsChartHeading title={t("chart.title")} />
 
       {series.length > 0 ? (
         <LineChart
@@ -28,22 +36,24 @@ export function InsightsChart({ series }: { series: InsightsSeriesItem[] }) {
             stroke="var(--chart-1)"
             strokeWidth={2}
           />
-          <ChartTooltip rowLabels={{ total_screen_views: "Page views" }} />
+          <ChartTooltip
+            rowLabels={{ total_screen_views: t("chart.rowLabel") }}
+          />
         </LineChart>
       ) : (
         <div className="grid aspect-2/1 w-full place-content-center sm:aspect-3/1">
-          <p className="text-muted-foreground">No insights available.</p>
+          <p className="text-muted-foreground">{t("empty.title")}</p>
         </div>
       )}
     </section>
   )
 }
 
-function InsightsChartHeading() {
+function InsightsChartHeading({ title }: { title: string }) {
   return (
     <PanelHeader>
       <PanelTitle>
-        <a href={`#${ID}`}>Page views</a>
+        <a href={`#${ID}`}>{title}</a>
         <PanelTitleCopy id={ID} />
       </PanelTitle>
     </PanelHeader>
@@ -53,7 +63,7 @@ function InsightsChartHeading() {
 export function InsightsChartSkeleton() {
   return (
     <div aria-hidden inert>
-      <InsightsChartHeading />
+      <div className="screen-line-bottom h-12" />
       <div className="aspect-2/1 w-full sm:aspect-3/1" />
     </div>
   )

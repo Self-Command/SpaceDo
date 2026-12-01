@@ -1,7 +1,11 @@
+"use client"
+
+import type { Route } from "next"
 import type { ImageProps } from "next/image"
 import Image from "next/image"
-import Link from "next/link"
-import { format } from "date-fns"
+import { Link } from "@/i18n/navigation"
+import { formatDate, toFormatLocale } from "@/utils/format"
+import { useLocale, useTranslations } from "next-intl"
 
 import type { Doc } from "@/features/doc/types/document"
 
@@ -16,6 +20,8 @@ export function PostItem({
   headingAs?: HeadingTypes
   imageLoading?: ImageProps["loading"]
 }) {
+  const t = useTranslations("blog")
+  const locale = toFormatLocale(useLocale())
   const Heading = headingAs ?? "h2"
 
   return (
@@ -38,7 +44,7 @@ export function PostItem({
 
       <div className="flex flex-col gap-1 p-2">
         <Heading className="text-lg/snug font-medium text-balance">
-          <Link href={`/blog/${post.slug}`}>
+          <Link href={`/blog/${post.slug}` as Route}>
             <span className="absolute inset-0" aria-hidden />
             {post.metadata.title}
           </Link>
@@ -46,17 +52,19 @@ export function PostItem({
           {(post.metadata.new || post.metadata.updated) && (
             <span className="pointer-events-none ml-2 inline-block size-1.5 -translate-y-px rounded-full bg-info">
               <span className="sr-only">
-                {post.metadata.new ? " (New)" : " (Updated)"}
+                {post.metadata.new
+                  ? ` (${t("post.new")})`
+                  : ` (${t("post.updated")})`}
               </span>
             </span>
           )}
         </Heading>
 
         <dl>
-          <dt className="sr-only">Published on</dt>
+          <dt className="sr-only">{t("post.publishedOn")}</dt>
           <dd className="text-sm text-muted-foreground">
             <time dateTime={new Date(post.metadata.createdAt).toISOString()}>
-              {format(new Date(post.metadata.createdAt), "d MMM yyyy")}
+              {formatDate(new Date(post.metadata.createdAt), locale)}
             </time>
           </dd>
         </dl>

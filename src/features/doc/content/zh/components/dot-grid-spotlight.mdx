@@ -1,0 +1,97 @@
+---
+title: 点网格聚光灯
+description: 具有光标跟踪聚光灯效果的交互式点网格。
+image: /brand/placeholder.png
+createdAt: 2026-05-22
+updatedAt: 2026-05-22
+---
+
+<ComponentPreview
+  name="dot-grid-spotlight-demo"
+  openInV0Url="https://www.spacedo.org/r/dot-grid-spotlight.json"
+/>
+
+<DocDependencies name="dot-grid-spotlight" />
+
+## 使用场景
+
+- 个人资料页面顶部的覆盖区域。
+- 英雄部分背后的背景。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/dot-grid-spotlight
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="dot-grid-spotlight" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="dot-grid-spotlight"
+  title="components/dot-grid-spotlight.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { DotGridSpotlight } from "@/components/dot-grid-spotlight"
+```
+
+```tsx
+<div className="relative aspect-square w-xs">
+  <DotGridSpotlight />
+</div>
+```
+
+## API 参考
+
+### 点网格聚光灯
+
+<AutoTypeTable
+  path="src/registry/components/dot-grid-spotlight/dot-grid-spotlight.tsx"
+  name="DotGridSpotlightProps"
+/>
+
+## 致谢
+
+- [ChatGPT](https://chatgpt.com)

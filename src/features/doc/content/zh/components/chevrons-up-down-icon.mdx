@@ -1,0 +1,94 @@
+---
+title: V 形向上向下图标
+description: 在向上和向下方向之间变化的动画 V 形图标。
+image: /brand/placeholder.png
+createdAt: 2026-06-02
+updatedAt: 2026-06-02
+---
+
+<ComponentPreview
+  name="chevrons-up-down-icon-demo"
+  openInV0Url="https://www.spacedo.org/r/chevrons-up-down-icon.json"
+/>
+
+<DocDependencies name="chevrons-up-down-icon" />
+
+## 使用场景
+
+- 可折叠行上的展开和折叠触发器。
+- 在选择和组合框触发器上打开指示器。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/chevrons-up-down-icon
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="chevrons-up-down-icon" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="chevrons-up-down-icon"
+  title="components/chevrons-up-down-icon.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { useRef } from "react"
+
+import {
+  ChevronsUpDownIcon,
+  ChevronsUpDownIconHandle,
+} from "@/components/chevrons-up-down-icon"
+```
+
+```tsx
+const chevronsUpDownIconRef = useRef<ChevronsUpDownIconHandle>(null)
+```
+
+```tsx
+<ChevronsUpDownIcon ref={chevronsUpDownIconRef} />
+```
+
+通过 ref 命令式触发变形：
+
+```tsx
+chevronsUpDownIconRef.current?.startAnimation() // morph to chevrons-down-up
+chevronsUpDownIconRef.current?.stopAnimation() // morph back to chevrons-up-down
+```
+
+## 致谢
+
+- [Lucide](https://lucide.dev/icons/chevrons-up-down)

@@ -1,0 +1,179 @@
+---
+title: 推荐焦点
+description: 悬停时具有聚光灯效果的推荐卡。
+image: /brand/placeholder.png
+createdAt: 2026-03-21
+updatedAt: 2026-05-23
+---
+
+<ComponentPreview name="testimonial-spotlight-demo" />
+
+<DocDependencies name="testimonial-spotlight" />
+
+## 使用场景
+
+- 登陆页面上的推荐网格。
+- 定价部分附近突出显示的评论。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/testimonial-spotlight
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="testimonial-spotlight" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="testimonial" title="components/testimonial.tsx" />
+
+<ComponentSource
+  name="testimonial-spotlight"
+  title="components/testimonial-spotlight.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Testimonial,
+  TestimonialAuthor,
+  TestimonialAuthorInfo,
+  TestimonialAuthorName,
+  TestimonialAuthorTagline,
+  TestimonialAvatar,
+  TestimonialAvatarImg,
+  TestimonialAvatarRing,
+  TestimonialQuote,
+  TestimonialVerifiedBadge,
+} from "@/components/testimonial"
+import { TestimonialSpotlight } from "@/components/testimonial-spotlight"
+```
+
+```tsx
+<TestimonialSpotlight>
+  <Testimonial>
+    <TestimonialQuote />
+
+    <TestimonialAuthor>
+      <TestimonialAvatar>
+        <TestimonialAvatarImg />
+        <TestimonialAvatarRing />
+      </TestimonialAvatar>
+
+      <TestimonialAuthorName>
+        <TestimonialVerifiedBadge />
+      </TestimonialAuthorName>
+
+      <TestimonialAuthorTagline />
+    </TestimonialAuthor>
+  </Testimonial>
+</TestimonialSpotlight>
+```
+
+## 成分
+
+使用以下组合构建 `TestimonialSpotlight`
+
+```text
+TestimonialSpotlight
+└── Testimonial
+    ├── TestimonialQuote
+    └── TestimonialAuthor
+        ├── TestimonialAvatar
+        │   ├── TestimonialAvatarImg
+        │   └── TestimonialAvatarRing
+        ├── TestimonialAuthorName
+        │   └── TestimonialVerifiedBadge
+        └── TestimonialAuthorTagline
+```
+
+## API 参考
+
+### 推荐焦点
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="TestimonialSpotlightProps"
+/>
+
+<div data-table-nowrap="">
+
+| CSS 变量              | 描述                                     | 默认                    |
+| --------------------- | ---------------------------------------- | ----------------------- |
+| `--spotlight-color`   | 聚光灯效果的颜色。                       | `rgba(255,255,255,0.2)` |
+| `--spotlight-size`    | 聚光灯效果的大小，定义为径向渐变的半径。 | `60%`                   |
+| `--spotlight-opacity` | 悬停时聚光灯效果的不透明度。             | `0.5`                   |
+
+</div>
+
+## 示例
+
+### 自定义颜色、尺寸和不透明度
+
+Tailwind CSS：
+
+```tsx
+<TestimonialSpotlight
+  className={cn(
+    "[--spotlight-color:rgba(219,39,119,0.15)] dark:[--spotlight-color:rgba(255,255,255,0.2)]",
+    "[--spotlight-opacity:0.8] [--spotlight-size:50%]"
+  )}
+>
+  ...
+</TestimonialSpotlight>
+```
+
+或者使用内联样式：
+
+```tsx
+<TestimonialSpotlight
+  style={
+    {
+      "--spotlight-color": "rgba(219,39,119,0.15)",
+      "--spotlight-size": "50%",
+      "--spotlight-opacity": "0.8",
+    } as React.CSSProperties
+  }
+>
+  ...
+</TestimonialSpotlight>
+```

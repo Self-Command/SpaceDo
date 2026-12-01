@@ -16,9 +16,12 @@ coverage
 # next.js
 .next/
 out/
+.superpowers/
 
 # production
 build
+uploads
+.data/
 
 # misc
 .DS_Store

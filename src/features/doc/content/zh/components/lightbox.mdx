@@ -1,0 +1,263 @@
+---
+title: 灯箱
+description: 从缩略图变形而来的图像查看器，可通过滑动、缩放和拉动关闭。
+image: /brand/placeholder.png
+createdAt: 2026-11-10
+updatedAt: 2026-11-10
+---
+
+<ComponentPreview
+  name="lightbox-demo"
+  openInV0Url="https://www.spacedo.org/r/lightbox.json"
+/>
+
+<DocDependencies name="lightbox" />
+
+## 功能
+
+构建在 [ramka](https://ramka.dev) 之上，React 的无样式灯箱基元。 ramka 处理行为、手势和可访问性。该组件添加样式。
+
+- 打开时从缩略图变形，关闭时返回缩略图。
+- 在图像之间滑动，下拉即可关闭。
+- 捏合或双击进行缩放，然后拖动进行平移。
+
+## 使用场景
+
+- 作品集或旅行页面上的照片库。
+- 商店页面上的产品图片。
+- 博客文章或变更日志中的屏幕截图。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/lightbox
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="lightbox" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install @ramka/react cn lucide-react
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [Button](https://ui.shadcn.com/docs/components/base/button)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="lightbox" title="components/lightbox.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Lightbox,
+  LightboxCaption,
+  LightboxClose,
+  LightboxContent,
+  LightboxCounter,
+  LightboxFooter,
+  LightboxHeader,
+  LightboxItem,
+  LightboxMedia,
+  LightboxNext,
+  LightboxPrevious,
+  LightboxSlide,
+  LightboxSlides,
+  LightboxTrigger,
+  LightboxZoom,
+  LightboxZoomIn,
+  LightboxZoomOut,
+} from "@/components/lightbox"
+```
+
+```tsx
+<Lightbox>
+  {photos.map((photo, index) => (
+    <LightboxTrigger key={photo.src} index={index}>
+      {({ imageRef }) => <img ref={imageRef} src={photo.src} alt={photo.alt} />}
+    </LightboxTrigger>
+  ))}
+
+  <LightboxContent aria-label="照片">
+    <LightboxSlides aria-label="照片" aria-roledescription="轮播">
+      {photos.map((photo, index) => (
+        <LightboxSlide key={photo.src}>
+          <LightboxItem index={index} caption={photo.caption}>
+            <LightboxZoom>
+              <LightboxMedia width={photo.width} height={photo.height}>
+                <img src={photo.src} alt={photo.alt} />
+              </LightboxMedia>
+            </LightboxZoom>
+          </LightboxItem>
+        </LightboxSlide>
+      ))}
+    </LightboxSlides>
+
+    <LightboxHeader>
+      <LightboxZoomOut />
+      <LightboxZoomIn />
+      <LightboxClose />
+    </LightboxHeader>
+
+    <LightboxPrevious />
+    <LightboxNext />
+
+    <LightboxFooter>
+      <LightboxCaption />
+      <LightboxCounter />
+    </LightboxFooter>
+  </LightboxContent>
+</Lightbox>
+```
+
+<Callout>
+  缩略图和完整图像必须具有相同的宽高比。裁剪 带有 `object-cover` 的缩略图。
+</Callout>
+
+## 成分
+
+使用以下组合构建 `Lightbox`
+
+```text
+Lightbox
+├── LightboxTrigger
+└── LightboxContent
+    ├── LightboxSlides
+    │   └── LightboxSlide
+    │       └── LightboxItem
+    │           └── LightboxZoom
+    │               └── LightboxMedia
+    ├── LightboxHeader
+    │   ├── LightboxZoomOut
+    │   ├── LightboxZoomIn
+    │   └── LightboxClose
+    ├── LightboxPrevious
+    ├── LightboxNext
+    └── LightboxFooter
+        ├── LightboxCaption
+        ├── LightboxCounter
+        └── LightboxThumbnailStrip
+            └── LightboxThumbnailStripTrack
+                └── LightboxThumbnail
+```
+
+## API 参考
+
+道具传递到 ramka。请参阅 [ramka API 参考](https://ramka.dev/docs/lightbox/api)。
+
+| 部分                                                                                     | 笔记                                                                                             |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `LightboxContent`                                                                        | 包括门户和背景。需要`aria-label`。                                                               |
+| `LightboxHeader`，`LightboxFooter`                                                       | 拉近时隐藏。页脚在缩放时也会隐藏。                                                               |
+| `LightboxClose`、`LightboxZoomIn`、`LightboxZoomOut`、`LightboxPrevious`、`LightboxNext` | 使用 `variant="secondary"` 和 `size="icon"` 渲染 `Button`，两者均可覆盖。                        |
+| `createLightboxHandle`                                                                   | 返回带有 `open(index)`、`close()` 和 `goTo(index)` 的句柄。将其传递给 `Lightbox` 作为 `handle`。 |
+
+### 间距
+
+设置为 `LightboxContent`，例如 `md:[--lb-inset-x:2rem]`。
+
+| 变量                | 默认                                        |
+| ------------------- | ------------------------------------------- |
+| `--lb-inset-top`    | `4rem`、`4.5rem` 来自 `md`                  |
+| `--lb-inset-bottom` | `4rem`、`4.5rem` 来自 `md`、`8rem` 的缩略图 |
+| `--lb-inset-x`      | `0`、`4.5rem` 来自 `md`                     |
+
+### 数据属性
+
+`LightboxContent` 是 `group/lightbox`，因此孩子们可以使用 `group-data-zoomed/lightbox:hidden` 等。
+
+| 属性                                                  | 元素                                |
+| ----------------------------------------------------- | ----------------------------------- |
+| `data-pulling`、`data-pull-dismissing`、`data-zoomed` | `LightboxContent`                   |
+| `data-active`                                         | `LightboxItem`，`LightboxThumbnail` |
+
+## 示例
+
+### 缩略图
+
+<ComponentPreview
+  name="lightbox-thumbnails-demo"
+  openInV0Url="https://www.spacedo.org/r/lightbox.json"
+/>
+
+### 单张图像
+
+`scrollToZoom` 允许鼠标滚轮缩放，而 `maxZoom` 则限制鼠标滚轮的大小。
+
+<ComponentPreview
+  name="lightbox-single-demo"
+  openInV0Url="https://www.spacedo.org/r/lightbox.json"
+/>
+
+### 从代码中打开
+
+如果没有触发器，灯箱会淡入而不是变形。
+
+<ComponentPreview
+  name="lightbox-handle-demo"
+  openInV0Url="https://www.spacedo.org/r/lightbox.json"
+/>
+
+### Next.js 图像
+
+在整个图像上使用 `sizes="100vw"` 并跳过 `fill`。
+
+<ComponentPreview
+  name="lightbox-next-image-demo"
+  openInV0Url="https://www.spacedo.org/r/lightbox.json"
+/>
+
+## 无障碍
+
+- `Escape` 关闭并将焦点返回到触发器。
+- 箭头键在图像之间移动，或在缩放时平移。 `Home` 和 `End` 跳到末尾。
+- `+`、`-` 和 `0` 放大、缩小和重置。
+- 标题和计数器如有更改将公布。
+- Button 标签为英文。通过 `children` 来翻译它们。
+- 使用`prefers-reduced-motion`，变形变成淡入淡出，缩略图条跳跃。
+
+## 致谢
+
+- [阿图尔·比恩](https://github.com/arturbien/ramka)
+- 照片由 [Marina Lobato](https://unsplash.com/photos/boats-on-turquoise-ha-long-bay-kG7pOXbBfNs)、[diGital Sennin](https://unsplash.com/photos/green-trees-on-body-of-water-during-daytime-QttaHHgHz_w)、[Thai Tong](https://unsplash.com/photos/people-riding-boat-on-river-near-mountain-during-daytime-hUPK0QCg-y0)、[Tam Dang Ngoc](https://unsplash.com/photos/a-large-building-with-a-lot-of-windows-on-top-of-it-DHwKQ9sajcc)、[Jonathan Ouimet](https://unsplash.com/photos/aerial-view-photography-of-brown-pagoda-temple-during-daytime-JF4o7WErDn8)、[Tron Le](https://unsplash.com/photos/city-skyline-during-night-time-wUk2U5Wirxg) 和 [Ngô Thanh Tùng](https://unsplash.com/photos/lighted-bridge-B76nvP51iew) 上 [Unsplash](https://unsplash.com)
+
+## 参考
+
+- [拉姆卡](https://ramka.dev/docs/lightbox)
+- [Gestures](https://ramka.dev/docs/lightbox/gestures) — 拉动、缩放以及它们公开的 CSS 变量
+- [查看过渡 API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API)

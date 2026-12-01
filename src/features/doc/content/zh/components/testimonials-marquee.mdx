@@ -1,0 +1,177 @@
+---
+title: 感言选框
+description: 滚动字幕以展示用户评价。
+image: /brand/placeholder.png
+createdAt: 2025-11-02
+updatedAt: 2025-03-27
+---
+
+<ComponentPreview
+  className="**:data-[slot=buttons]:pr-2 **:data-[slot=preview]:px-0"
+  name="testimonials-marquee-demo"
+  openInV0Url="https://www.spacedo.org/r/testimonials-marquee.json"
+/>
+
+<DocDependencies name="testimonials-marquee" />
+
+## 功能
+
+- 带有淡入淡出边缘的连续滚动选取框。
+- 单行和多行布局。
+- 可与推荐组件组合。
+
+## 使用场景
+
+- 登陆页面上的社会证明带。
+- 在定价或注册部分上方滚动评论。
+- 爱之墙的引言数量超出屏幕显示范围。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/testimonials-marquee
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="testimonials-marquee" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn react-fast-marquee
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="testimonial" title="components/testimonial.tsx" />
+
+<ComponentSource
+  src="src/components/kibo-ui/marquee/index.tsx"
+  title="components/kibo-ui/marquee/index.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Marquee,
+  MarqueeContent,
+  MarqueeFade,
+  MarqueeItem,
+} from "@/components/kibo-ui/marquee"
+import {
+  Testimonial,
+  TestimonialAuthor,
+  TestimonialAuthorInfo,
+  TestimonialAuthorName,
+  TestimonialAuthorTagline,
+  TestimonialAvatar,
+  TestimonialAvatarImg,
+  TestimonialAvatarRing,
+  TestimonialQuote,
+  TestimonialVerifiedBadge,
+} from "@/components/testimonial"
+```
+
+```tsx
+<Marquee>
+  <MarqueeFade />
+
+  <MarqueeContent>
+    <MarqueeItem>
+      <Testimonial>
+        <TestimonialQuote />
+
+        <TestimonialAuthor>
+          <TestimonialAvatar>
+            <TestimonialAvatarImg />
+            <TestimonialAvatarRing />
+          </TestimonialAvatar>
+
+          <TestimonialAuthorName>
+            <TestimonialVerifiedBadge />
+          </TestimonialAuthorName>
+
+          <TestimonialAuthorTagline />
+        </TestimonialAuthor>
+      </Testimonial>
+    </MarqueeItem>
+  </MarqueeContent>
+</Marquee>
+```
+
+## 成分
+
+使用以下组合构建 `Testimonials Marquee`
+
+```text
+Marquee
+├── MarqueeFade
+└── MarqueeContent
+    └── MarqueeItem
+        └── Testimonial
+            ├── TestimonialQuote
+            └── TestimonialAuthor
+                ├── TestimonialAvatar
+                │   ├── TestimonialAvatarImg
+                │   └── TestimonialAvatarRing
+                ├── TestimonialAuthorName
+                │   └── TestimonialVerifiedBadge
+                └── TestimonialAuthorTagline
+```
+
+## API 参考
+
+- [字幕](https://www.kibo-ui.com/components/marquee)
+- [React 快速字幕](https://www.react-fast-marquee.com)
+
+## 示例
+
+### 单行
+
+<ComponentPreview
+  className="**:data-[slot=buttons]:pr-2 **:data-[slot=preview]:px-0"
+  name="testimonials-marquee-demo"
+/>
+
+### 多行
+
+<ComponentPreview
+  className="**:data-[slot=buttons]:pr-2 **:data-[slot=preview]:px-0"
+  name="testimonials-marquee-demo-02"
+/>
+
+## 致谢
+
+- [Kibo UI](https://www.kibo-ui.com/components/marquee)

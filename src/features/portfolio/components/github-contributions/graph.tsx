@@ -1,9 +1,9 @@
 "use client"
 
 import { use } from "react"
-import { formatCompactNumber } from "@/utils/format"
-import { format, parseISO } from "date-fns"
+import { formatDate, toFormatLocale } from "@/utils/format"
 import { LoaderIcon } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
 
 import {
   Tooltip,
@@ -26,6 +26,9 @@ export function GitHubContributionGraph({
 }: {
   contributions: Promise<Activity[]>
 }) {
+  const locale = useLocale()
+  const t = useTranslations("home")
+  const formatLocale = toFormatLocale(locale)
   const data = use(contributions)
 
   if (data.length === 0) {
@@ -40,11 +43,27 @@ export function GitHubContributionGraph({
         blockSize={12}
         blockMargin={2}
         blockRadius={0}
-        aria-label="GitHub Contributions Graph"
+        aria-label={t("contributions.aria")}
+        labels={{
+          months: Array.from({ length: 12 }, (_, month) =>
+            new Intl.DateTimeFormat(locale, { month: "short" }).format(
+              new Date(2024, month, 1)
+            )
+          ),
+          weekdays: Array.from({ length: 7 }, (_, day) =>
+            new Intl.DateTimeFormat(locale, { weekday: "short" }).format(
+              new Date(2024, 0, 7 + day)
+            )
+          ),
+          legend: {
+            less: t("legend.less"),
+            more: t("legend.more"),
+          },
+        }}
       >
         <ContributionGraphCalendar
           className="px-4 **:data-[slot=month-labels]:text-muted-foreground"
-          title="GitHub Contributions"
+          title={t("contributions.calendar")}
           aria-hidden
         >
           {({ activity, dayIndex, weekIndex }) => (
@@ -62,8 +81,14 @@ export function GitHubContributionGraph({
               />
               <TooltipContent className="font-sans">
                 <p>
-                  {activity.count} contribution{activity.count > 1 ? "s" : null}{" "}
-                  on {format(parseISO(activity.date), "d MMM yyyy")}
+                  {t("contributions.day", {
+                    count: activity.count,
+                    date: formatDate(activity.date, formatLocale, {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    }),
+                  })}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -74,17 +99,26 @@ export function GitHubContributionGraph({
           <ContributionGraphTotalCount>
             {({ totalCount }) => (
               <figcaption className="text-pretty text-muted-foreground tabular-nums">
-                {formatCompactNumber(totalCount)} contributions,{" "}
-                {format(parseISO(data[0].date), "d MMM yyyy")} –{" "}
-                {format(parseISO(data[data.length - 1].date), "d MMM yyyy")}.
-                Source:{" "}
+                {t("contributions.summary", {
+                  count: totalCount,
+                  start: formatDate(data[0].date, formatLocale, {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  }),
+                  end: formatDate(data[data.length - 1].date, formatLocale, {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  }),
+                })}{" "}
                 <a
                   href={SOCIAL.github.href}
                   className="link-underline"
                   target="_blank"
                   rel="noopener"
                 >
-                  GitHub
+                  {t("contributions.source")}
                 </a>
                 .
               </figcaption>

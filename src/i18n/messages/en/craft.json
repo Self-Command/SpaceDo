@@ -1,0 +1,42 @@
+{
+  "tagline": "Craft",
+  "title": "Building interfaces and interactions.",
+  "metaDescription": "Interface, motion, and interaction studies.",
+  "workbench": {
+    "label": "{section} / Workbench {index}",
+    "status": "Status",
+    "inProgress": "In progress",
+    "figures": "Figures",
+    "drawingNo": "Drawing no. {index} / No figures catalogued",
+    "reserved": "Reserved",
+    "frame": "Frame {index}",
+    "sheetReserved": "Sheet reserved for finished work"
+  },
+  "empty": {
+    "title": "Nothing shipped. Plenty in motion.",
+    "description": "This is where finished work goes: stills, motion studies, and the process behind them. No filler projects, only pieces that are ready to stand on their own.",
+    "note": "The first figure will arrive when the work is real. Until then, the bench stays open.",
+    "browseBlocks": "Browse blocks",
+    "buildLog": "Build log",
+    "slots": {
+      "stills": {
+        "title": "Stills",
+        "description": "Single frames, crops, and color studies."
+      },
+      "motion": {
+        "title": "Motion",
+        "description": "Loops, timing, and interaction tests."
+      },
+      "process": {
+        "title": "Process",
+        "description": "Sketches, dead ends, and decisions."
+      }
+    }
+  },
+  "item": {
+    "figure": "Fig.{number}",
+    "getCode": "Get the code",
+    "viewOnX": "View on X",
+    "pickedBy": "Picked by Best Designs On X"
+  }
+}

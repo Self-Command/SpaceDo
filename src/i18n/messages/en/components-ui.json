@@ -1,0 +1,53 @@
+{
+  "common": {
+    "home": "Home",
+    "list": "List",
+    "showcase": "Showcase",
+    "trustedRegistry": "Trusted Registry"
+  },
+  "page": {
+    "title": "Components",
+    "tagline": "Components",
+    "description": "Pixel-perfect, uniquely crafted.",
+    "count": "{count} components"
+  },
+  "benefits": {
+    "aria": "Component benefits",
+    "builtWithCare": {
+      "title": "Built with care",
+      "description": "Every pixel and interaction carefully refined."
+    },
+    "oneCommand": {
+      "title": "One-command install",
+      "description": "Add components with one shadcn command."
+    },
+    "yours": {
+      "title": "Yours to own",
+      "description": "The source is in your repo. Make it your own."
+    },
+    "agentReady": {
+      "title": "Agent-ready",
+      "description": "Markdown docs help agents use each one."
+    }
+  },
+  "sponsors": {
+    "title": "Sponsors",
+    "tagline": "Sponsors",
+    "heading": "Backed by the community.",
+    "description": "Grateful to the sponsors who make this open-source work possible.",
+    "cta": "Sponsor my work",
+    "individual": "Individual Sponsors",
+    "logo": "{name} logo",
+    "tiers": {
+      "platinum": "Platinum Sponsors",
+      "gold": "Gold Sponsors",
+      "silver": "Silver Sponsors",
+      "osp": "Open Source Program"
+    }
+  },
+  "showcase": {
+    "title": "Component Showcase",
+    "tagline": "Component Showcase",
+    "description": "Pixel-perfect, uniquely crafted."
+  }
+}

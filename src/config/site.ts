@@ -1,6 +1,5 @@
-import type { Metadata, Route } from "next"
+import type { Metadata } from "next"
 
-import type { NavItem } from "@/types/nav"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
@@ -48,28 +47,51 @@ export const META_THEME_COLORS = {
 
 // Nav follows the feature switches, so a section that is off leaves no dead
 // link behind.
-export const MAIN_NAV: NavItem<Route>[] = [
-  ...(FEATURES.blog ? [{ title: "Blog", href: "/blog" as Route }] : []),
+type SiteNavKey =
+  | "home"
+  | "blog"
+  | "bookmarks"
+  | "insights"
+  | "testimonials"
+  | "timeline"
+  | "stats"
+  | "resume"
+  | "chat"
+
+export type SiteNavItem = {
+  key: SiteNavKey
+  href: string
+}
+
+export const MAIN_NAV: SiteNavItem[] = [
+  ...(FEATURES.blog ? [{ key: "blog" as const, href: "/blog" }] : []),
   ...(FEATURES.bookmarks
-    ? [{ title: "Bookmarks", href: "/bookmarks" as Route }]
+    ? [{ key: "bookmarks" as const, href: "/bookmarks" }]
     : []),
   ...(FEATURES.insights
-    ? [{ title: "Insights", href: "/insights" as Route }]
+    ? [{ key: "insights" as const, href: "/insights" }]
     : []),
   ...(FEATURES.testimonials
-    ? [{ title: "Testimonials", href: "/testimonials" as Route }]
+    ? [{ key: "testimonials" as const, href: "/testimonials" }]
     : []),
   ...(FEATURES.timeline
-    ? [{ title: "Timeline", href: "/timeline" as Route }]
+    ? [{ key: "timeline" as const, href: "/timeline" }]
     : []),
 ]
 
-export const MOBILE_NAV: NavItem<Route>[] = [
+export const MORE_NAV: SiteNavItem[] = [
+  ...(FEATURES.wakatime ? [{ key: "stats" as const, href: "/stats" }] : []),
+  ...(FEATURES.resume ? [{ key: "resume" as const, href: "/resume" }] : []),
+  ...(FEATURES.chat ? [{ key: "chat" as const, href: "/chat" }] : []),
+]
+
+export const MOBILE_NAV: SiteNavItem[] = [
   {
-    title: "Home",
+    key: "home" as const,
     href: "/",
   },
   ...MAIN_NAV,
+  ...MORE_NAV,
 ]
 
 export const X_HANDLE = SOCIAL.x.handle

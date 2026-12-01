@@ -1,8 +1,10 @@
 "use client"
 
+import { Link } from "@/i18n/navigation"
 import { copyText } from "@/utils/copy"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { ArrowUpRight, Type } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import {
   ContextMenu,
@@ -17,6 +19,7 @@ import { BrandMark, getMarkSVG } from "./brand-mark"
 import { getWordmarkSVG } from "./brand-wordmark"
 
 export function BrandContextMenu({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("common")
   const { success } = useTiks()
 
   return (
@@ -24,9 +27,9 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
       <ContextMenuTrigger>{children}</ContextMenuTrigger>
 
       <ContextMenuContent className="w-fit">
-        <ContextMenuItem render={<a href="/" target="_blank" />}>
+        <ContextMenuItem render={<Link href="/" target="_blank" />}>
           <ArrowUpRight />
-          Open Link in New Tab
+          {t("openInNewTab")}
         </ContextMenuItem>
 
         <ContextMenuSeparator />
@@ -34,23 +37,23 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
         <ContextMenuItem
           onClick={() => {
             copyText(getMarkSVG())
-            toast.add({ type: "success", title: "Mark as SVG copied" })
+            toast.add({ type: "success", title: t("markCopied") })
             success()
           }}
         >
           <BrandMark />
-          Copy Mark as SVG
+          {t("copyMark")}
         </ContextMenuItem>
 
         <ContextMenuItem
           onClick={() => {
             copyText(getWordmarkSVG())
-            toast.add({ type: "success", title: "Logotype as SVG copied" })
+            toast.add({ type: "success", title: t("logotypeCopied") })
             success()
           }}
         >
           <Type />
-          Copy Logotype as SVG
+          {t("copyLogotype")}
         </ContextMenuItem>
 
         <ContextMenuSeparator />

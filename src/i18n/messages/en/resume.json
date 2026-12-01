@@ -1,0 +1,16 @@
+{
+  "tagline": "Resume",
+  "title": "BY9700 — Resume",
+  "description": "A printable resume covering profile, experience, projects, and technical stack.",
+  "backHome": "Back home",
+  "open": "View resume",
+  "print": "Print / Save PDF",
+  "printHint": "Use your browser's print dialog and choose “Save as PDF”.",
+  "experience": "Experience",
+  "projects": "Selected projects",
+  "education": "Education",
+  "skills": "Technical stack",
+  "contact": "Contact",
+  "openProject": "Open project",
+  "present": "Present"
+}

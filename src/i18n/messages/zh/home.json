@@ -1,0 +1,51 @@
+{
+  "about": "关于",
+  "overview": "概览",
+  "socialLinks": "社交链接",
+  "githubContributions": "GitHub 贡献",
+  "greeting": {
+    "hello": "你好",
+    "morning": "早上好",
+    "afternoon": "下午好",
+    "evening": "晚上好"
+  },
+  "contributions": {
+    "aria": "GitHub 贡献图",
+    "calendar": "GitHub 贡献",
+    "day": "{count} 次贡献 · {date}",
+    "summary": "{count} 次贡献，{start} – {end}。来源：",
+    "source": "GitHub"
+  },
+  "legend": {
+    "less": "少",
+    "more": "多"
+  },
+  "numbers": {
+    "title": "与社区一起成长",
+    "githubStars": "GitHub 星标",
+    "xFollowers": "X 关注者",
+    "npmDownloads": "npm 下载量",
+    "pageViews": "页面浏览量"
+  },
+  "handwritten": {
+    "followMe": "关注我",
+    "proudlySupportedBy": "感谢支持",
+    "bigThanks": "非常感谢",
+    "trustedBy": "来自优秀开发者的信任",
+    "madeMyDay": "让我开心，",
+    "keepsMeGoing": "也让我继续前行"
+  },
+  "blog": {
+    "allPosts": "全部文章"
+  },
+  "components": {
+    "freeToCopy": "免费复制",
+    "yoursToKeep": "归你所有",
+    "allComponents": "全部组件"
+  },
+  "sponsors": {
+    "title": "来自社区的支持",
+    "description": "感谢赞助者让这份开源工作得以持续。",
+    "proudlySupportedBy": "感谢支持"
+  }
+}

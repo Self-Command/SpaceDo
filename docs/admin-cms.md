@@ -1,0 +1,163 @@
+# SpaceDo Console CMS
+
+The admin is a full Postgres-backed CMS transplanted from
+`mehmetsahindev/mehmetsahin.dev` at commit
+`d08a1c4215c625e9ba22ae83cdd1c4e572545e09`.
+
+It is available at:
+
+- Chinese: `/console`
+- English: `/en/console`
+
+Production sign-in uses Better Auth and GitHub OAuth. There is no local JSON
+admin or production auth bypass.
+
+## Requirements
+
+- Node.js 22+
+- pnpm 9+
+- Postgres 17
+- A GitHub OAuth App
+
+## Local Database
+
+```bash
+docker compose -f compose.dev.yaml up -d
+```
+
+The local database is exposed at `localhost:5433`.
+
+## Environment
+
+Add the following to `.env.local`:
+
+```dotenv
+DATABASE_URL=postgres://postgres:postgres@localhost:5433/spacedo
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=<openssl rand -base64 32>
+
+GITHUB_CLIENT_ID=<github-oauth-app-client-id>
+GITHUB_CLIENT_SECRET=<github-oauth-app-client-secret>
+ADMIN_GITHUB_USERNAME=<comma-separated-github-logins>
+
+UPLOADS_DIR=./uploads
+```
+
+Create the GitHub OAuth App at:
+
+<https://github.com/settings/developers>
+
+Use this callback URL:
+
+```text
+http://localhost:3000/api/auth/callback/github
+```
+
+Generate the auth secret with:
+
+```bash
+openssl rand -base64 32
+```
+
+## Database Setup
+
+```bash
+pnpm db:migrate
+pnpm db:seed
+pnpm db:verify
+```
+
+The seed is idempotent and uses the current SpaceDo profile, social links,
+experience, projects, tech stack, bookmarks and blog content. It does not import
+the source author's personal content.
+
+## Development
+
+```bash
+pnpm dev
+```
+
+Open `/console` for Chinese or `/en/console` for English.
+
+For local development without a GitHub OAuth App, set
+`ADMIN_DEV_LOGIN=true`, restart the server, then open:
+
+```text
+http://localhost:3000/api/console/dev-login
+```
+
+This route is unavailable in production.
+
+The admin is also covered by the local smoke test:
+
+```bash
+pnpm build
+pnpm start
+pnpm smoke:admin
+```
+
+`smoke:admin` requires `DATABASE_URL`, `BETTER_AUTH_SECRET`, and a running server.
+
+## Storage And Content
+
+- Media files are stored under `UPLOADS_DIR` and served from `/media/<key>`.
+- Media metadata and usage tracking are stored in Postgres.
+- Public pages read through `src/features/content/public-content.tsx`.
+- Without `DATABASE_URL`, public pages use the existing read-only static
+  fallback.
+- Admin routes are locale-aware, noindex, and excluded from the public sitemap,
+  RSS and llms output.
+
+## Content Model
+
+The canonical tables are:
+
+`profile`, `site_settings`, `social_link`, `experience`,
+`experience_position`, `education`, `project`, `tech_category`, `tech_item`,
+`bookmark_category`, `bookmark`, `post`, `post_translation`, `seo_page`,
+`media`, `media_usage` and the Better Auth tables.
+
+The admin supports:
+
+- profile and social links
+- experience and positions
+- education
+- projects
+- tech stack
+- bookmarks
+- blog with a Plate Markdown editor, slash commands and the official AIKit
+- media library
+- page text/SEO
+- home section settings
+
+## Plate Editor And AI Writing
+
+All admin Markdown fields use one Plate editor:
+
+- Blog body
+- Profile About
+- Experience and education descriptions
+- Project descriptions
+
+Content is still stored as Markdown. The editor uses Plate's official Markdown,
+Slash and Autoformat kits. Custom MDX content should be checked before
+publishing because the upstream editor is Markdown/MDX-aware rather than a
+generic HTML editor.
+
+The blog writing surface fills the remaining viewport height and uses a
+sticky toolbar with an independently scrolling canvas and metadata sidebar.
+
+AI writing uses Plate's official `@platejs/ai` menu through
+`/api/ai/command`, with the same OpenRouter integration as `/chat`. Set:
+
+```dotenv
+OPENROUTER_API_KEY=
+EDITOR_MODEL_OVERRIDE=
+```
+
+Get a key at <https://openrouter.ai/keys>.
+
+Available AI actions include continue, rewrite, polish, shorten, expand, tone,
+grammar, Chinese/English translation, custom instructions, blog title, slug,
+summary and SEO description. Results stream into a preview and are only applied
+when the user explicitly confirms.

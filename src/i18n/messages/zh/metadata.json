@@ -1,0 +1,43 @@
+{
+  "site": {
+    "title": "BY9700 – 独立开发者",
+    "description": "独立开发者，用 Agent 把想法编译成产品。",
+    "keywords": "BY9700,SpaceDo,独立开发者,Next.js,React,AI Agent,作品集"
+  },
+  "home": {
+    "title": "BY9700 – 独立开发者",
+    "description": "个人作品集、项目记录与写作空间。"
+  },
+  "blog": {
+    "title": "博客",
+    "description": "故事、里程碑，以及一路学到的事。"
+  },
+  "bookmarks": {
+    "title": "收藏",
+    "description": "精选的文章、课程、书籍与参考资料，值得你花时间。"
+  },
+  "craft": {
+    "title": "作品流",
+    "description": "构建界面与交互。"
+  },
+  "insights": {
+    "title": "数据洞察",
+    "description": "过去 30 天的访客、浏览量与互动数据。"
+  },
+  "testimonials": {
+    "title": "推荐语",
+    "description": "受到顶尖创作者与开发者的信任。"
+  },
+  "timeline": {
+    "title": "时间线",
+    "description": "以里程碑记录一段人生。"
+  },
+  "blocks": {
+    "title": "区块库",
+    "description": "精心设计、可直接用于生产的界面区块。"
+  },
+  "components": {
+    "title": "组件",
+    "description": "像素级精准、独特设计的组件。"
+  }
+}

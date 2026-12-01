@@ -87,7 +87,7 @@ describe("component docs", () => {
   const docUrl = (slug: string) => `${registry.homepage}/${slug}`
 
   it("each offer one prompt per CLI command, in the same order", () => {
-    const mismatches = getComponentDocs()
+    const mismatches = getComponentDocs("en")
       .map((doc) => {
         const cli = getTabContent(doc.content, "cli")
         const prompt = getTabContent(doc.content, "prompt")
@@ -115,7 +115,7 @@ describe("component docs", () => {
   // A typo in both tabs would pass the check above while the prompt silently
   // renders nothing.
   it("each point InstallPrompt at registry items documented on that page", () => {
-    const invalid = getComponentDocs().flatMap((doc) =>
+    const invalid = getComponentDocs("en").flatMap((doc) =>
       [...doc.content.matchAll(/<InstallPrompt name="([^"]+)" \/>/g)]
         .map((match) => match[1])
         .filter((name) => {

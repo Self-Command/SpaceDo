@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getDeployTarget, getStack } from "@/lib/build-info"
@@ -5,8 +7,11 @@ import { cn } from "@/lib/utils"
 import { BrandSignature } from "@/components/brand-signature"
 import { BRAND_NAME } from "@/components/brand-wordmark"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
+import {
+  getPublicProfile,
+  getPublicSocialLinks,
+} from "@/features/content/public-content"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
-import { USER } from "@/features/portfolio/data/user"
 
 // Imported here rather than through `@/config/site`, which client components
 // pull in, to keep the manifest out of client bundles.
@@ -31,12 +36,25 @@ const OPENPANEL_URL =
 // would read `yourname.localhost` in dev.
 const SITE_TITLE = BRAND_NAME
 
-const SITE_SUBTITLE = "放下世俗、享受孤独！"
-
-export function SiteFooterCad() {
-  const xLink = SOCIAL.x
-  const githubLink = SOCIAL.github
-  const bilibiliLink = SOCIAL.bilibili
+export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
+  const t = await getTranslations({ locale, namespace: "footer" })
+  const [profile, socialLinks] = await Promise.all([
+    getPublicProfile(locale),
+    getPublicSocialLinks(),
+  ])
+  const byPlatform = new Map(socialLinks.map((link) => [link.platform, link]))
+  const xLink = byPlatform.get("x") ?? {
+    handle: SOCIAL.x.handle,
+    url: SOCIAL.x.href,
+  }
+  const githubLink = byPlatform.get("github") ?? {
+    handle: SOCIAL.github.handle,
+    url: SOCIAL.github.href,
+  }
+  const bilibiliLink = byPlatform.get("bilibili") ?? {
+    handle: SOCIAL.bilibili.handle,
+    url: SOCIAL.bilibili.href,
+  }
 
   const build = getBuildInfo()
   const stack = getStack()
@@ -56,15 +74,15 @@ export function SiteFooterCad() {
               {SITE_TITLE}
             </span>
             <span className="text-sm text-muted-foreground">
-              {SITE_SUBTITLE}
+              {t("subtitle")}
             </span>
           </div>
 
           <dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
-            <Field label="Crafted by">
+            <Field label={t("craftedBy")}>
               <a
                 className="link-underline"
-                href={xLink.href}
+                href={xLink.url}
                 target="_blank"
                 rel="noopener"
               >
@@ -72,19 +90,31 @@ export function SiteFooterCad() {
               </a>
             </Field>
 
-            <Field label="Build">
-              <BuildValue build={build} />
+            <Field label={t("build")}>
+              <BuildValue
+                build={build}
+                labels={{
+                  unavailable: t("unavailable"),
+                  local: t("local"),
+                  production: t("production"),
+                  preview: t("preview"),
+                }}
+              />
             </Field>
 
-            <Field label="Date">
+            <Field label={t("date")}>
               <time dateTime={build.date}>{build.date}</time>
             </Field>
 
-            <Field label="Registry">{registryStats.total} items</Field>
+            <Field label={t("registry")}>
+              {t("items", { count: registryStats.total })}
+            </Field>
 
-            <Field label="Deployed on">{deployTarget}</Field>
+            <Field label={t("deployedOn")}>
+              {deployTarget === "Local" ? t("local") : deployTarget}
+            </Field>
 
-            <Field label="Source code">
+            <Field label={t("sourceCode")}>
               <a
                 className="link-underline"
                 href={SOURCE_CODE_GITHUB_URL}
@@ -95,7 +125,7 @@ export function SiteFooterCad() {
               </a>
             </Field>
 
-            <Field label="License">
+            <Field label={t("license")}>
               <a
                 className="link-underline"
                 href={LICENSE.url}
@@ -106,7 +136,7 @@ export function SiteFooterCad() {
               </a>
             </Field>
 
-            <Field label="Typeface">
+            <Field label={t("typeface")}>
               <a
                 className="link-underline"
                 href="https://vercel.com/font"
@@ -117,7 +147,7 @@ export function SiteFooterCad() {
               </a>
             </Field>
 
-            <Field className="col-span-2" label="Stack">
+            <Field className="col-span-2" label={t("stack")}>
               <ul className="flex flex-col gap-1">
                 {stack.map(({ name, version }) => (
                   <li key={name}>
@@ -127,7 +157,7 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field label="Analytics">
+            <Field label={t("analytics")}>
               {analyticsEnabled ? (
                 <a
                   className="link-underline"
@@ -138,11 +168,11 @@ export function SiteFooterCad() {
                   OpenPanel
                 </a>
               ) : (
-                <span className="text-muted-foreground">Off</span>
+                <span className="text-muted-foreground">{t("off")}</span>
               )}
             </Field>
 
-            <Field label="For agents">
+            <Field label={t("forAgents")}>
               <ul className="flex flex-col gap-1">
                 <li>
                   <a
@@ -167,7 +197,7 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field className="col-span-2" label="Inspired by">
+            <Field className="col-span-2" label={t("inspiredBy")}>
               <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-1">
                 {INSPIRED_BY.map((name) => (
                   <li className="px-4" key={name}>
@@ -177,12 +207,12 @@ export function SiteFooterCad() {
               </ol>
             </Field>
 
-            <Field label="Links">
+            <Field label={t("links")}>
               <ul className="flex flex-col gap-1">
                 <li>
                   <a
                     className="link-underline"
-                    href={xLink.href}
+                    href={xLink.url}
                     target="_blank"
                     rel="noopener"
                   >
@@ -192,7 +222,7 @@ export function SiteFooterCad() {
                 <li>
                   <a
                     className="link-underline"
-                    href={githubLink.href}
+                    href={githubLink.url}
                     target="_blank"
                     rel="noopener"
                   >
@@ -202,7 +232,7 @@ export function SiteFooterCad() {
                 <li>
                   <a
                     className="link-underline"
-                    href={bilibiliLink.href}
+                    href={bilibiliLink.url}
                     target="_blank"
                     rel="noopener"
                   >
@@ -212,11 +242,11 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field label="Approved by">
+            <Field label={t("approvedBy")}>
               <div className="flex h-full flex-col justify-end gap-2">
-                <BrandSignature loop hold={2600} text="BY9700" />
+                <BrandSignature loop hold={2600} text={profile.displayName} />
                 <span className="border-t border-line pt-2 font-sans text-sm/none font-medium tracking-wide uppercase">
-                  {USER.displayName}
+                  {profile.displayName}
                 </span>
               </div>
             </Field>
@@ -232,9 +262,20 @@ export function SiteFooterCad() {
   )
 }
 
-function BuildValue({ build }: { build: BuildInfo }) {
+function BuildValue({
+  build,
+  labels,
+}: {
+  build: BuildInfo
+  labels: {
+    unavailable: string
+    local: string
+    production: string
+    preview: string
+  }
+}) {
   if (!build.commitShortSha) {
-    return <span className="text-muted-foreground">unavailable</span>
+    return <span className="text-muted-foreground">{labels.unavailable}</span>
   }
 
   return (
@@ -255,7 +296,13 @@ function BuildValue({ build }: { build: BuildInfo }) {
       {build.environment !== "production" && (
         <span className="text-muted-foreground">
           {" "}
-          ({build.environment === "development" ? "local" : build.environment})
+          (
+          {build.environment === "development"
+            ? labels.local
+            : build.environment === "preview"
+              ? labels.preview
+              : build.environment}
+          )
         </span>
       )}
     </>

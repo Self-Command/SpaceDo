@@ -1,0 +1,154 @@
+---
+title: 滑动解锁
+description: 交互式滑块的灵感源自经典 iPhone“滑动解锁”手势。
+image: /brand/placeholder.png
+createdAt: 2025-10-08
+updatedAt: 2026-02-20
+---
+
+<ComponentPreview
+  name="slide-to-unlock-demo"
+  openInV0Url="https://www.spacedo.org/r/slide-to-unlock.json"
+  remountOnThemeChange
+/>
+
+<DocPullQuote
+  authorName="Guillermo Rauch"
+  authorTagline="Vercel 首席执行官"
+  url="https://x.com/rauchg/status/1978913158514237669"
+  quote="太棒了。很喜欢这些组件，尤其是滑动解锁。做得好。"
+/>
+
+<DocDependencies name="slide-to-unlock" />
+
+## 功能
+
+- 通过 Motion 与弹簧物理进行平滑的拖动交互。
+- 可组合的复合组件（轨道、手柄、文本）。
+- 可定制的手柄和颜色。
+- 内置闪烁文字效果。
+
+<Callout>
+  想要制作像“滑动解锁”这样的动画吗？我强烈推荐 [Emil
+  Kowalski](https://x.com/emilkowalski) 的 animations.dev
+  课程。[查看课程](https://animations.dev)
+</Callout>
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/slide-to-unlock
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="slide-to-unlock" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="shimmering-text"
+  title="components/shimmering-text.tsx"
+/>
+
+<ComponentSource
+  name="slide-to-unlock"
+  title="components/slide-to-unlock.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { ShimmeringText } from "@/components/shimmering-text"
+import {
+  SlideToUnlock,
+  SlideToUnlockHandle,
+  SlideToUnlockText,
+  SlideToUnlockTrack,
+} from "@/components/slide-to-unlock"
+```
+
+```tsx
+<SlideToUnlock>
+  <SlideToUnlockTrack>
+    <SlideToUnlockText>
+      <ShimmeringText />
+    </SlideToUnlockText>
+    <SlideToUnlockHandle />
+  </SlideToUnlockTrack>
+</SlideToUnlock>
+```
+
+## 成分
+
+使用以下组合构建 `SlideToUnlock`
+
+```text
+SlideToUnlock
+└── SlideToUnlockTrack
+    ├── SlideToUnlockText
+    │   └── ShimmeringText
+    └── SlideToUnlockHandle
+```
+
+## API 参考
+
+### 滑动解锁
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="SlideToUnlockRootProps"
+/>
+
+### 滑动解锁文本
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="SlideToUnlockTextProps"
+/>
+
+## 示例
+
+### 自定义颜色
+
+<ComponentPreview name="slide-to-unlock-demo-02" remountOnThemeChange />
+
+### 自定义手柄
+
+<ComponentPreview name="slide-to-unlock-demo-03" remountOnThemeChange />

@@ -1,6 +1,7 @@
 import type { Route } from "next"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -8,7 +9,7 @@ import {
   ComponentItem,
   ComponentItemDot,
   ComponentItemTitle,
-} from "@/app/(app)/(pages)/components/component-item"
+} from "@/app/[locale]/(app)/(pages)/components/component-item"
 import { getComponentDocs } from "@/features/doc/data/documents"
 
 import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
@@ -17,14 +18,17 @@ import { PanelTitleCopy } from "./panel-title-copy"
 
 const ID = "components"
 
-export function Components() {
-  const components = getComponentDocs()
+export async function Components() {
+  const locale = await getLocale()
+  const nav = await getTranslations("nav")
+  const home = await getTranslations("home")
+  const components = getComponentDocs(locale)
 
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Components</a>
+          <a href={`#${ID}`}>{nav("components")}</a>
           <PanelTitleSup>({components.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
@@ -35,9 +39,9 @@ export function Components() {
         aria-hidden
       >
         <span className="-rotate-3">
-          free to copy
+          {home("components.freeToCopy")}
           <span className="block" />
-          yours to keep
+          {home("components.yoursToKeep")}
         </span>
         <HandwrittenArrow className="mt-2 -rotate-3" />
       </HandwrittenNote>
@@ -79,7 +83,7 @@ export function Components() {
           nativeButton={false}
           render={<Link href="/components" />}
         >
-          All components
+          {home("components.allComponents")}
           <ArrowRightIcon />
         </Button>
       </div>

@@ -1,0 +1,23 @@
+{
+  "subtitle": "Step away from the noise. Enjoy the solitude.",
+  "craftedBy": "Crafted by",
+  "build": "Build",
+  "date": "Date",
+  "registry": "Registry",
+  "items": "{count} items",
+  "deployedOn": "Deployed on",
+  "sourceCode": "Source code",
+  "license": "License",
+  "typeface": "Typeface",
+  "stack": "Stack",
+  "analytics": "Analytics",
+  "off": "Off",
+  "forAgents": "For agents",
+  "inspiredBy": "Inspired by",
+  "links": "Links",
+  "approvedBy": "Approved by",
+  "unavailable": "unavailable",
+  "local": "Local",
+  "production": "Production",
+  "preview": "Preview"
+}

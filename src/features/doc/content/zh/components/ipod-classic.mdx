@@ -1,0 +1,98 @@
+---
+title: iPod经典版
+description: iPod classic，具有可用的点按轮、菜单和音乐播放功能。
+image: /brand/placeholder.png
+createdAt: 2026-10-27
+updatedAt: 2026-10-27
+---
+
+<ComponentPreview
+  name="ipod-classic-demo"
+  className="text-foreground **:data-[slot=component-preview]:py-8"
+/>
+
+<DocDependencies name="ipod-classic" />
+
+## 功能
+
+- 点击滚轮滚动，旋转时速度加快。
+- 歌曲和滚轮点击声之间的交叉淡入淡出。
+- 设置和音量在两次访问之间保持不变。
+- 隐藏砖块游戏：按住“关于”上的“选择”5 秒钟。
+
+## 使用场景
+
+- 个人网站上有趣的音乐播放器。
+- 404 页面上的复活节彩蛋。
+
+## 安装
+
+```bash
+npx shadcn@latest add @yourname/ipod-classic
+```
+
+仅CLI。浏览 [GitHub](https://github.com/Self-Command/SpaceDo/tree/main/src/registry/components/ipod-classic) 上的源代码。
+
+<Callout>
+  需要 [Chicago Kare](https://github.com/KingDuane/Chicago-Kare) 字体，
+  暴露为`--font-chicago-kare`。
+</Callout>
+
+## 用法
+
+```tsx
+import { IpodClassic, type IpodLibrary } from "@/components/ipod-classic"
+```
+
+```tsx
+const library: IpodLibrary = {
+  songs: [
+    { id: "1", name: "Song", artistName: "Artist", previewUrl: "/song.m4a" },
+  ],
+  playlists: [{ id: "favorites", name: "Favorites", songIds: ["1"] }],
+}
+
+<IpodClassic library={library} />
+```
+
+## API 参考
+
+### iPod经典
+
+扩展 `div` 道具。
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="IpodClassicProps"
+/>
+
+### IpodLibrary
+
+<AutoTypeTable
+  path="src/registry/components/ipod-classic/lib/types.ts"
+  name="IpodLibrary"
+/>
+
+### iPodSong
+
+<AutoTypeTable
+  path="src/registry/components/ipod-classic/lib/types.ts"
+  name="IpodSong"
+/>
+
+### Ipod播放列表
+
+<AutoTypeTable
+  path="src/registry/components/ipod-classic/lib/types.ts"
+  name="IpodPlaylist"
+/>
+
+## 无障碍
+
+- 箭头键移动，Enter 和 Space 选择，Escape 返回。
+- 滚轮按钮带有标签，并宣布状态更改。
+
+## 致谢
+
+- [苹果](https://music.apple.com/us/jfdsalkfavsd)
+- [KingDuane](https://github.com/KingDuane/Chicago-Kare)

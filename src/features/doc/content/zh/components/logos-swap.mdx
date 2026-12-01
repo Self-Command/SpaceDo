@@ -1,0 +1,115 @@
+---
+title: 标志交换
+description: 以分散的顺序一次交换一个徽标。
+image: /brand/placeholder.png
+createdAt: 2026-10-31
+updatedAt: 2026-10-31
+---
+
+<ComponentPreview name="logos-swap-demo" />
+
+<DocDependencies name="logos-swap" />
+
+## 功能
+
+- 当页面隐藏或徽标不在屏幕上时暂停。
+
+## 使用场景
+
+- 登录表格旁边的客户徽标。
+- 登陆页面英雄下方的受信任行。
+- 赞助商行的徽标数量多于一次所能容纳的数量。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/logos-swap
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="logos-swap" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="logos-swap" title="components/logos-swap.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { LogosSwap } from "@/components/logos-swap"
+```
+
+```tsx
+<LogosSwap>
+  <Logo />
+  <Logo />
+  <Logo />
+  <Logo />
+  <Logo />
+  <Logo />
+</LogosSwap>
+```
+
+传递的徽标多于 `columnCount`，否则不会发生任何交换。
+
+设置 `--column-count` 将徽标包装到更少的列上：
+
+```tsx
+<LogosSwap
+  columnCount={6}
+  className="[--column-count:3] sm:[--column-count:6]"
+/>
+```
+
+## API 参考
+
+### 标志交换
+
+<AutoTypeTable path="src/features/doc/content/props.ts" name="LogosSwapProps" />
+
+## 无障碍
+
+- 使用 `prefers-reduced-motion` 时，交换会在第一个 `columnCount` 徽标处停止，因此请将最重要的徽标放在第一位。
+- 屏幕阅读器只能看到屏幕上的徽标。
+- 交换自动更新，因此 WCAG 2.2.2 适用：添加暂停控件，或设置 `aria-hidden` 并在其他地方列出每个徽标。
+
+## 致谢
+
+- [克劳德平台](https://platform.claude.com/login)

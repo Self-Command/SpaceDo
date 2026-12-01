@@ -1,4 +1,5 @@
 import { addQueryParams } from "@/utils/url"
+import { getTranslations } from "next-intl/server"
 
 import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -21,18 +22,16 @@ const FEATURED_SPONSORS = SPONSORS.filter((sponsor) =>
 
 const ID = "sponsors"
 
-export function Sponsors() {
+export async function Sponsors() {
+  const t = await getTranslations("home")
+  const a11y = await getTranslations("a11y")
+
   return (
     <Panel id={ID} className="screen-line-bottom-none">
       <PanelHeader>
-        <PanelTitle>
-          Backed by
-          <span className="block sm:hidden" /> the community
-        </PanelTitle>
+        <PanelTitle>{t("sponsors.title")}</PanelTitle>
 
-        <PanelDescription>
-          Grateful to the sponsors who make this open-source work possible.
-        </PanelDescription>
+        <PanelDescription>{t("sponsors.description")}</PanelDescription>
       </PanelHeader>
 
       <div className="relative py-4">
@@ -47,7 +46,7 @@ export function Sponsors() {
               <SponsorItem
                 className="min-h-22.5 [&_svg]:w-full [&_svg]:max-w-75 [&_svg]:shrink-0"
                 href={addQueryParams(item.url, UTM_PARAMS)}
-                aria-label={`${item.name} logo`}
+                aria-label={a11y("companyLogo", { company: item.name })}
               >
                 <item.logo aria-hidden />
               </SponsorItem>
@@ -58,7 +57,7 @@ export function Sponsors() {
             <SponsorItem
               className="h-full min-h-22.5"
               href={SPONSORSHIP_URL}
-              aria-label="Sponsor my work"
+              aria-label={a11y("sponsorMyWork")}
             >
               <PlusIcon
                 className="flex size-full items-center justify-center text-muted-foreground"
@@ -78,7 +77,7 @@ export function Sponsors() {
           nativeButton={false}
           render={<Link href="/sponsors" />}
         >
-          All sponsors
+          {a11y("allSponsors")}
           <ArrowRightIcon />
         </Button>
       </div> */}

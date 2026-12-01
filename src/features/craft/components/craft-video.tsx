@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import type { Transition } from "motion/react"
 import { motion, useInView } from "motion/react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -24,6 +25,7 @@ export function CraftVideo({
   height: number
   className?: string
 }) {
+  const t = useTranslations("a11y")
   const videoRef = useRef<HTMLVideoElement>(null)
   const isInView = useInView(videoRef, { amount: 0.5 })
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
@@ -110,7 +112,7 @@ export function CraftVideo({
 
       <button
         type="button"
-        aria-label={isPlaying ? "Pause video" : "Play video"}
+        aria-label={isPlaying ? t("pauseVideo") : t("playVideo")}
         data-held-back={isHeldBack ? "" : undefined}
         className={cn(
           // It sits on the video, not the page, so it stays dark in both themes.

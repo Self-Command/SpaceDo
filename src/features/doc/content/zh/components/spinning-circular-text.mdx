@@ -1,0 +1,125 @@
+---
+title: 旋转圆形文本
+description: 文本排列成圆圈，并带有连续旋转的动画。
+image: /brand/placeholder.png
+createdAt: 2026-05-30
+updatedAt: 2026-05-30
+---
+
+<ComponentPreview
+  name="spinning-circular-text-demo"
+  openInV0Url="https://www.spacedo.org/r/spinning-circular-text.json"
+/>
+
+<DocDependencies name="spinning-circular-text" />
+
+## 功能
+
+- 可调整的字符间距和字体大小。
+- 容器尺寸自动缩放以适合文本环。
+
+## 使用场景
+
+- 网站页脚中的徽章。
+- 徽标或号召性用语周围的装饰印章。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/spinning-circular-text
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="spinning-circular-text" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将动画添加到全局 CSS</Step>
+
+```css title="globals.css"
+@theme inline {
+  --animate-spin-ccw: spin-ccw
+    var(--tw-animation-duration, var(--tw-duration, 6s)) linear infinite;
+
+  @keyframes spin-ccw {
+    to {
+      rotate: -360deg;
+    }
+  }
+}
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="spinning-circular-text"
+  title="components/spinning-circular-text.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { SpinningCircularText } from "@/components/spinning-circular-text"
+```
+
+```tsx
+<SpinningCircularText text="Built with care by ncdai • " />
+```
+
+## 示例
+
+### 闪烁的文字
+
+<ComponentPreview name="spinning-circular-text-demo-2" />
+
+## API 参考
+
+### SpinningCircularText
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="SpinningCircularTextProps"
+/>
+
+## 无障碍
+
+- 屏幕阅读器读出全文，而旋转环保持隐藏状态。
+
+## 致谢
+
+- [@jh3yy](https://x.com/jh3yy/status/1618297458752368640)

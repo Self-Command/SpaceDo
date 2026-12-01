@@ -787,7 +787,8 @@
       "title": "TOC Minimap",
       "description": "Navigate page sections with a compact, hoverable TOC minimap.",
       "dependencies": [
-        "motion"
+        "motion",
+        "jotai"
       ],
       "registryDependencies": [
         "hover-card"
@@ -817,6 +818,11 @@
           "path": "src/hooks/soundcn/use-sound.ts",
           "type": "registry:hook",
           "target": "@hooks/soundcn/use-sound.ts"
+        },
+        {
+          "path": "src/hooks/use-sound-enabled.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-sound-enabled.ts"
         }
       ],
       "docs": "https://www.spacedo.org/components/toc-minimap",
@@ -1096,7 +1102,8 @@
       "title": "Spotlight Logo",
       "description": "SVG logo with a cursor-tracking gradient highlight and tactile press.",
       "dependencies": [
-        "motion"
+        "motion",
+        "jotai"
       ],
       "files": [
         {
@@ -1123,6 +1130,11 @@
           "path": "src/hooks/soundcn/use-sound.ts",
           "type": "registry:hook",
           "target": "@hooks/soundcn/use-sound.ts"
+        },
+        {
+          "path": "src/hooks/use-sound-enabled.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-sound-enabled.ts"
         }
       ],
       "docs": "https://www.spacedo.org/components/spotlight-logo",

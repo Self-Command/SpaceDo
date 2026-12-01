@@ -8,6 +8,8 @@
 @import "./style-preview.css";
 @import "./marquee.css";
 
+@source not "../../.superpowers";
+
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));

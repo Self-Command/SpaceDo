@@ -1,6 +1,7 @@
 "use client"
 
 import { m } from "motion/react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 
@@ -20,11 +21,14 @@ export interface ChartLoadingLabelProps {
 }
 
 export function ChartLoadingLabel({
-  text = "Loading",
+  text,
   className,
   exiting = false,
 }: ChartLoadingLabelProps) {
-  if (!text.trim()) {
+  const t = useTranslations("common")
+  const label = text ?? t("loading")
+
+  if (!label.trim()) {
     return null
   }
 
@@ -49,7 +53,7 @@ export function ChartLoadingLabel({
     >
       <ShimmeringText
         className="text-sm font-medium tracking-normal whitespace-nowrap [--color:var(--muted-foreground)] [--shimmering-color:var(--foreground)]"
-        text={text}
+        text={label}
       />
     </m.div>
   )

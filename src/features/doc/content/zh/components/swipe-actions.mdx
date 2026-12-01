@@ -1,0 +1,143 @@
+---
+title: 滑动操作
+description: 滑动列表中的一行即可显示左侧或右侧的操作。
+image: /brand/placeholder.png
+createdAt: 2026-09-08
+updatedAt: 2026-09-10
+---
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:items-start"
+  name="swipe-actions-demo"
+  openInV0Url="https://www.spacedo.org/r/swipe-actions.json"
+/>
+
+<DocDependencies name="swipe-actions" />
+
+## 功能
+
+构建于 [React 滑动操作](https://www.npmjs.com/package/@ncdai/react-swipe-actions) 之上。
+
+- 用指针或触摸拖动。
+- 距离或轻轻一按即可打开。完全滑动会运行最外面的操作。
+- 一次仅打开一行，通过外部点击即可关闭。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/swipe-actions
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="swipe-actions" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install @ncdai/react-swipe-actions motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="swipe-actions" title="components/swipe-actions.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  SwipeAction,
+  SwipeActions,
+  SwipeContent,
+  SwipeItem,
+  SwipeRoot,
+} from "@/components/swipe-actions"
+```
+
+```tsx
+<SwipeRoot>
+  <SwipeItem>
+    <SwipeActions side="right" fullSwipe>
+      <SwipeAction />
+      <SwipeAction />
+    </SwipeActions>
+
+    <SwipeContent />
+  </SwipeItem>
+</SwipeRoot>
+```
+
+## 成分
+
+使用以下组合构建 `SwipeItem`
+
+```text
+SwipeRoot
+└── SwipeItem
+    ├── SwipeActions
+    │   └── SwipeAction
+    └── SwipeContent
+```
+
+## 示例
+
+### 最小
+
+有效的最小设置：一侧执行一个操作。
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:items-start"
+  name="swipe-actions-minimal-demo"
+  openInV0Url="https://www.spacedo.org/r/swipe-actions.json"
+/>
+
+### 选择完整的滑动动作
+
+完全滑动会执行最外层的操作，因此请与安全的一起订购该条带
+最后。此处“删除”位于该行旁边，但仍需要刻意点击。
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:items-start"
+  name="swipe-actions-full-swipe-demo"
+  openInV0Url="https://www.spacedo.org/r/swipe-actions.json"
+/>
+
+## 无障碍
+
+- 箭头键打开聚焦行，`Escape` 关闭它。
+- 封闭的条带是`inert`，因此他们的动作无法触及。
+- 尊重`prefers-reduced-motion`。
+
+## 参考
+
+- [滑动操作 API 参考](https://www.npmjs.com/package/@ncdai/react-swipe-actions#api-reference)

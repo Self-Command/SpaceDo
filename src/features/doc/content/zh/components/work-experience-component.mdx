@@ -1,0 +1,152 @@
+---
+title: 工作经验
+description: 显示工作经历以及角色详细信息、公司徽标和持续时间。
+image: /brand/placeholder.png
+createdAt: 2025-06-16
+updatedAt: 2026-03-28
+---
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:min-h-0"
+  name="work-experience-demo"
+  openInV0Url="https://www.spacedo.org/r/work-experience.json"
+  prose
+/>
+
+<DocDependencies name="work-experience" />
+
+## 功能
+
+- 支持每个公司多个职位。
+- 位置描述的 Markdown 渲染。
+- 公司徽标和持续时间显示。
+
+## 使用场景
+
+- 作品集或简历网站上的经验部分。
+- 创始人或团队成员的简历页面。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/work-experience
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="work-experience" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn react-markdown lucide-react motion date-fns
+```
+
+```bash
+npm install -D @tailwindcss/typography
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>添加Tailwind CSS插件和实用程序</Step>
+
+```css title="globals.css"
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@utility link {
+  @apply decoration-1 underline-offset-3 hover:underline;
+}
+
+@utility link-underline {
+  @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
+}
+
+@utility prose-ncdai {
+  @apply prose-headings:tracking-tight prose-headings:text-balance prose-h2:font-semibold;
+  @apply prose-a:font-normal prose-a:wrap-break-word prose-a:text-foreground prose-a:link-underline;
+  @apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-[0.3rem] prose-code:py-[0.2rem] prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none;
+  @apply prose-strong:font-medium;
+}
+```
+
+<Step>安装所需的shadcn/ui组件</Step>
+
+- [可折叠](https://ui.shadcn.com/docs/components/base/collapsible)
+- [分隔符](https://ui.shadcn.com/docs/components/base/separator)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="chevrons-up-down-icon"
+  title="components/chevrons-up-down-icon.tsx"
+/>
+
+<ComponentSource
+  name="work-experience"
+  title="components/work-experience.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { WorkExperience } from "@/components/work-experience"
+import type { ExperienceItemType } from "@/components/work-experience"
+```
+
+```tsx
+const experiences: ExperienceItemType[] = []
+
+<WorkExperience experiences={experiences} />
+```
+
+## API 参考
+
+### 工作经历
+
+<AutoTypeTable
+  path="src/registry/components/work-experience/work-experience.tsx"
+  name="WorkExperienceProps"
+/>
+
+### 体验项目类型
+
+<AutoTypeTable
+  path="src/registry/components/work-experience/work-experience.tsx"
+  name="ExperienceItemType"
+/>
+
+### ExperiencePositionItemType
+
+<AutoTypeTable
+  path="src/registry/components/work-experience/work-experience.tsx"
+  name="ExperiencePositionItemType"
+/>

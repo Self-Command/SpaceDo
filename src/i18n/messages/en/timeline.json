@@ -1,0 +1,11 @@
+{
+  "tagline": "Timeline",
+  "heading": "A life in milestones.",
+  "description": "Important moments and turning points, in order.",
+  "age": "Age",
+  "years": "Years",
+  "empty": {
+    "title": "No milestones published yet.",
+    "description": "Real milestones will unfold here when they arrive."
+  }
+}

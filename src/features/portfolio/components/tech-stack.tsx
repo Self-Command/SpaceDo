@@ -1,16 +1,30 @@
-import { TECH_STACK } from "../data/tech-stack"
+import { getTranslations } from "next-intl/server"
+
 import type { TechStack as TechStackType } from "../types/tech-stack"
 import { Panel, PanelHeader, PanelTitle } from "./panel"
 import { PanelTitleCopy } from "./panel-title-copy"
 
 const ID = "stack"
 
-export function TechStack() {
+const CATEGORY_KEYS = {
+  Language: "techCategories.language",
+  Framework: "techCategories.framework",
+  Styling: "techCategories.styling",
+  Runtime: "techCategories.runtime",
+  Design: "techCategories.design",
+  "AI Tools": "techCategories.aiTools",
+  "AI Vendors": "techCategories.aiVendors",
+} as const
+
+export async function TechStack({ items }: { items: TechStackType[] }) {
+  const t = await getTranslations("portfolio")
+  const nav = await getTranslations("nav")
+
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Stack</a>
+          <a href={`#${ID}`}>{nav("stack")}</a>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
@@ -21,8 +35,10 @@ export function TechStack() {
           aria-hidden
         />
 
-        {Object.entries(groupByCategory(TECH_STACK)).map(
+        {Object.entries(groupByCategory(items)).map(
           ([category, items], index) => {
+            const categoryKey =
+              CATEGORY_KEYS[category as keyof typeof CATEGORY_KEYS]
             const categoryId = `${ID}-${category
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, "-")
@@ -40,7 +56,7 @@ export function TechStack() {
                   >
                     {(index + 1).toString().padStart(2, "0")}
                   </span>
-                  {category}
+                  {categoryKey ? t(categoryKey) : category}
                 </div>
 
                 <ul

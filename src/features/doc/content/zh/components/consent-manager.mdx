@@ -1,0 +1,106 @@
+---
+title: 同意管理器
+description: Next.js 的 Cookie 和跟踪同意横幅，基于 c15t 构建。
+image: /brand/placeholder.png
+createdAt: 2025-12-16
+updatedAt: 2026-03-01
+---
+
+<IframeEmbed
+  className="aspect-3/4 sm:aspect-square md:aspect-video"
+  src="https://www.spacedo.org"
+  title="同意管理器演示"
+/>
+
+<DocPullQuote
+  authorName="Christopher Burns"
+  authorTagline="c15t.com 创始人"
+  url="https://x.com/BurnedChris/status/2000947403571204445"
+  quote="这太棒了，真是个圆满的时刻（c15t 的原型其实就用了 shadcn）。也很希望能把它放进我们的文档，并在我们的 Discord 里分享！"
+/>
+
+<DocDependencies name="consent-manager" />
+
+## 功能
+
+建立在 [c15t](https://c15t.com/docs/frameworks/next/quickstart) 之上。
+
+- 定制主题以匹配 [shadcn/ui](https://ui.shadcn.com/docs/theming)。
+- 专为Next.js设计，通过[c15t docs](https://c15t.com)适应其他框架。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/consent-manager
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="consent-manager" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn @c15t/nextjs@^1.8.3
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [Button](https://ui.shadcn.com/docs/components/base/button)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="consent-manager"
+  title="components/consent-manager.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+使用 `ConsentManager` 组件包装您的应用程序：
+
+```tsx title="app/layout.tsx" {1,7}
+import { ConsentManager } from "@/components/consent-manager"
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <ConsentManager>{children}</ConsentManager>
+      </body>
+    </html>
+  )
+}
+```
+
+有关自定义和高级用法，请参阅 [c15t 的文档](https://c15t.com/docs/frameworks/next/quickstart)。

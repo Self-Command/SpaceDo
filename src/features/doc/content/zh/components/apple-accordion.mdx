@@ -1,0 +1,167 @@
+---
+title: 苹果手风琴
+description: 受苹果产品页面启发，手风琴的物品从药丸变成卡片。
+image: /brand/placeholder.png
+createdAt: 2026-10-28
+updatedAt: 2026-10-28
+---
+
+<ComponentPreview
+  className="**:data-[slot=apple-accordion]:rounded-sm **:data-[slot=preview]:p-1"
+  name="apple-accordion-demo"
+/>
+
+<DocDependencies name="apple-accordion" />
+
+## 功能
+
+- 每件物品都从药丸变成卡片，而其他物品则腾出空间。
+- 向上和向下按钮逐步浏览项目，无需关闭卡片。
+
+## 使用场景
+
+- 登陆页面上的产品功能亮点。
+- 图像旁边的Step分步产品导览。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/apple-accordion
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="apple-accordion" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install @base-ui/react lucide-react cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="apple-accordion"
+  title="components/apple-accordion.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  AppleAccordionClose,
+  AppleAccordionContent,
+  AppleAccordionItem,
+  AppleAccordionList,
+  AppleAccordionNext,
+  AppleAccordionPrevious,
+  AppleAccordionRoot,
+  AppleAccordionTrigger,
+  AppleAccordionTriggerIcon,
+} from "@/components/apple-accordion"
+```
+
+```tsx
+<AppleAccordionRoot>
+  <AppleAccordionPrevious />
+  <AppleAccordionNext />
+
+  <AppleAccordionList>
+    <AppleAccordionItem value="display">
+      <AppleAccordionTrigger>
+        <AppleAccordionTriggerIcon />
+        Display
+      </AppleAccordionTrigger>
+      <AppleAccordionContent>
+        <p>Brighter, with deeper blacks.</p>
+      </AppleAccordionContent>
+    </AppleAccordionItem>
+  </AppleAccordionList>
+
+  <AppleAccordionClose />
+</AppleAccordionRoot>
+```
+
+项目必须是 `AppleAccordionList` 的直接子项。使用 `value` 和 `onValueChange` 在列表旁边显示匹配的媒体。
+
+## 成分
+
+使用以下组合构建 `AppleAccordion`
+
+```text
+AppleAccordionRoot
+├── AppleAccordionPrevious
+├── AppleAccordionNext
+├── AppleAccordionList
+│   └── AppleAccordionItem
+│       ├── AppleAccordionTrigger
+│       │   └── AppleAccordionTriggerIcon
+│       └── AppleAccordionContent
+└── AppleAccordionClose
+```
+
+## API 参考
+
+除 `AppleAccordionTriggerIcon` 之外的每个部分都接受 `render` 属性来更改其元素。
+
+### AppleAccordionRoot
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="AppleAccordionRootProps"
+/>
+
+### AppleAccordionItem
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="AppleAccordionItemProps"
+/>
+
+### 数据属性
+
+| 属性            | 元素                                           | 出现时间               |
+| --------------- | ---------------------------------------------- | ---------------------- |
+| `data-open`     | `AppleAccordionRoot`                           | 任何项目都是开放的。   |
+| `data-open`     | `AppleAccordionItem`                           | 该项目已打开。         |
+| `aria-disabled` | `AppleAccordionPrevious`，`AppleAccordionNext` | 那个方向没有任何物品。 |
+
+## 无障碍
+
+- 焦点移至打开的卡片上，然后“退出”或“关闭”将其返回到药丸上。
+- 使用`prefers-reduced-motion`，卡片会立即调整大小，内容只会消失。
+
+## 致谢
+
+- [苹果](https://www.apple.com/macbook-pro/)

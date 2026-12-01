@@ -1,46 +1,73 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { LOCALE_COOKIE_NAME } from "@/i18n/locale-cookie"
+import {
+  getFeatureRedirect,
+  hasLocalePrefix,
+  isNonLocalizedPath,
+  stripLocalePrefix,
+} from "@/i18n/path"
+import { routing, type AppLocale } from "@/i18n/routing"
+import createMiddleware from "next-intl/middleware"
 
-import { isPathEnabled } from "@/config/features"
+const handleI18nRouting = createMiddleware(routing)
 
 /**
- * Disabled sections answer 307 to the home page instead of 404, so a stale
- * link or bookmark lands somewhere useful. The pages themselves stay in the
- * repo, so flipping a flag in `src/config/features.ts` brings them back.
+ * Feature routes redirect to the home page in their own locale. Locale routing
+ * runs afterwards so enabled routes receive the correct request context.
  */
 export function proxy(request: NextRequest) {
-  if (isPathEnabled(request.nextUrl.pathname)) {
+  const pathname = request.nextUrl.pathname
+
+  if (isNonLocalizedPath(pathname)) {
     return NextResponse.next()
   }
 
-  const url = new URL("/", request.url)
-  return NextResponse.redirect(url, 307)
+  const cookieLocale = getCookieLocale(request)
+  const redirectPathname = getFeatureRedirect(
+    pathname,
+    hasLocalePrefix(pathname) ? undefined : (cookieLocale ?? undefined)
+  )
+
+  if (redirectPathname) {
+    const url = request.nextUrl.clone()
+    url.pathname = redirectPathname
+    return NextResponse.redirect(url, 307)
+  }
+
+  if (
+    !hasLocalePrefix(pathname) &&
+    cookieLocale &&
+    cookieLocale !== routing.defaultLocale
+  ) {
+    const url = request.nextUrl.clone()
+    const unlocalizedPathname = stripLocalePrefix(pathname).pathname
+    url.pathname =
+      unlocalizedPathname === "/"
+        ? `/${cookieLocale}`
+        : `/${cookieLocale}${unlocalizedPathname}`
+    return NextResponse.redirect(url, 307)
+  }
+
+  return handleI18nRouting(request)
+}
+
+function getCookieLocale(request: NextRequest): AppLocale | null {
+  const value = request.cookies.get(LOCALE_COOKIE_NAME)?.value
+  return value === "zh" || value === "en" ? value : null
 }
 
 export const config = {
   matcher: [
-    "/components/:path*",
-    "/components",
+    "/((?!api|trpc|preview|_next|_vercel|.*\\..*).*)",
     "/components.md",
-    "/blocks/:path*",
-    "/blocks",
     "/blocks.md",
-    "/craft/:path*",
-    "/craft",
-    "/craft.md",
-    "/sponsors/:path*",
-    "/sponsors",
     "/blog/:path*",
-    "/blog",
     "/blog.md",
-    "/bookmarks/:path*",
-    "/bookmarks",
     "/bookmarks.md",
-    "/insights/:path*",
-    "/insights",
-    "/testimonials/:path*",
-    "/testimonials",
-    "/timeline/:path*",
-    "/timeline",
+    "/en/components.md",
+    "/en/blocks.md",
+    "/en/blog.md",
+    "/en/bookmarks.md",
   ],
 }

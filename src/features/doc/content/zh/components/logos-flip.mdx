@@ -1,0 +1,114 @@
+---
+title: 徽标翻转
+description: 以交错的方式翻转卡片，露出下一批徽标。
+image: /brand/placeholder.png
+createdAt: 2026-09-07
+updatedAt: 2026-09-07
+---
+
+<ComponentPreview name="logos-flip-demo" />
+
+<DocDependencies name="logos-flip" />
+
+## 功能
+
+- 随着时间的推移循环浏览每个徽标。
+- 当页面隐藏或网格不在屏幕上时暂停。
+
+## 使用场景
+
+- 登陆页面上的受信任部分。
+- 赞助商或合作伙伴网格的徽标数量多于一次所能容纳的数量。
+- 定价表附近的客户徽标。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/logos-flip
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="logos-flip" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="logos-flip" title="components/logos-flip.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { LogosFlip } from "@/components/logos-flip"
+```
+
+```tsx
+<LogosFlip>
+  <Logo />
+  <Logo />
+  <Logo />
+  <Logo />
+  <Logo />
+</LogosFlip>
+```
+
+设置 `--column-count` 将卡片包装到更少的列上：
+
+```tsx
+<LogosFlip className="[--column-count:2] sm:[--column-count:4]"></LogosFlip>
+```
+
+## 无障碍
+
+### 减少运动
+
+使用 `prefers-reduced-motion`，卡片会交换位置而不是翻转。
+
+### 自动更新内容
+
+翻转会自行运行，因此适用 WCAG 2.2.2 暂停、停止、隐藏。添加暂停控件，或将其标记为 `aria-hidden` 并在页面的其他位置静态列出相同的徽标。
+
+## API 参考
+
+### 徽标翻转
+
+<AutoTypeTable path="src/features/doc/content/props.ts" name="LogosFlipProps" />
+
+## 致谢
+
+- [光标](https://cursor.com/#logo-garden)

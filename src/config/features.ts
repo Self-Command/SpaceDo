@@ -4,12 +4,14 @@
  * themselves (via `src/proxy.ts`, which redirects a disabled section home).
  */
 export const FEATURES = {
+  /** Site-wide sound preference and link-click sound */
+  sound: true,
   /** Component docs, the registry pages, and the showcase */
   components: false,
   /** Block gallery and block previews */
-  blocks: false,
+  blocks: true,
   /** Craft feed */
-  craft: false,
+  craft: true,
   /** Sponsors page and sponsor sections */
   sponsors: false,
   /** Blog list and posts */
@@ -22,12 +24,21 @@ export const FEATURES = {
   testimonials: true,
   /** Timeline page */
   timeline: true,
+  /** Grounded AI chat */
+  chat: true,
+  /** WakaTime coding statistics */
+  wakatime: true,
+  /** Print-ready resume */
+  resume: true,
 } as const
 
 export type FeatureKey = keyof typeof FEATURES
 
 /** Longest prefix wins, so `/components/showcase` still maps to `components`. */
 const ROUTE_FEATURES: { prefix: string; feature: FeatureKey }[] = [
+  { prefix: "/chat", feature: "chat" },
+  { prefix: "/stats", feature: "wakatime" },
+  { prefix: "/resume", feature: "resume" },
   { prefix: "/components", feature: "components" },
   { prefix: "/blocks", feature: "blocks" },
   { prefix: "/craft", feature: "craft" },

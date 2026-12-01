@@ -1,0 +1,127 @@
+---
+title: 特韦莫吉
+description: 将 Unicode 表情符号渲染为与文本内联的 Twemoji SVG 图像。
+image: /brand/placeholder.png
+createdAt: 2026-04-04
+updatedAt: 2026-04-07
+---
+
+<ComponentPreview
+  name="twemoji-demo"
+  openInV0Url="https://www.spacedo.org/r/twemoji.json"
+/>
+
+<DocDependencies name="twemoji" />
+
+## 功能
+
+- 在所有平台和浏览器上呈现一致的表情符号。
+- 用于自托管或替代 CDN 的可定制图像源。
+- 服务器组件兼容。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/twemoji
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="twemoji" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下CSS添加到您的全局样式中</Step>
+
+```css
+.twemoji {
+  display: inline-block;
+  height: 1em;
+  width: 1em;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.1em;
+}
+```
+
+<Step>将 twemoji-regex 文件复制到您的项目中</Step>
+
+[lib/twemoji-regex.ts](https://github.com/Self-Command/SpaceDo/blob/main/src/registry/components/twemoji/lib/twemoji-regex.ts)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="twemoji" title="components/twemoji.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Twemoji } from "@/components/twemoji"
+```
+
+```tsx
+<Twemoji>Hello from Viet Nam 🇻🇳</Twemoji>
+```
+
+## API 参考
+
+### 图莫吉
+
+<AutoTypeTable
+  path="src/registry/components/twemoji/twemoji.tsx"
+  name="TwemojiProps"
+/>
+
+## 示例
+
+### 自定义源
+
+```tsx
+<Twemoji
+  source={(codePoint) =>
+    `https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/${codePoint}.svg`
+  }
+>
+  Hello from Viet Nam 🇻🇳
+</Twemoji>
+```
+
+## 致谢
+
+- [推特](https://github.com/twitter/twemoji)
+
+## 参考
+
+- [Twemoji 解析器](https://github.com/twitter/twemoji-parser)

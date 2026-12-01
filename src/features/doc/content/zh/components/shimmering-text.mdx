@@ -1,0 +1,116 @@
+---
+title: 闪烁的文字
+description: 流畅、轻扫的闪光文本动画。
+image: /brand/placeholder.png
+createdAt: 2025-11-02
+updatedAt: 2026-06-27
+---
+
+<Callout title="推荐替代方案">
+  Shimmering Text 组件使用基于 JS 的动画。为了更好 性能，考虑使用基于 CSS 的
+  shadcn/ui [shimmer](https://ui.shadcn.com/docs/utils/shimmer) 实用程序代替。
+</Callout>
+
+<ComponentPreview
+  name="shimmering-text-demo"
+  openInV0Url="https://www.spacedo.org/r/shimmering-text.json"
+  remountOnThemeChange
+/>
+
+<DocPullQuote
+  authorName="Matt"
+  authorTagline="ui.bklit.com 创作者"
+  url="https://x.com/uixmat/status/2061477189506187332"
+  quote="在这里用了你 Shimmer 的改编版本 @yourname"
+/>
+
+<DocDependencies name="shimmering-text" />
+
+## 使用场景
+
+- 在人工智能聊天中思考或生成状态。
+- 在内容传输途中加载标签。
+- 提示文字，例如滑动解锁。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/shimmering-text
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="shimmering-text" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="shimmering-text"
+  title="components/shimmering-text.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { ShimmeringText } from "@/components/shimmering-text"
+```
+
+```tsx
+<ShimmeringText text="slide to unlock" />
+```
+
+## API 参考
+
+### 闪烁文本
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="ShimmeringTextProps"
+/>
+
+## 示例
+
+### 自定义颜色
+
+<ComponentPreview name="shimmering-text-demo-02" remountOnThemeChange />
+
+CSS变量解释：
+
+- `--color`：基本文本颜色（字符的默认/静止状态）
+- `--shimmering-color`：峰值高光颜色（亮色字符在微光效果期间过渡）

@@ -1,0 +1,112 @@
+---
+title: 复制按钮
+description: 通过视觉、触觉和音频反馈将文本复制到剪贴板。
+image: /brand/placeholder.png
+createdAt: 2026-02-09
+updatedAt: 2026-05-18
+---
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:min-h-40"
+  name="copy-button-demo"
+  openInV0Url="https://www.spacedo.org/r/copy-button.json"
+/>
+
+<DocDependencies name="copy-button" />
+
+## 功能
+
+- 动画图标在空闲、成功和错误状态之间转换。
+- 触觉反馈确认在支持的设备上复制成功。
+- 用户界面声音播放明显的成功和错误提示。
+- 接受动态内容的字符串或函数。
+- 成功和错误事件的回调支持。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/copy-button
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="copy-button" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn class-variance-authority lucide-react motion @base-ui/react @rexa-developer/tiks web-haptics
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [Button](https://ui.shadcn.com/docs/components/base/button)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  src="src/hooks/use-copy-to-clipboard.ts"
+  title="hooks/use-copy-to-clipboard.ts"
+/>
+
+<ComponentSource name="icon-swap" title="components/icon-swap.tsx" />
+
+<ComponentSource name="copy-button" title="components/copy-button.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { CopyButton } from "@/components/copy-button"
+```
+
+```tsx
+<CopyButton text="Some text to copy" />
+```
+
+## API 参考
+
+### CopyButton
+
+使用剪贴板功能扩展 [Button](https://ui.shadcn.com/docs/components/base/button)。
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="CopyButtonProps"
+/>
+
+有关更多信息，请参阅 [shadcn/ui](https://ui.shadcn.com/docs/components/base/button#api-reference) 文档。
+
+## 参考
+
+- [WebHaptics](https://haptics.lochie.me) 由 [@lochiaxon](https://x.com/lochieaxon)
+- [tiks](https://rexa-developer.github.io/tiks) 由 [Rexa Developer](https://github.com/rexa-developer)

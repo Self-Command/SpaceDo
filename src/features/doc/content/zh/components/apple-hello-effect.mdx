@@ -1,0 +1,164 @@
+---
+title: 苹果你好效果
+description: SVG 受苹果“Hello”屏幕启发编写动画。
+image: /brand/placeholder.png
+createdAt: 2025-03-08
+updatedAt: 2026-04-05
+---
+
+<ComponentPreview
+  className="text-foreground"
+  name="apple-hello-effect-languages-demo"
+  openInV0Url="https://www.spacedo.org/r/apple-hello-effect.json"
+  canReplay
+/>
+
+<DocDependencies name="apple-hello-effect" />
+
+## 使用场景
+
+- 入职期间的欢迎屏幕。
+- 英雄部分的问候。
+- 个人网站上的介绍动画。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+对于英语：
+
+```bash
+npx shadcn@latest add @yourname/apple-hello-effect
+```
+
+对于印地语：
+
+```bash
+npx shadcn@latest add @yourname/apple-hello-effect-hindi
+```
+
+对于西班牙语：
+
+```bash
+npx shadcn@latest add @yourname/apple-hello-effect-spanish
+```
+
+对于越南语：
+
+```bash
+npx shadcn@latest add @yourname/apple-hello-effect-vietnamese
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+对于英语：
+
+<InstallPrompt name="apple-hello-effect" />
+
+对于印地语：
+
+<InstallPrompt name="apple-hello-effect-hindi" />
+
+对于西班牙语：
+
+<InstallPrompt name="apple-hello-effect-spanish" />
+
+对于越南语：
+
+<InstallPrompt name="apple-hello-effect-vietnamese" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+对于英语：
+
+<ComponentSource
+  name="apple-hello-effect"
+  title="components/apple-hello-effect-english.tsx"
+/>
+
+对于印地语：
+
+<ComponentSource
+  name="apple-hello-effect-hindi"
+  title="components/apple-hello-effect-hindi.tsx"
+/>
+
+对于西班牙语：
+
+<ComponentSource
+  name="apple-hello-effect-spanish"
+  title="components/apple-hello-effect-spanish.tsx"
+/>
+
+对于越南语：
+
+<ComponentSource
+  name="apple-hello-effect-vietnamese"
+  title="components/apple-hello-effect-vietnamese.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { AppleHelloEffectEnglish } from "@/components/apple-hello-effect-english"
+import { AppleHelloEffectHindi } from "@/components/apple-hello-effect-hindi"
+import { AppleHelloEffectSpanish } from "@/components/apple-hello-effect-spanish"
+import { AppleHelloEffectVietnamese } from "@/components/apple-hello-effect-vietnamese"
+```
+
+```tsx
+<AppleHelloEffectEnglish />
+<AppleHelloEffectHindi />
+<AppleHelloEffectSpanish />
+<AppleHelloEffectVietnamese />
+```
+
+## API 参考
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="AppleHelloEffectProps"
+/>
+
+## 致谢
+
+- [杰斯事物](https://github.com/JaceThings/SF-Hello)
+
+## 参考
+
+- [SVG 路径长度](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/pathLength)
+- [React Motion 组件](https://motion.dev/docs/react-motion-component)

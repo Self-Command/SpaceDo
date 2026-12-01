@@ -1,0 +1,191 @@
+---
+title: 苹果轮播
+description: 带有进度点的无限自动播放轮播，灵感来自苹果网站。
+image: /brand/placeholder.png
+createdAt: 2026-09-16
+updatedAt: 2026-11-10
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="apple-carousel-demo"
+  openInV0Url="https://www.spacedo.org/r/apple-carousel.json"
+/>
+
+<DocDependencies name="apple-carousel" />
+
+## 功能
+
+- 默认情况下无限循环，相邻的卡牌会进入。
+- 自动播放带有进度点，并在交互或离开屏幕时暂停。
+- 滑动、滚动或单击一个点，甚至在幻灯片中间。
+
+## 使用场景
+
+- 作品或产品照片画廊。
+- 登陆页面上的精选故事。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/apple-carousel
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="apple-carousel" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="apple-carousel" title="components/apple-carousel.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  AppleCarouselContent,
+  AppleCarouselControls,
+  AppleCarouselItem,
+  AppleCarouselPlayButton,
+  AppleCarouselRoot,
+  AppleCarouselTab,
+  AppleCarouselTabList,
+} from "@/components/apple-carousel"
+```
+
+```tsx
+<AppleCarouselRoot>
+  <AppleCarouselContent>
+    <AppleCarouselItem />
+  </AppleCarouselContent>
+
+  <AppleCarouselControls>
+    <AppleCarouselTabList aria-label="精选">
+      <AppleCarouselTab />
+    </AppleCarouselTabList>
+    <AppleCarouselPlayButton />
+  </AppleCarouselControls>
+</AppleCarouselRoot>
+```
+
+对于任何内容来说，项目都是空卡。以相同的顺序为每个项目渲染一个 `AppleCarouselTab`，并带有屏幕阅读器的标签。
+
+## 成分
+
+使用以下组合构建 `AppleCarousel`
+
+```text
+AppleCarouselRoot
+├── AppleCarouselContent
+│   └── AppleCarouselItem
+└── AppleCarouselControls
+    ├── AppleCarouselTabList
+    │   └── AppleCarouselTab
+    └── AppleCarouselPlayButton
+```
+
+## API 参考
+
+### AppleCarouselRoot
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="AppleCarouselRootProps"
+/>
+
+### AppleCarouselControls
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="AppleCarouselControlsProps"
+/>
+
+### useAppleCarouselItem
+
+读取封闭的 `AppleCarouselItem` 的状态。
+
+<AutoTypeTable
+  path="src/registry/components/apple-carousel/apple-carousel.tsx"
+  name="AppleCarouselItemState"
+/>
+
+<Callout>
+  启用 `loop` 后，项目内容也会以克隆形式呈现，因此 ids 会重复并产生效果
+  每个副本运行。在播放媒体、获取数据或跟踪之前检查 `isClone` 印象。
+</Callout>
+
+### 数据属性
+
+按状态设置内容样式，例如使用 `in-data-current:opacity-100`。
+
+| 属性           | 元素                                    | 出现时间           |
+| -------------- | --------------------------------------- | ------------------ |
+| `data-current` | `AppleCarouselItem`，`AppleCarouselTab` | 显示项目或选项卡。 |
+| `data-clone`   | `AppleCarouselItem`                     | 该物品是克隆品。   |
+| `data-index`   | `AppleCarouselItem`                     | 总是。             |
+| `data-playing` | `AppleCarouselRoot`                     | 自动播放正在运行。 |
+
+## 示例
+
+### 标题
+
+每张照片上都有标题和 `Button`。 `data-current` 淡化偷看卡上的字幕，`dark` 使两个主题中的文本保持浅色。
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="apple-carousel-caption-demo"
+  openInV0Url="https://www.spacedo.org/r/apple-carousel.json"
+/>
+
+## 无障碍
+
+- 箭头键、`Home` 和 `End` 在点之间移动。
+- 使用`prefers-reduced-motion`，自动播放会等待，直到按下“播放”按钮，并且卡片会跳跃而不是滑动。
+
+## 致谢
+
+- [苹果](https://developer.apple.com/)
+- 照片由 [Marina Lobato](https://unsplash.com/photos/boats-on-turquoise-ha-long-bay-kG7pOXbBfNs)、[diGital Sennin](https://unsplash.com/photos/green-trees-on-body-of-water-during-daytime-QttaHHgHz_w)、[Thai Tong](https://unsplash.com/photos/people-riding-boat-on-river-near-mountain-during-daytime-hUPK0QCg-y0)、[Tam Dang Ngoc](https://unsplash.com/photos/a-large-building-with-a-lot-of-windows-on-top-of-it-DHwKQ9sajcc)、[Jonathan Ouimet](https://unsplash.com/photos/aerial-view-photography-of-brown-pagoda-temple-during-daytime-JF4o7WErDn8)、[Tron Le](https://unsplash.com/photos/city-skyline-during-night-time-wUk2U5Wirxg) 和 [Ngô Thanh Tùng](https://unsplash.com/photos/lighted-bridge-B76nvP51iew) 于 [Unsplash](https://unsplash.com)
+
+## 参考
+
+- [WAI-ARIA 轮播图案](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
+- [CSS滚动捕捉](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap)
+- [Motion 动画](https://motion.dev/docs/animate)
+- [惰性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert)

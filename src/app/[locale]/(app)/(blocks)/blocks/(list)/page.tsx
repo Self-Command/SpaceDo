@@ -1,0 +1,103 @@
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import {
+  getMetadataCopy,
+  getPageMetadata,
+  localizedPath,
+} from "@/i18n/metadata"
+import { routing } from "@/i18n/routing"
+import { hasLocale } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import type { CollectionPage, WithContext } from "schema-dts"
+
+import { AD_PLACEMENTS } from "@/config/ads"
+import { getWebsiteJsonLdId } from "@/config/json-ld"
+import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { absoluteUrl } from "@/lib/utils"
+import { BlockList } from "@/features/blocks/components/block-list"
+import { getBlocks } from "@/features/blocks/data/blocks"
+
+export const dynamic = "force-static"
+export const revalidate = false
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/blocks">): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  return getPageMetadata(locale, "/blocks", "blocks")
+}
+
+function getCollectionPageJsonLd(
+  blocks: ReturnType<typeof getBlocks>,
+  copy: { description: string; title: string },
+  locale: "zh" | "en"
+): WithContext<CollectionPage> {
+  const pageUrl = localizedPath(locale, "/blocks")
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": absoluteUrl(pageUrl),
+    name: copy.title,
+    description: copy.description,
+    url: absoluteUrl(pageUrl),
+    inLanguage: locale === "zh" ? "zh-CN" : "en",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: blocks.length,
+      itemListElement: blocks.map((block, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(
+          localizedPath(
+            locale,
+            `/blocks/${block.categories?.[0]}/${block.name}`
+          )
+        ),
+      })),
+    },
+    isPartOf: { "@id": getWebsiteJsonLdId(locale) },
+  }
+}
+
+export default async function BlocksPage({
+  params,
+}: PageProps<"/[locale]/blocks">) {
+  const { locale: requestedLocale } = await params
+
+  if (!hasLocale(routing.locales, requestedLocale)) {
+    notFound()
+  }
+
+  const locale = requestedLocale
+  setRequestLocale(locale)
+  const blocks = getBlocks()
+  const nav = await getTranslations("nav")
+  const copy = getMetadataCopy(locale, "blocks")
+
+  return (
+    <>
+      <JsonLdScript data={getCollectionPageJsonLd(blocks, copy, locale)} />
+
+      <JsonLdScript
+        data={jsonLdBreadcrumbList([
+          {
+            name: nav("home"),
+            href: localizedPath(locale, "/"),
+          },
+          {
+            name: nav("blocks"),
+            href: localizedPath(locale, "/blocks"),
+          },
+        ])}
+      />
+
+      <BlockList
+        blocks={blocks}
+        locale={locale}
+        showAds={AD_PLACEMENTS.blocks}
+      />
+    </>
+  )
+}

@@ -1,0 +1,12 @@
+{
+  "tagline": "推荐语",
+  "heading": "受到顶尖创作者的信任。",
+  "description": "来自合作者、用户与同行的真实评价。",
+  "empty": {
+    "title": "推荐语尚未发布。",
+    "description": "收到真实推荐后，这里会公开展示。"
+  },
+  "quote": "推荐语",
+  "author": "作者",
+  "verified": "已验证"
+}

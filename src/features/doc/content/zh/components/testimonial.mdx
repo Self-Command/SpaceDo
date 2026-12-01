@@ -1,0 +1,129 @@
+---
+title: 感言
+description: 显示用户反馈，包括作者信息、头像和经过验证的徽章。
+image: /brand/placeholder.png
+createdAt: 2026-02-08
+updatedAt: 2026-03-28
+---
+
+<ComponentPreview
+  name="testimonial-demo"
+  openInV0Url="https://www.spacedo.org/r/testimonial.json"
+/>
+
+<DocDependencies name="testimonial" />
+
+## 使用场景
+
+- 带有用户反馈的爱心页面墙。
+- 登陆页面上的社交证明部分。
+- 用于字幕和卡片网格的构建块。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/testimonial
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="testimonial" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="testimonial" title="components/testimonial.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Testimonial,
+  TestimonialAuthor,
+  TestimonialAuthorInfo,
+  TestimonialAuthorName,
+  TestimonialAuthorTagline,
+  TestimonialAvatar,
+  TestimonialAvatarImg,
+  TestimonialAvatarRing,
+  TestimonialQuote,
+  TestimonialVerifiedBadge,
+} from "@/components/testimonial"
+```
+
+```tsx
+<Testimonial>
+  <TestimonialQuote />
+
+  <TestimonialAuthor>
+    <TestimonialAvatar>
+      <TestimonialAvatarImg />
+      <TestimonialAvatarRing />
+    </TestimonialAvatar>
+
+    <TestimonialAuthorName>
+      <TestimonialVerifiedBadge />
+    </TestimonialAuthorName>
+
+    <TestimonialAuthorTagline />
+  </TestimonialAuthor>
+</Testimonial>
+```
+
+## 成分
+
+使用以下组合构建 `Testimonial`
+
+```text
+Testimonial
+├── TestimonialQuote
+└── TestimonialAuthor
+    ├── TestimonialAvatar
+    │   ├── TestimonialAvatarImg
+    │   └── TestimonialAvatarRing
+    ├── TestimonialAuthorName
+    │   └── TestimonialVerifiedBadge
+    └── TestimonialAuthorTagline
+```
+
+## 示例
+
+- [感言-01块](https://www.spacedo.org)
+- [感言-02块](https://www.spacedo.org)
+- [推荐-聚光灯](https://www.spacedo.org/components/testimonial-spotlight)
+- [推荐-字幕](https://www.spacedo.org/components/testimonials-marquee)

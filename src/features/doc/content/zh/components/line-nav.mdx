@@ -1,0 +1,147 @@
+---
+title: 线路导航
+description: 带有线标记的垂直导航，可在悬停和活动状态下扩展。
+image: /brand/placeholder.png
+createdAt: 2026-06-26
+updatedAt: 2026-06-26
+---
+
+<ComponentPreview
+  name="line-nav-demo"
+  openInV0Url="https://www.spacedo.org/r/line-nav.json"
+/>
+
+<DocTestimonial
+  authorAvatar="/brand/avatar.png"
+  authorName="shadcn"
+  authorTagline="shadcn/ui 创作者"
+  url="https://x.com/shadcn/status/2070476237999325304"
+  quote="正需要这个。谢谢。"
+/>
+
+<DocDependencies name="line-nav" />
+
+## 功能
+
+- 活动项目的行标记展开，其标签变亮以标记当前页面。
+- 活动项目在安装时滚动到视图中，在长列表中保持可见。
+
+<Callout>
+  想要制作像线路导航这样的动画吗？我强烈推荐 [Emil
+  Kowalski](https://x.com/emilkowalski) 的 animations.dev
+  课程。[查看课程](https://animations.dev)
+</Callout>
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/line-nav
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="line-nav" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="line-nav" title="components/line-nav.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { LineNav } from "@/components/line-nav"
+```
+
+```tsx
+<LineNav
+  activeHref="/components/code-block-command"
+  items={[
+    { title: "Apple Hello Effect", href: "/components/apple-hello-effect" },
+    { title: "Code Block Command", href: "/components/code-block-command" },
+    { title: "Copy Button", href: "/components/copy-button" },
+  ]}
+/>
+```
+
+## API 参考
+
+### 线路导航
+
+<AutoTypeTable
+  path="src/registry/components/line-nav/line-nav.tsx"
+  name="LineNavProps"
+/>
+
+### 线导航项
+
+<AutoTypeTable
+  path="src/registry/components/line-nav/line-nav.tsx"
+  name="LineNavItem"
+/>
+
+## 示例
+
+### 客户端导航
+
+项目呈现为普通锚点以保持与框架无关。对于 Next.js（或 React 路由器）中的客户端导航，请编辑源并通过路由器链接呈现项目。
+
+```diff
++ import Link from "next/link"
+  import { motion } from "motion/react"
+
++ const MotionLink = motion.create(Link)
+
+- <motion.a
++ <MotionLink
+    ref={ref}
+    href={href}
+    initial={false}
+    animate={active ? "active" : "normal"}
+    whileHover="hover"
+    onClick={onClick}
+  >
+    {/* ... */}
+- </motion.a>
++ </MotionLink>
+```
+
+## 致谢
+
+- [吞噬详情](https://devouringdetails.com)
+- [滑雪者用户界面](https://skiper-ui.com)

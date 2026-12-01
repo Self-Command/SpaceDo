@@ -1,0 +1,178 @@
+---
+title: 代码块命令
+description: 使用包管理器切换器和复制按钮显示安装命令。
+image: /brand/placeholder.png
+createdAt: 2026-02-08
+updatedAt: 2026-04-06
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:[--code:var(--surface)]"
+  name="code-block-command-demo"
+  openInV0Url="https://www.spacedo.org/r/code-block-command.json"
+/>
+
+<DocDependencies name="code-block-command" />
+
+## 功能
+
+- 单击即可在 pnpm、yarn、npm 与 bun 之间切换。
+- 可选的 `prompt` 标签页会展示一段自然语言指令，方便 AI 智能体安装依赖包或组件。
+- 自动记住用户偏好的包管理器，供后续访问使用。
+- 立即复制命令，并通过流畅动画显示成功或失败状态。
+- `convertNpmCommand` 工具可将标准 npm 命令自动转换为所有包管理器对应的命令。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/code-block-command
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="code-block-command" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn class-variance-authority lucide-react motion jotai @base-ui/react
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [复制按钮](https://www.spacedo.org/components/copy-button)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource src="src/components/ui/tabs.tsx" title="components/tabs.tsx" />
+
+<ComponentSource
+  name="code-block-command"
+  title="components/code-block-command.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  CodeBlockCommand,
+  convertNpmCommand,
+} from "@/components/code-block-command"
+```
+
+```tsx
+<CodeBlockCommand
+  prompt="Add the button component to my project"
+  pnpm="pnpm dlx shadcn add button"
+  yarn="yarn dlx shadcn add button"
+  npm="npx shadcn add button"
+  bun="bunx --bun shadcn add button"
+/>
+```
+
+或者使用 `convertNpmCommand` 自动转换标准 npm 命令：
+
+```tsx
+<CodeBlockCommand
+  prompt="Add the button component to my project"
+  {...convertNpmCommand("npx shadcn add button")}
+/>
+```
+
+## API 参考
+
+### 代码块命令
+
+<AutoTypeTable
+  path="src/registry/components/code-block-command/code-block-command.tsx"
+  name="CodeBlockCommandProps"
+/>
+
+### 转换 npm 命令
+
+将标准 npm/npx 命令转换为所有包管理器对应的命令。转换结果可直接展开传入 `CodeBlockCommand` 的属性。
+
+<AutoTypeTable
+  path="src/registry/components/code-block-command/code-block-command.tsx"
+  name="ConvertNpmCommandResult"
+/>
+
+支持的命令模式：
+
+<div data-table-nowrap="">
+
+| npm命令             | pnpm                 | 纱线                 | bun                        |
+| ------------------- | -------------------- | -------------------- | -------------------------- |
+| `npm install`       | `pnpm add`           | `yarn add`           | `bun add`                  |
+| `npx create-<name>` | `pnpm create <name>` | `yarn create <name>` | `bunx --bun create-<name>` |
+| `npm create`        | `pnpm create`        | `yarn create`        | `bun create`               |
+| `npx`               | `pnpm dlx`           | `yarn dlx`           | `bunx --bun`               |
+| `npm run`           | `pnpm`               | `yarn`               | `bun`                      |
+
+</div>
+
+## 示例
+
+### 从 npm 转换
+
+使用 `convertNpmCommand`，无需为每个包管理器手动编写命令。
+
+<ComponentPreview
+  className="**:data-[slot=preview]:[--code:var(--surface)]"
+  name="code-block-command-convert"
+/>
+
+### 分析跟踪
+
+跟踪用户与 [PostHog](https://posthog.com)、[OpenPanel](https://openpanel.dev) 或 [Google Analytics](https://analytics.google.com) 等分析服务之间的交互。
+
+```tsx {3,12}
+<CodeBlockCommand
+  {...convertNpmCommand("npx shadcn add button")}
+  onCopySuccess={({ packageManager, command }) => {
+    trackEvent({
+      name: "command_copied",
+      properties: {
+        packageManager,
+        command,
+      },
+    })
+  }}
+  onCopyError={(error) => {
+    trackEvent({
+      name: "command_copy_failed",
+      properties: { error: error.message },
+    })
+  }}
+/>
+```

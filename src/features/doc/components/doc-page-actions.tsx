@@ -6,6 +6,7 @@ import { useMemo, useRef, useState } from "react"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 import { ChevronDownIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import type { CopyState } from "@/hooks/use-copy-to-clipboard"
 import { Button } from "@/components/ui/button"
@@ -31,6 +32,7 @@ import { CopyStateIcon } from "@/registry/components/copy-button"
 const cache = new Map<string, string>()
 
 export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
+  const t = useTranslations("common")
   const [state, setState] = useState<CopyState>("idle")
   const [isCopying, setIsCopying] = useState(false)
   const operationRef = useRef(false)
@@ -91,7 +93,7 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
         doneIcon={<IconCheck />}
         errorIcon={<IconX />}
       />
-      <span className="max-[28rem]:hidden">Copy page</span>
+      <span className="max-[28rem]:hidden">{t("copyPage")}</span>
     </Button>
   )
 }
@@ -114,6 +116,8 @@ export function ViewOptions({
   markdownUrl: string
   isComponent?: boolean
 }) {
+  const t = useTranslations("common")
+
   const items = useMemo(() => {
     const fullMarkdownUrl =
       typeof window !== "undefined"
@@ -124,18 +128,18 @@ export function ViewOptions({
 
     const _items = [
       {
-        title: "View as Markdown",
+        title: t("viewAsMarkdown"),
         href: fullMarkdownUrl,
         icon: MarkdownIcon,
       },
       {
-        title: "Open in GitHub",
+        title: t("openInGitHub"),
         // Source files remain .mdx even though the public URL uses .md
         href: `https://github.com/Self-Command/SpaceDo/blob/main/src/features/doc/content/${markdownUrl.replace(/^\//, "").replace(/\.md$/, ".mdx")}`,
         icon: GitHubIcon,
       },
       {
-        title: "Open in ChatGPT",
+        title: t("openInChatGPT"),
         href: `https://chatgpt.com/?${new URLSearchParams({
           hints: "search",
           q,
@@ -143,28 +147,28 @@ export function ViewOptions({
         icon: OpenAIIcon,
       },
       {
-        title: "Open in Claude",
+        title: t("openInClaude"),
         href: `https://claude.ai/new?${new URLSearchParams({
           q,
         })}`,
         icon: ClaudeIcon,
       },
       {
-        title: "Open in Cursor",
+        title: t("openInCursor"),
         href: `https://cursor.com/link/prompt?${new URLSearchParams({
           text: q,
         })}`,
         icon: CursorIcon,
       },
       {
-        title: "Open in Grok",
+        title: t("openInGrok"),
         href: `https://grok.com/?${new URLSearchParams({
           q,
         })}`,
         icon: GrokIcon,
       },
       {
-        title: "Open in Scira AI",
+        title: t("openInScira"),
         href: `https://scira.ai/?${new URLSearchParams({
           q,
         })}`,
@@ -174,7 +178,7 @@ export function ViewOptions({
 
     if (isComponent) {
       _items.splice(2, 0, {
-        title: "Open in v0",
+        title: t("openInV0"),
         href: `https://v0.app/?${new URLSearchParams({
           q,
         })}`,
@@ -183,7 +187,7 @@ export function ViewOptions({
     }
 
     return _items
-  }, [markdownUrl, isComponent])
+  }, [markdownUrl, isComponent, t])
 
   return (
     <DropdownMenu>
@@ -193,7 +197,7 @@ export function ViewOptions({
             className="size-7 border-none active:scale-none"
             variant="secondary"
             size="icon-sm"
-            aria-label="View Options"
+            aria-label={t("viewOptions")}
           />
         }
       >

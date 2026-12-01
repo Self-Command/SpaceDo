@@ -1,6 +1,7 @@
 "use client"
 
 import type { ComponentProps, ReactNode } from "react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 import {
@@ -60,6 +61,8 @@ export function TypeTable({
   className,
   ...props
 }: ComponentProps<"div"> & { type: Record<string, TypeNode> }) {
+  const t = useTranslations("common")
+
   return (
     <div
       id={id}
@@ -70,8 +73,8 @@ export function TypeTable({
       {...props}
     >
       <div className="not-prose flex items-center px-3 py-2 font-medium text-muted-foreground">
-        <p className="w-1/4">Prop</p>
-        <p className="@max-xl:hidden">Type</p>
+        <p className="w-1/4">{t("prop")}</p>
+        <p className="@max-xl:hidden">{t("type")}</p>
       </div>
 
       {Object.entries(type).map(([key, value]) => (
@@ -101,6 +104,7 @@ function Item({
   name: string
   item: TypeNode
 }) {
+  const t = useTranslations("common")
   const id = parentId ? `${parentId}-${name}` : undefined
 
   return (
@@ -144,21 +148,27 @@ function Item({
 
           {typeDescription != null && (
             <>
-              <p className="not-prose pr-3 text-muted-foreground">Type</p>
+              <p className="not-prose pr-3 text-muted-foreground">
+                {t("type")}
+              </p>
               <p className="not-prose my-auto">{typeDescription}</p>
             </>
           )}
 
           {defaultValue != null && (
             <>
-              <p className="not-prose pr-3 text-muted-foreground">Default</p>
+              <p className="not-prose pr-3 text-muted-foreground">
+                {t("default")}
+              </p>
               <p className="not-prose my-auto">{defaultValue}</p>
             </>
           )}
 
           {parameters.length > 0 && (
             <>
-              <p className="not-prose pr-3 text-muted-foreground">Parameters</p>
+              <p className="not-prose pr-3 text-muted-foreground">
+                {t("parameters")}
+              </p>
               <div className="grid gap-3">
                 {parameters.map((param) => (
                   <div key={param.name} className="flex flex-col gap-1.5">
@@ -179,14 +189,18 @@ function Item({
 
           {example != null && (
             <>
-              <p className="not-prose pr-3 text-muted-foreground">Example</p>
+              <p className="not-prose pr-3 text-muted-foreground">
+                {t("example")}
+              </p>
               <CustomProse className="overflow-hidden">{example}</CustomProse>
             </>
           )}
 
           {returns != null && (
             <>
-              <p className="not-prose pr-3 text-muted-foreground">Returns</p>
+              <p className="not-prose pr-3 text-muted-foreground">
+                {t("returns")}
+              </p>
               <CustomProse className="my-auto">{returns}</CustomProse>
             </>
           )}

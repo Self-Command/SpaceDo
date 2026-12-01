@@ -1,0 +1,51 @@
+{
+  "about": "About",
+  "overview": "Overview",
+  "socialLinks": "Social links",
+  "githubContributions": "GitHub contributions",
+  "greeting": {
+    "hello": "Hello",
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening"
+  },
+  "contributions": {
+    "aria": "GitHub Contributions Graph",
+    "calendar": "GitHub Contributions",
+    "day": "Contributions: {count} on {date}",
+    "summary": "{count} contributions, {start} – {end}. Source:",
+    "source": "GitHub"
+  },
+  "legend": {
+    "less": "Less",
+    "more": "More"
+  },
+  "numbers": {
+    "title": "Growing with the community",
+    "githubStars": "GitHub stars",
+    "xFollowers": "X followers",
+    "npmDownloads": "npm downloads",
+    "pageViews": "Page views"
+  },
+  "handwritten": {
+    "followMe": "follow me",
+    "proudlySupportedBy": "Proudly supported by",
+    "bigThanks": "big thanks",
+    "trustedBy": "Trusted by top builders on 𝕏",
+    "madeMyDay": "made my day,",
+    "keepsMeGoing": "keeps me going"
+  },
+  "blog": {
+    "allPosts": "All posts"
+  },
+  "components": {
+    "freeToCopy": "free to copy",
+    "yoursToKeep": "yours to keep",
+    "allComponents": "All components"
+  },
+  "sponsors": {
+    "title": "Backed by the community",
+    "description": "Grateful to the sponsors who make this open-source work possible.",
+    "proudlySupportedBy": "Proudly supported by"
+  }
+}

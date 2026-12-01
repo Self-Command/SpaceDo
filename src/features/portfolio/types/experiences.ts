@@ -19,6 +19,8 @@ export type ExperiencePosition = {
   skills?: string[]
   /** Whether the position is expanded by default in the UI. */
   isExpanded?: boolean
+  /** Whether the current position may appear in the home overview. */
+  showInOverview?: boolean
 }
 
 export type Experience = {

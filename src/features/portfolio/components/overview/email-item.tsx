@@ -5,6 +5,7 @@ import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodeEmail } from "@/utils/string"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { MailIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -25,6 +26,7 @@ type EmailItemProps = {
 }
 
 export function EmailItem({ emailB64 }: EmailItemProps) {
+  const t = useTranslations("common")
   const id = useId()
   const isClient = useIsClient()
   const emailDecoded = decodeEmail(emailB64)
@@ -40,7 +42,7 @@ export function EmailItem({ emailB64 }: EmailItemProps) {
       },
     })
     success()
-    toast.add({ type: "success", title: "Email copied" })
+    toast.add({ type: "success", title: t("emailCopied") })
   })
 
   return (

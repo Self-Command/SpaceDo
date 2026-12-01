@@ -7,6 +7,7 @@ import {
   CrownIcon,
   PaperclipIcon,
 } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import {
   CollapsibleContent,
@@ -40,12 +41,12 @@ import type {
   RecognitionKind,
 } from "@/features/portfolio/types/recognition"
 
-const KIND_LABELS: Record<RecognitionKind, string> = {
-  award: "Award",
-  certificate: "Certificate",
-  trademark: "Trademark",
-  copyright: "Copyright",
-}
+const KIND_KEYS = {
+  award: "labels.award",
+  certificate: "labels.certificate",
+  trademark: "labels.trademark",
+  copyright: "labels.copyright",
+} as const
 
 // A closed map, so the bundle only keeps icons that can appear.
 const ISSUER_ICONS: Record<string, React.ReactNode> = {
@@ -60,7 +61,7 @@ const ISSUER_ICONS: Record<string, React.ReactNode> = {
   vercel: <VercelIcon />,
 }
 
-export function RecognitionItem({ entry }: { entry: RecognitionEntry }) {
+export async function RecognitionItem({ entry }: { entry: RecognitionEntry }) {
   return entry.kind === "award" ? (
     <AwardRow entry={entry} />
   ) : (
@@ -68,7 +69,8 @@ export function RecognitionItem({ entry }: { entry: RecognitionEntry }) {
   )
 }
 
-function AwardRow({ entry }: { entry: AwardRecognition }) {
+async function AwardRow({ entry }: { entry: AwardRecognition }) {
+  const t = await getTranslations("portfolio")
   const { award, date } = entry
   const canExpand = !!award.description
 
@@ -98,18 +100,18 @@ function AwardRow({ entry }: { entry: AwardRecognition }) {
               <MetaSeparator />
 
               <div>
-                <dt className="sr-only">Prize</dt>
+                <dt className="sr-only">{t("labels.prize")}</dt>
                 <dd>{award.prize}</dd>
               </div>
 
               <MetaSeparator />
 
-              <DateTerm label="Awarded in" date={date} />
+              <DateTerm label={t("labels.awardedIn")} date={date} />
 
               <MetaSeparator />
 
               <div>
-                <dt className="sr-only">Received in Grade</dt>
+                <dt className="sr-only">{t("labels.receivedInGrade")}</dt>
                 <dd>{award.grade}</dd>
               </div>
             </dl>
@@ -124,14 +126,14 @@ function AwardRow({ entry }: { entry: AwardRecognition }) {
                     href={award.referenceLink}
                     target="_blank"
                     rel="noopener"
-                    aria-label="Open reference attachment"
+                    aria-label={t("labels.openReferenceAttachment")}
                   >
                     <PaperclipIcon />
                   </a>
                 }
               />
               <TooltipContent>
-                <p>Open reference attachment</p>
+                <p>{t("labels.openReferenceAttachment")}</p>
               </TooltipContent>
             </Tooltip>
           )}
@@ -155,7 +157,8 @@ function AwardRow({ entry }: { entry: AwardRecognition }) {
   )
 }
 
-function CredentialRow({ entry }: { entry: CredentialRecognition }) {
+async function CredentialRow({ entry }: { entry: CredentialRecognition }) {
+  const t = await getTranslations("portfolio")
   const { kind, credential, date } = entry
 
   return (
@@ -180,7 +183,7 @@ function CredentialRow({ entry }: { entry: CredentialRecognition }) {
           <MetaSeparator />
 
           <div>
-            <dt className="sr-only">Issued by</dt>
+            <dt className="sr-only">{t("labels.issuedBy")}</dt>
             <dd>
               <span aria-hidden>@</span>
               <span className="ml-0.5">{credential.issuer}</span>
@@ -189,7 +192,7 @@ function CredentialRow({ entry }: { entry: CredentialRecognition }) {
 
           <MetaSeparator />
 
-          <DateTerm label="Issued on" date={date} />
+          <DateTerm label={t("labels.issuedOn")} date={date} />
         </dl>
       </div>
 
@@ -198,11 +201,13 @@ function CredentialRow({ entry }: { entry: CredentialRecognition }) {
   )
 }
 
-function KindTerm({ kind }: { kind: RecognitionKind }) {
+async function KindTerm({ kind }: { kind: RecognitionKind }) {
+  const t = await getTranslations("portfolio")
+
   return (
     <div>
-      <dt className="sr-only">Type</dt>
-      <dd>{KIND_LABELS[kind]}</dd>
+      <dt className="sr-only">{t("labels.type")}</dt>
+      <dd>{t(KIND_KEYS[kind])}</dd>
     </div>
   )
 }

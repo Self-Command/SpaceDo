@@ -1,4 +1,5 @@
 import { remarkHeading } from "fumadocs-core/mdx-plugins/remark-heading"
+import { getTranslations } from "next-intl/server"
 import type { MDXRemoteProps } from "next-mdx-remote/rsc"
 import { MDXRemote } from "next-mdx-remote/rsc"
 import rehypeExternalLinks from "rehype-external-links"
@@ -47,6 +48,19 @@ import { FramedImage, IframeEmbed, YouTubeEmbed } from "./embed"
 import { Heading } from "./heading"
 import { mdxCodeBlockComponents } from "./mdx-code-block"
 
+async function TabsListInstallType() {
+  const t = await getTranslations("common")
+
+  return (
+    <TabsList>
+      <TabsTrigger value="cli">{t("command")}</TabsTrigger>
+      <TabsTrigger value="prompt">{t("prompt")}</TabsTrigger>
+      <TabsTrigger value="manual">{t("manual")}</TabsTrigger>
+      <TabsIndicator />
+    </TabsList>
+  )
+}
+
 const components: MDXRemoteProps["components"] = {
   h1: (props: React.ComponentProps<"h1">) => <Heading as="h1" {...props} />,
   h2: (props: React.ComponentProps<"h2">) => <Heading as="h2" {...props} />,
@@ -87,14 +101,7 @@ const components: MDXRemoteProps["components"] = {
   TabsIndicator,
   TabsTrigger,
   TabsContent,
-  TabsListInstallType: () => (
-    <TabsList>
-      <TabsTrigger value="cli">Command</TabsTrigger>
-      <TabsTrigger value="prompt">Prompt</TabsTrigger>
-      <TabsTrigger value="manual">Manual</TabsTrigger>
-      <TabsIndicator />
-    </TabsList>
-  ),
+  TabsListInstallType,
   YouTubeEmbed,
   IframeEmbed,
   FramedImage,
@@ -119,5 +126,9 @@ const options: MDXRemoteProps["options"] = {
 }
 
 export function MDX({ code }: { code: string }) {
+  return <MDXRemote source={code} components={components} options={options} />
+}
+
+export async function compileMarkdown(code: string) {
   return <MDXRemote source={code} components={components} options={options} />
 }

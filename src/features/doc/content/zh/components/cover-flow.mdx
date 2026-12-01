@@ -1,0 +1,154 @@
+---
+title: 封面流程
+description: 当您滚动时，一排封面会变成 3D，灵感来自 iOS 6 上的 Cover Flow。
+image: /brand/placeholder.png
+new: true
+createdAt: 2026-11-25
+updatedAt: 2026-11-25
+---
+
+<ComponentPreview name="cover-flow-demo" />
+
+<DocDependencies name="cover-flow" />
+
+## 功能
+
+- 用鼠标拖动；轻弹滑行并落在封面上。
+- 当每个封面经过中心时，该值会发生变化，因此滚动时标题会保持不变。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/cover-flow
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="cover-flow" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>添加Tailwind CSS实用程序和动画</Step>
+
+<ComponentSource src="src/styles/cover-flow.css" title="globals.css" />
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="cover-flow" title="components/cover-flow.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  CoverFlow,
+  CoverFlowCover,
+  CoverFlowItem,
+  CoverFlowReflection,
+} from "@/components/cover-flow"
+```
+
+```tsx
+<CoverFlow aria-label="相册">
+  <CoverFlowItem value="album">
+    <CoverFlowCover>
+      <img src="/album.jpg" alt="Album" />
+      <CoverFlowReflection>
+        <img src="/album.jpg" alt="" />
+      </CoverFlowReflection>
+    </CoverFlowCover>
+  </CoverFlowItem>
+</CoverFlow>
+```
+
+`CoverFlowReflection` 是可选的，需要与封面内容相同。
+
+## 成分
+
+使用以下组合构建 `CoverFlow`
+
+```text
+CoverFlow
+└── CoverFlowItem
+    └── CoverFlowCover
+        └── CoverFlowReflection
+```
+
+## API 参考
+
+### 封面流
+
+<AutoTypeTable path="src/features/doc/content/props.ts" name="CoverFlowProps" />
+
+### 覆盖流项
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="CoverFlowItemProps"
+/>
+
+### CSS 变量
+
+将它们设置为 `CoverFlow`，例如 `className="[--cover-flow-size:--spacing(56)]"`。
+
+| 变量                 | 默认            | 描述                         |
+| -------------------- | --------------- | ---------------------------- |
+| `--cover-flow-size`  | `--spacing(48)` | 盖子的宽度和高度。           |
+| `--cover-flow-angle` | `70deg`         | 侧盖转动多远。               |
+| `--cover-flow-first` | `size * 0.64`   | 中心和下一个盖子之间的间隙。 |
+| `--cover-flow-step`  | `size * 0.26`   | 堆叠侧盖之间的间隙。         |
+| `--cover-flow-depth` | `size * -0.75`  | 侧盖后退多远。               |
+
+### 数据属性
+
+| 属性            | 元素                              | 出现时间       |
+| --------------- | --------------------------------- | -------------- |
+| `data-selected` | `CoverFlowItem`，`CoverFlowCover` | 封面位于中心。 |
+
+## 无障碍
+
+- 该行是一个列表框，居中覆盖其选定的选项。使用 `aria-label` 命名该行，并使用其图像的 `alt` 命名每个封面。
+- `ArrowLeft` 和 `ArrowRight` 逐步穿过封面，`Home` 和 `End` 跳到末尾。
+- 使用`prefers-reduced-motion`，点击和按键会跳到封面而不是滑动。
+
+## 致谢
+
+- [苹果](https://en.wikipedia.org/wiki/Cover_Flow)
+- 照片由 [Marina Lobato](https://unsplash.com/photos/boats-on-turquoise-ha-long-bay-kG7pOXbBfNs)、[diGital Sennin](https://unsplash.com/photos/green-trees-on-body-of-water-during-daytime-QttaHHgHz_w)、[Thai Tong](https://unsplash.com/photos/people-riding-boat-on-river-near-mountain-during-daytime-hUPK0QCg-y0)、[Tam Dang Ngoc](https://unsplash.com/photos/a-large-building-with-a-lot-of-windows-on-top-of-it-DHwKQ9sajcc)、[Jonathan Ouimet](https://unsplash.com/photos/aerial-view-photography-of-brown-pagoda-temple-during-daytime-JF4o7WErDn8)、[Tron Le](https://unsplash.com/photos/city-skyline-during-night-time-wUk2U5Wirxg) 和 [Ngô Thanh Tùng](https://unsplash.com/photos/lighted-bridge-B76nvP51iew) 于 [Unsplash](https://unsplash.com)
+
+## 参考
+
+- [滚动驱动的动画](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) — 查看绘制封面的时间轴

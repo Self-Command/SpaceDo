@@ -1,0 +1,28 @@
+[Unit]
+Description=SpaceDo Next.js application
+Documentation=https://github.com/Self-Command/SpaceDo
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=spacedo
+Group=spacedo
+WorkingDirectory=/var/www/spacedo/current
+EnvironmentFile=/etc/spacedo/spacedo.env
+Environment=NODE_ENV=production
+Environment=PORT=3400
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node /var/www/spacedo/current/server.js
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=20
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/www/spacedo/shared/uploads
+
+[Install]
+WantedBy=multi-user.target

@@ -1,3 +1,4 @@
+import { messages } from "@/i18n/messages"
 import { escapeXml, toISODateSafe } from "@/utils/string"
 
 import { blockCategories } from "@/config/registry"
@@ -14,6 +15,7 @@ type BlockItem = {
 }
 
 export async function GET() {
+  const copy = messages.zh.blocks
   const { Index } = await import("@/registry/__index__")
 
   const blocks: BlockItem[] = []
@@ -39,10 +41,12 @@ export async function GET() {
     .map((block) => {
       const pubDate = toISODateSafe(block.createdAt)
       if (!pubDate) return null
+      const itemCopy = copy.items[block.name as keyof typeof copy.items]
+
       return `<item>
-          <title>${escapeXml(block.name)}</title>
+          <title>${escapeXml(itemCopy?.title ?? block.name)}</title>
           <link>${SITE_INFO.url}/blocks/${block.category}/${block.name}</link>
-          <description>${escapeXml(block.description || "")}</description>
+          <description>${escapeXml(itemCopy?.description ?? block.description ?? "")}</description>
           <pubDate>${pubDate}</pubDate>
         </item>`
     })
@@ -52,9 +56,10 @@ export async function GET() {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-      <title>Blocks | ${SITE_INFO.name}</title>
+      <title>${escapeXml(copy.page.title)} | ${SITE_INFO.name}</title>
       <link>${SITE_INFO.url}/blocks</link>
-      <description>Beautifully designed, production-ready.</description>
+      <language>zh-CN</language>
+      <description>${escapeXml(copy.page.description)}</description>
       ${blocksXml}
     </channel>
   </rss>`

@@ -1,0 +1,110 @@
+---
+title: 碳广告
+description: 在 Next.js 应用中显示 Carbon 广告单元，其样式与您的 shadcn/ui 主题相匹配。
+image: /brand/placeholder.png
+ads: false
+createdAt: 2026-09-05
+updatedAt: 2026-09-05
+---
+
+<ComponentPreview name="carbon-ads-demo" />
+
+<DocDependencies name="carbon-ads" />
+
+## 功能
+
+- 刷新客户端导航上的广告。
+- 在浅色和深色模式下匹配您的 shadcn/ui 主题。
+- 加载时保持插槽高度，并在广告拦截器停止脚本时隐藏它。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/carbon-ads
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="carbon-ads" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将广告主题样式添加到您的全局 CSS</Step>
+
+```css title="globals.css"
+#carbonads #carbon-responsive {
+  --carbon-padding: calc(var(--spacing) * 3);
+  --carbon-bg-primary: color-mix(in oklab, var(--muted) 50%, var(--background));
+  --carbon-bg-secondary: var(--border);
+  --carbon-text-color: var(--foreground);
+  @apply gap-2 font-sans;
+}
+
+#carbonads #carbon-responsive .carbon-poweredby {
+  @apply text-xs text-muted-foreground/80 opacity-100;
+}
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="carbon-ads" title="components/carbon-ads.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { CarbonAds } from "@/components/carbon-ads"
+```
+
+```tsx
+<CarbonAds serve="XXXXXXXX" placement="yoursitecom" />
+```
+
+从 Carbon 仪表板（区域 > 获取广告标签）中的广告代码中获取 `serve` 和 `placement`。 Carbon 每页投放一个广告，因此每条路线呈现一个 `CarbonAds`。
+
+## API 参考
+
+### 碳广告
+
+<AutoTypeTable
+  path="src/registry/components/carbon-ads/carbon-ads.tsx"
+  name="CarbonAdsProps"
+/>
+
+## 参考
+
+- [碳广告](https://www.carbonads.net)
+- [使用路径名](https://nextjs.org/docs/app/api-reference/functions/use-pathname)

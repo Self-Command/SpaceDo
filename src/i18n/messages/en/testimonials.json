@@ -1,0 +1,12 @@
+{
+  "tagline": "Testimonials",
+  "heading": "Trusted by top builders on 𝕏.",
+  "description": "Words from collaborators, users, and peers.",
+  "empty": {
+    "title": "No testimonials published yet.",
+    "description": "Real recommendations will appear here once they arrive."
+  },
+  "quote": "Quote",
+  "author": "Author",
+  "verified": "Verified"
+}

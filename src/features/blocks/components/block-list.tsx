@@ -1,7 +1,10 @@
+import { getTranslations } from "next-intl/server"
+
 import { CARBON_ADS } from "@/config/ads"
 import { cn } from "@/lib/utils"
 import { CarbonAds } from "@/components/carbon-ads"
 import type { Block } from "@/features/blocks/data/blocks"
+import { getBlockCopy } from "@/features/blocks/lib/block-copy"
 
 import { BlockItem } from "./block-item"
 
@@ -13,20 +16,32 @@ const itemClassName = cn(
   "lg:nth-[3n+1]:screen-line-top lg:nth-[3n+1]:screen-line-bottom"
 )
 
-export function BlockList({
+export async function BlockList({
   blocks,
+  locale,
   showAds = false,
 }: {
   blocks: Block[]
+  locale: "zh" | "en"
   showAds?: boolean
 }) {
+  const t = await getTranslations({ locale, namespace: "blocks" })
   const showAd = showAds && CARBON_ADS && blocks.length > 0
 
-  const renderBlock = (block: Block) => (
-    <li key={block.name} className={itemClassName}>
-      <BlockItem block={block} />
-    </li>
-  )
+  const renderBlock = (block: Block) => {
+    const item = getBlockCopy(t, block.name)
+
+    return (
+      <li key={block.name} className={itemClassName}>
+        <BlockItem
+          block={block}
+          locale={locale}
+          title={item?.title ?? block.title}
+          description={item?.description ?? block.description}
+        />
+      </li>
+    )
+  }
 
   return (
     <div className="relative -mx-px py-4">
@@ -54,7 +69,7 @@ export function BlockList({
 
         {blocks.length === 0 && (
           <li className="screen-line-top screen-line-bottom p-4">
-            <p className="font-mono text-sm">No blocks found.</p>
+            <p className="font-mono text-sm">{t("empty")}</p>
           </li>
         )}
       </ul>

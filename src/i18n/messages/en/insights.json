@@ -1,0 +1,33 @@
+{
+  "tagline": "Insights",
+  "heading": "Built in public, measured in public.",
+  "description": "Visitors, page views, and engagement over the last 30 days.",
+  "period": "Period (30 days)",
+  "source": "Source",
+  "metrics": {
+    "uniqueVisitors": "Unique visitors",
+    "pageViews": "Page views",
+    "pagesPerSession": "Pages per session",
+    "sessionDuration": "Session duration"
+  },
+  "duration": {
+    "hours": "{hours}h",
+    "minutes": "{minutes}m",
+    "seconds": "{seconds}s",
+    "zero": "0s"
+  },
+  "empty": {
+    "title": "No insights available.",
+    "description": "Real traffic data will appear here once analytics is connected."
+  },
+  "chart": {
+    "title": "Page views",
+    "rowLabel": "Page views"
+  },
+  "topPages": {
+    "title": "Top pages",
+    "path": "Path",
+    "views": "Views",
+    "viewsSr": "views"
+  }
+}

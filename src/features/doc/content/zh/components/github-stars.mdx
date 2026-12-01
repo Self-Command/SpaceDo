@@ -1,0 +1,88 @@
+---
+title: GitHub 星星
+description: 显示 GitHub 回购星计数以及格式化数字和完整计数工具提示。
+image: /brand/placeholder.png
+createdAt: 2025-11-16
+updatedAt: 2026-03-28
+---
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:min-h-40"
+  name="github-stars-demo"
+  openInV0Url="https://www.spacedo.org/r/github-stars.json"
+/>
+
+<DocDependencies name="github-stars" />
+
+## 功能
+
+- 显示指定GitHub存储库的星数。
+- 使用 GitHub 图标进行光学对准以获得更好的视觉平衡。
+- 设置大数字的格式以提高可读性（例如，1.2k 表示 1200）。
+- 包括一个工具提示，显示悬停时的完整星星数。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/github-stars
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="github-stars" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装所需的shadcn/ui组件</Step>
+
+- [Button](https://ui.shadcn.com/docs/components/base/button)
+- [工具提示](https://ui.shadcn.com/docs/components/base/tooltip)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="github-stars" title="components/github-stars.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { GithubStars } from "@/components/github-stars"
+```
+
+```tsx
+<GithubStars repo="yourname/your-repo" stargazersCount={1200} />
+```
+
+## API 参考
+
+### GitHub星星
+
+<AutoTypeTable
+  path="src/registry/components/github-stars/github-stars.tsx"
+  name="GitHubStarsProps"
+/>
+
+## 示例
+
+### 使用服务器组件获取 GitHub 星星
+
+<ComponentSource src="src/components/nav-item-github.tsx" collapsible="false" />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { XIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
@@ -21,6 +22,7 @@ function readDismissed() {
 }
 
 export function FloatingCarbonAds() {
+  const t = useTranslations("common")
   const isDesktop = useMediaQuery("(min-width: 1280px)")
   const scrolled = useIsScrolled()
   const [dismissed, setDismissed] = useState(readDismissed)
@@ -102,7 +104,7 @@ export function FloatingCarbonAds() {
             className="size-7 translate-x-2 rounded-lg border-none text-muted-foreground"
             variant="ghost"
             size="icon-sm"
-            aria-label="Close ad"
+            aria-label={t("closeAd")}
             onClick={() => close(shownAt)}
           >
             <XIcon />

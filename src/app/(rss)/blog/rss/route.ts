@@ -1,13 +1,15 @@
+import { messages } from "@/i18n/messages"
 import { escapeXml, toISODateSafe } from "@/utils/string"
 
 import { SITE_INFO } from "@/config/site"
-import { getBlogPosts } from "@/features/doc/data/documents"
+import { getPublicBlogPosts } from "@/features/content/public-content"
 
-export const revalidate = false
-export const dynamic = "force-static"
+export const revalidate = 300
+export const dynamic = "force-dynamic"
 
-export function GET() {
-  const itemsXml = getBlogPosts()
+export async function GET() {
+  const copy = messages.zh.metadata.blog
+  const itemsXml = (await getPublicBlogPosts("zh"))
     .map((doc) => {
       const pubDate = toISODateSafe(doc.metadata.createdAt)
       if (!pubDate) return null
@@ -24,9 +26,10 @@ export function GET() {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-      <title>Blog | ${SITE_INFO.name}</title>
+      <title>${escapeXml(copy.title)} | ${SITE_INFO.name}</title>
       <link>${SITE_INFO.url}/blog</link>
-      <description>Stories, milestones, and things I learn along the way.</description>
+      <language>zh-CN</language>
+      <description>${escapeXml(copy.description)}</description>
       ${itemsXml}
     </channel>
   </rss>`

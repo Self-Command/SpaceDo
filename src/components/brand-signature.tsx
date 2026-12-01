@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 
 import { penScratchSound } from "@/lib/soundcn/pen-scratch"
 import { cn } from "@/lib/utils"
@@ -25,6 +26,7 @@ export function BrandSignature({
   hold?: number
   text?: string
 }) {
+  const t = useTranslations("common")
   const ref = useRef<HTMLSpanElement>(null)
   const [run, setRun] = useState(0)
   const { progress } = useDrawProgress(ref, { run, loop, hold })
@@ -40,7 +42,7 @@ export function BrandSignature({
       ref={ref}
       role={interactive ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={interactive ? "Sign again" : undefined}
+      aria-label={interactive ? t("signAgain") : undefined}
       onClick={interactive ? handleSignAgain : undefined}
       onKeyDown={
         interactive

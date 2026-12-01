@@ -1,0 +1,73 @@
+---
+title: 主题切换器
+description: 在 Next.js 应用程序中在系统、浅色和深色主题之间切换。
+image: /brand/placeholder.png
+createdAt: 2025-04-11
+updatedAt: 2026-02-12
+---
+
+<ComponentPreview
+  name="theme-switcher-demo"
+  openInV0Url="https://www.spacedo.org/r/theme-switcher.json"
+/>
+
+<DocDependencies name="theme-switcher" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/theme-switcher
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="theme-switcher" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install next-themes lucide-react motion
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="theme-switcher" title="components/theme-switcher.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { ThemeSwitcher } from "@/components/theme-switcher"
+```
+
+```tsx
+<ThemeSwitcher />
+```
+
+## 参考
+
+- [注册表](https://ui.shadcn.com/docs/registry)
+- [夜间模式 Next.js](https://ui.shadcn.com/docs/dark-mode/next)
+- [下一个主题](https://github.com/pacocoursey/next-themes)
+- [Motion 组件](https://motion.dev/docs/react-motion-component)

@@ -1,0 +1,107 @@
+---
+title: 徽标轮播
+description: 以交错的波浪形式逐列循环浏览徽标。
+image: /brand/placeholder.png
+createdAt: 2026-06-25
+updatedAt: 2026-08-06
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="logos-carousel-demo"
+/>
+
+<DocDependencies name="logos-carousel" />
+
+## 使用场景
+
+- 主页上的赞助商部分。
+- 登陆页面上的社会证明行。
+- 作品集或案例研究中的客户徽标。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/logos-carousel
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="logos-carousel" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="logos-carousel" title="components/logos-carousel.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { LogosCarousel } from "@/components/logos-carousel"
+```
+
+```tsx
+<LogosCarousel>
+  <Logo />
+  <Logo />
+  <Logo />
+</LogosCarousel>
+```
+
+## 无障碍
+
+### 减少运动
+
+当 `prefers-reduced-motion` 启用时，幻灯片和模糊过渡将替换为纯不透明交叉淡入淡出。徽标仍然循环，因此不会丢失徽标。
+
+### 自动更新内容
+
+轮播无限循环，仅在页面隐藏或轮播离开屏幕时暂停。 WCAG 2.2.2 暂停、停止、隐藏要求提供一种方法来暂停、停止或隐藏与其他内容一起运行的自动更新内容。要么添加暂停控件，要么保持轮播装饰性，并确保可以在页面上的静态位置访问相同的徽标。
+
+## API 参考
+
+### 徽标轮播
+
+<AutoTypeTable
+  path="src/registry/components/logos-carousel/logos-carousel.tsx"
+  name="LogosCarouselProps"
+/>
+
+## 致谢
+
+- [吞噬详情](https://devouringdetails.com)

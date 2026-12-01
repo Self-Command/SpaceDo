@@ -2,6 +2,7 @@
 
 import { useEffect } from "react"
 import { XIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -16,6 +17,7 @@ import { SearchIcon } from "@/components/icons"
 import { useSearchQuery } from "../hooks/use-search-query"
 
 export function PostSearchInput() {
+  const t = useTranslations("blog")
   const { query, setQuery } = useSearchQuery()
 
   useHotkeys("esc", () => setQuery(null), { enableOnFormTags: true })
@@ -39,7 +41,7 @@ export function PostSearchInput() {
   return (
     <InputGroup className="rounded-none border-foreground bg-background text-foreground shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-foreground dark:border-muted-foreground dark:bg-background">
       <InputGroupInput
-        placeholder="Search blog…"
+        placeholder={t("search.placeholder")}
         value={query}
         onChange={(e) => {
           setQuery(e.target.value)
@@ -58,8 +60,8 @@ export function PostSearchInput() {
         <InputGroupButton
           className="rounded-none border-none"
           size="icon-xs"
-          title="Clear"
-          aria-label="Clear"
+          title={t("search.clear")}
+          aria-label={t("search.clear")}
           onClick={() => setQuery(null)}
         >
           <XIcon />

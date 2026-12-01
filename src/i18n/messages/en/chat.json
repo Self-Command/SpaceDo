@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Chat",
+    "description": "Ask about SpaceDo's projects, experience, writing, and docs."
+  },
+  "tagline": "Chat",
+  "heading": "Ask me anything.",
+  "description": "Answers come from what SpaceDo has published on projects, experience, writing, and docs.",
+  "poweredBy": "Powered by SpaceDo content",
+  "input": {
+    "placeholder": "Ask about my projects, experience, or writing…",
+    "send": "Send message",
+    "stop": "Stop generating",
+    "label": "Your question",
+    "hint": "Enter to send, Shift+Enter for a new line"
+  },
+  "thinking": "Searching the site…",
+  "assistant": "SpaceDo",
+  "you": "You",
+  "sources": "Sources",
+  "suggestions": {
+    "title": "Try asking",
+    "projects": "What projects have you built?",
+    "experience": "What is your independent developer experience?",
+    "stack": "What technologies do you use?",
+    "writing": "What have you written recently?"
+  },
+  "errors": {
+    "unavailable": "Chat is not configured yet. Try again later, or email: {email}",
+    "rateLimited": "A lot of questions at once. Give it a moment and try again.",
+    "sessionEnded": "This conversation has reached its turn limit. Start a new one.",
+    "blocked": "That is not something this chat can answer. Ask me about the site's projects or experience instead.",
+    "generic": "Chat is temporarily unavailable. Try again later."
+  },
+  "unavailable": {
+    "title": "Chat is not enabled",
+    "description": "Set OPENROUTER_API_KEY in the environment to enable it.",
+    "email": "Or email me directly: {email}"
+  },
+  "clear": "New conversation"
+}

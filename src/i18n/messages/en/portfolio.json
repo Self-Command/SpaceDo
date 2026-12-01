@@ -1,0 +1,84 @@
+{
+  "user": {
+    "bio": "Independent developer turning ideas into products with agents.",
+    "tagline1": "Independent developer.",
+    "tagline2": "Curious by default. Building useful, unusual things.",
+    "tagline3": "Turning ideas into software that runs.",
+    "address": "Sichuan, China",
+    "about": "Independent developer. I make ideas into useful things, then decide whether to open-source them. Most days are spent trying new tools, revising old code, and writing down what broke. I like making complicated things simpler. This site holds projects, occasional notes, and the odd life update.",
+    "jobTitle": "Independent developer"
+  },
+  "projects": {
+    "spacedo": {
+      "description": "Personal site for projects, writing, and technical notes. Built with Next.js App Router and MDX, with per-page Markdown mirrors and llms.txt for AI agents; the identity layer uses a pixel-grid wordmark and animated signature."
+    },
+    "ai-key-scanner": {
+      "description": "A security-audit platform for scanning and validating AI API keys. Connects Gitee and GitLab repositories, finds likely secrets in bulk, and verifies them against provider APIs; FastAPI runs the scan and validation pipeline while Next.js provides the console and result views."
+    },
+    "roamlog": {
+      "description": "A collaborative travel archive. Next.js powers the frontend, NestJS the API, and Prisma the data model; Redis handles caching and rate limits, BullMQ runs async jobs, and S3 stores images and attachments, with shared trip editing."
+    },
+    "opencode-hermes-gateway": {
+      "description": "A private model gateway for OpenCode. It proxies free model requests and supports Hermes tool calling; Go handles high-concurrency forwarding, IPv6 /64 egress rotation, controlled retries, and observability."
+    },
+    "chaoxing-workbench-mcp": {
+      "description": "An MCP service for Chaoxing's personal workbench. Wraps 187 tools over backend HTTP endpoints for courses, assignments, and profile data, giving agents standard tool descriptions and call entry points."
+    },
+    "agora-weave": {
+      "description": "A modular community and plugin platform. An Expo client, self-hosted Supabase for data and auth, plugin-based capability extensions, and a cloud validation flow that keeps publishing consistent."
+    },
+    "live-event-wall": {
+      "description": "A realtime signature wall for live events. Attendees submit signatures that appear on a big screen; the client captures and renders signatures while the server maintains room state and broadcasts updates."
+    }
+  },
+  "experience": {
+    "independent": {
+      "location": "Sichuan",
+      "locationType": "Remote",
+      "positionTitle": "Independent developer",
+      "employmentType": "Self-employed",
+      "description": "Building products independently with agent tools and turning ideas into software that runs."
+    }
+  },
+  "techCategories": {
+    "language": "Language",
+    "framework": "Framework",
+    "styling": "Styling",
+    "runtime": "Runtime",
+    "design": "Design",
+    "aiTools": "AI Tools",
+    "aiVendors": "AI Vendors"
+  },
+  "time": {
+    "same": "same time",
+    "aheadHours": "{hours}h ahead",
+    "behindHours": "{hours}h behind"
+  },
+  "labels": {
+    "at": "at",
+    "period": "Period",
+    "present": "Present",
+    "openProject": "Open project",
+    "location": "Location",
+    "locationType": "Location type",
+    "employmentStatus": "Employment status",
+    "current": "Current",
+    "employmentType": "Employment Type",
+    "employmentPeriod": "Employment Period",
+    "duration": "Duration",
+    "years": "{count}y",
+    "months": "{count}m",
+    "yearsMonths": "{years}y {months}m",
+    "prize": "Prize",
+    "awardedIn": "Awarded in",
+    "receivedInGrade": "Received in Grade",
+    "issuedBy": "Issued by",
+    "issuedOn": "Issued on",
+    "type": "Type",
+    "openReferenceAttachment": "Open reference attachment",
+    "award": "Award",
+    "certificate": "Certificate",
+    "trademark": "Trademark",
+    "copyright": "Copyright"
+  }
+}

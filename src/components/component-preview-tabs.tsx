@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react"
 import { Repeat, Settings2 } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
@@ -18,7 +19,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { Code as CodeInline } from "@/components/ui/typography"
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
 import { OpenInV0Button } from "@/components/v0-open-button"
 import { Index } from "@/registry/__index__"
@@ -48,6 +48,7 @@ export function ComponentPreviewTabs({
   code: React.ReactNode
 }) {
   const { resolvedTheme } = useTheme()
+  const t = useTranslations("common")
 
   const [replay, setReplay] = useState(0)
 
@@ -57,13 +58,13 @@ export function ComponentPreviewTabs({
     if (!Component) {
       return (
         <p className="text-sm text-muted-foreground">
-          Component <CodeInline>{name}</CodeInline> not found in registry.
+          {t("componentNotFound", { name })}
         </p>
       )
     }
 
     return <Component />
-  }, [name])
+  }, [name, t])
 
   return (
     <div
@@ -78,10 +79,10 @@ export function ComponentPreviewTabs({
         <div className="z-1 px-4">
           <TabsList className="h-10 rounded-none bg-transparent p-0 inset-ring-0 dark:bg-transparent [&_svg]:me-2 [&_svg]:size-4 [&_svg]:text-muted-foreground">
             <TabsTrigger className="h-7 rounded-lg p-0 px-2" value="preview">
-              Preview
+              {t("preview")}
             </TabsTrigger>
             <TabsTrigger className="h-7 rounded-lg p-0 px-2" value="code">
-              Code
+              {t("code")}
             </TabsTrigger>
 
             <TabsIndicator className="h-0.5 translate-y-px rounded-none bg-foreground ring-0 dark:bg-foreground" />
@@ -107,14 +108,14 @@ export function ComponentPreviewTabs({
                           className="size-7 rounded-[5px] border-none"
                           variant="ghost"
                           size="icon-sm"
-                          aria-label="Replay"
+                          aria-label={t("replay")}
                           onClick={() => setReplay((v) => v + 1)}
                         >
                           <Repeat />
                         </Button>
                       }
                     />
-                    <TooltipContent>Replay</TooltipContent>
+                    <TooltipContent>{t("replay")}</TooltipContent>
                   </Tooltip>
                 )}
 
@@ -126,7 +127,7 @@ export function ComponentPreviewTabs({
                           className="size-7 rounded-[5px] border-none"
                           variant="ghost"
                           size="icon-sm"
-                          aria-label="Customize"
+                          aria-label={t("customize")}
                           nativeButton={false}
                           render={
                             <a
@@ -140,7 +141,7 @@ export function ComponentPreviewTabs({
                         />
                       }
                     />
-                    <TooltipContent>Customize</TooltipContent>
+                    <TooltipContent>{t("customize")}</TooltipContent>
                   </Tooltip>
                 )}
 
@@ -161,7 +162,7 @@ export function ComponentPreviewTabs({
               <React.Suspense
                 fallback={
                   <div className="flex items-center justify-center text-sm text-muted-foreground">
-                    Loading…
+                    {t("loading")}
                   </div>
                 }
               >

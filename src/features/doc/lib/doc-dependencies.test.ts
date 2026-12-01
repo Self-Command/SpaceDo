@@ -161,7 +161,7 @@ describe("component docs", () => {
   // A typo hides the block silently, and a copied doc would show another
   // component's dependencies.
   it("each point DocDependencies at one of their own registry items", () => {
-    const invalidDocs = getComponentDocs()
+    const invalidDocs = getComponentDocs("en")
       .filter((doc) => {
         const name = doc.content.match(
           /<DocDependencies name="([^"]+)" \/>/

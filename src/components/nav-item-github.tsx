@@ -31,11 +31,12 @@ const getStargazerCount = unstable_cache(
   { revalidate: 86400 } // Cache for 1 day (86400 seconds)
 )
 
-export async function NavItemGitHub() {
+export async function NavItemGitHub({ locale }: { locale: "zh" | "en" }) {
   const stargazersCount = await getStargazerCount()
 
   return (
     <GitHubStars
+      locale={locale}
       repo={SOURCE_CODE_GITHUB_REPO}
       stargazersCount={stargazersCount}
     />

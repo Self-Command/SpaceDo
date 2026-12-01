@@ -2,6 +2,7 @@
 
 import { copyText } from "@/utils/copy"
 import { EllipsisIcon, LinkIcon, ShareIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -14,6 +15,7 @@ import { toast } from "@/components/ui/toast"
 import { LinkedInIcon, XIcon } from "@/components/icons"
 
 export function DocShareMenu({ title, url }: { title: string; url: string }) {
+  const t = useTranslations("common")
   const absoluteUrl = url.startsWith("http")
     ? url
     : typeof window !== "undefined"
@@ -30,6 +32,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
             className="size-7 border-none active:scale-none"
             variant="secondary"
             size="icon-sm"
+            aria-label={t("share")}
           />
         }
       >
@@ -46,11 +49,11 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
         <DropdownMenuItem
           onClick={() => {
             copyText(absoluteUrl)
-            toast.add({ type: "success", title: "Link copied" })
+            toast.add({ type: "success", title: t("linkCopied") })
           }}
         >
           <LinkIcon />
-          Copy link
+          {t("copyLink")}
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -63,7 +66,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
           }
         >
           <XIcon />
-          Share on X
+          {t("shareOnX")}
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -76,7 +79,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
           }
         >
           <LinkedInIcon />
-          Share on LinkedIn
+          {t("shareOnLinkedIn")}
         </DropdownMenuItem>
 
         {typeof navigator !== "undefined" && "share" in navigator && (
@@ -87,7 +90,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
             }}
           >
             <EllipsisIcon />
-            Other app
+            {t("otherApp")}
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>

@@ -1,7 +1,10 @@
+import { getTranslations } from "next-intl/server"
+
 import { CodeBlockCaption, CodeBlockFrame } from "@/components/mdx-code-block"
 import { getInstallPrompt } from "@/features/doc/lib/install-prompt"
 
-export function InstallPrompt({ name }: { name: string }) {
+export async function InstallPrompt({ name }: { name: string }) {
+  const t = await getTranslations("common")
   const prompt = getInstallPrompt(name)
 
   if (!prompt) {
@@ -11,7 +14,7 @@ export function InstallPrompt({ name }: { name: string }) {
   return (
     <figure data-rehype-pretty-code-figure="" className="not-prose">
       <CodeBlockCaption data-rehype-pretty-code-title="" data-language="md">
-        Prompt
+        {t("prompt")}
       </CodeBlockCaption>
 
       <CodeBlockFrame code={prompt} hasTitle copyEvent="copy_install_prompt">

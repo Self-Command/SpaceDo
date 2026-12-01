@@ -2,6 +2,7 @@
 
 import type { TOCItemType } from "fumadocs-core/toc"
 import { TextIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
@@ -23,6 +24,8 @@ export function TOCInline({
 }: React.ComponentProps<typeof Collapsible> & {
   items: TOCItemType[]
 }) {
+  const t = useTranslations("common")
+
   if (!items.length) {
     return null
   }
@@ -41,7 +44,7 @@ export function TOCInline({
     >
       <CollapsibleTrigger className="inline-flex w-full items-center gap-2 rounded-xl py-2.5 pr-2 pl-4 text-sm font-medium outline-none group-data-open/inline-toc:rounded-b-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 [&_svg]:size-4">
         <TextIcon className="-translate-x-0.5" />
-        {children ?? "On this page"}
+        {children ?? t("onThisPage")}
         <div className="ml-auto shrink-0 text-muted-foreground">
           <CollapsibleChevronDownIcon duration={0.15} />
         </div>

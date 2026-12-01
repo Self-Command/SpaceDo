@@ -1,0 +1,24 @@
+{
+  "tagline": "Bookmarks",
+  "heading": "Things worth your time.",
+  "description": "Hand-picked articles, courses, books, and references.",
+  "metaDescription": "Hand-picked articles, courses, books, and references worth your time.",
+  "filters": {
+    "label": "Filter by category",
+    "all": "All",
+    "article": "Article",
+    "course": "Course",
+    "book": "Book",
+    "reference": "Reference",
+    "ui-library": "UI Library",
+    "software": "Software",
+    "inspiration": "Inspiration"
+  },
+  "empty": {
+    "title": "No bookmarks match this filter.",
+    "description": "Clear the filter to see every bookmark."
+  },
+  "clearFilter": "Clear filter",
+  "openExternal": "Open in a new tab",
+  "count": "{count, plural, =0 {No bookmarks} one {# bookmark} other {# bookmarks}}"
+}

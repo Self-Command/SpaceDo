@@ -1,0 +1,72 @@
+---
+title: 触觉反馈
+description: 触发移动设备上的触觉反馈。
+image: /brand/placeholder.png
+createdAt: 2026-03-01
+updatedAt: 2026-03-03
+---
+
+<ComponentPreview className="**:data-[slot=preview]:p-0" name="haptic-demo" />
+
+<DocDependencies name="haptic" />
+
+## 功能
+
+- 在Android上使用[振动API](https://developer.mozilla.org/docs/Web/API/Vibration_API)在iOS上使用复选框技巧。
+- 支持 Android 设备上的自定义持续时间和振动模式。
+- 触觉功能的灵感来自 [Vercel](https://vercel.com) 移动体验。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/haptic
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="haptic" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="haptic" title="lib/haptic.ts" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { haptic } from "@/lib/haptic"
+```
+
+```tsx
+<Button onClick={() => haptic()}>Haptic</Button>
+```
+
+<Callout>
+  触觉反馈不应随意使用。如需最佳实践，请 请参阅 Apple 的人机界面指南 [播放
+  触觉](https://developer.apple.com/design/human-interface-guidelines/playing-haptics)。
+</Callout>
+
+## API 参考
+
+<AutoTypeTable path="src/features/doc/content/props.ts" name="HapticProps" />

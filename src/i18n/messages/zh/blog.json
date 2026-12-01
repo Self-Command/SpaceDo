@@ -1,0 +1,20 @@
+{
+  "tagline": "博客",
+  "heading": "故事、里程碑，以及一路学到的事。",
+  "description": "沿途记录的故事、里程碑与所学所得。",
+  "search": {
+    "placeholder": "搜索博客…",
+    "clear": "清除搜索"
+  },
+  "empty": {
+    "title": "没有找到文章。",
+    "description": "换一个关键词，或者稍后再来看看。"
+  },
+  "post": {
+    "publishedOn": "发布于",
+    "new": "新",
+    "updated": "更新",
+    "read": "阅读文章",
+    "rss": "RSS"
+  }
+}

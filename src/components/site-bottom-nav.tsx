@@ -1,20 +1,40 @@
 import dynamic from "next/dynamic"
+import { getTranslations } from "next-intl/server"
 
 import { MOBILE_NAV } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
 import blocks from "@/registry/__blocks__.json"
-import { BOOKMARKS } from "@/features/bookmark/data"
 import { sortBookmarksNewestFirst } from "@/features/bookmark/lib/sort"
 import type { BookmarkPreview } from "@/features/bookmark/types"
+import {
+  getPublicBlogPosts,
+  getPublicBookmarks,
+  getPublicSocialLinks,
+} from "@/features/content/public-content"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
 
 const CommandMenu = dynamic(() => import("@/components/command-menu"))
 const NavMobile = dynamic(() => import("@/components/nav-mobile"))
 
-export function SiteBottomNav() {
-  const docs = getAllDocs()
+export async function SiteBottomNav({ locale }: { locale: "zh" | "en" }) {
+  const t = await getTranslations({ locale, namespace: "nav" })
+  const [blogDocs, bookmarkItems, socialLinks] = await Promise.all([
+    getPublicBlogPosts(locale),
+    getPublicBookmarks(locale),
+    getPublicSocialLinks(),
+  ])
+  const docs = [
+    ...getAllDocs(locale).filter(
+      (doc) => doc.metadata.category === "components"
+    ),
+    ...blogDocs,
+  ]
+  const mobileNav = MOBILE_NAV.map(({ key, href }) => ({
+    title: t(key),
+    href,
+  }))
 
   // Minimize data serialized to client component - only send necessary fields
   const docPreviews: DocPreview[] = docs.map((doc) => ({
@@ -24,7 +44,7 @@ export function SiteBottomNav() {
   }))
 
   const bookmarkPreviews: BookmarkPreview[] = sortBookmarksNewestFirst(
-    BOOKMARKS
+    bookmarkItems
   ).map((bookmark) => ({
     title: bookmark.title,
     url: bookmark.url,
@@ -41,12 +61,13 @@ export function SiteBottomNav() {
         docs={docPreviews}
         blocks={blocks}
         bookmarks={bookmarkPreviews}
+        socialLinks={socialLinks}
       />
       <Separator
         orientation="vertical"
         className="mr-1 ml-2.5 data-vertical:h-6 data-vertical:self-center"
       />
-      <NavMobile items={MOBILE_NAV} />
+      <NavMobile items={mobileNav} />
     </div>
   )
 }

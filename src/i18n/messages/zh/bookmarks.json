@@ -1,0 +1,24 @@
+{
+  "tagline": "收藏",
+  "heading": "值得花时间的东西。",
+  "description": "精选的文章、课程、书籍与参考资料。",
+  "metaDescription": "精选的文章、课程、书籍与值得花时间的参考资料。",
+  "filters": {
+    "label": "按分类筛选",
+    "all": "全部",
+    "article": "文章",
+    "course": "课程",
+    "book": "书籍",
+    "reference": "参考资料",
+    "ui-library": "UI 库",
+    "software": "软件",
+    "inspiration": "灵感"
+  },
+  "empty": {
+    "title": "没有符合此筛选的收藏。",
+    "description": "清除筛选查看全部收藏。"
+  },
+  "clearFilter": "清除筛选",
+  "openExternal": "在新标签页打开",
+  "count": "{count, plural, =0 {暂无收藏} other {# 条收藏}}"
+}

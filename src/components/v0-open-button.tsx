@@ -1,4 +1,7 @@
+"use client"
+
 import type { ComponentProps } from "react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -10,6 +13,8 @@ export function OpenInV0Button({
   className,
   ...props
 }: ComponentProps<typeof Button> & { url: string }) {
+  const t = useTranslations("common")
+
   return (
     <Button
       className={cn("not-prose border-none px-2", className)}
@@ -21,7 +26,7 @@ export function OpenInV0Button({
           href={`https://v0.app/chat/api/open?url=${url}`}
           target="_blank"
           rel="noopener"
-          aria-label="Open in v0"
+          aria-label={t("openInV0")}
         >
           <V0Icon className="size-5" />
         </a>

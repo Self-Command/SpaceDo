@@ -1,0 +1,122 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      NEXT_PUBLIC_APP_URL: https://www.spacedo.org
+      NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL: https://github-contributions-api.jogruber.de/v4
+      NEXT_PUBLIC_REGISTRY_NAMESPACE: spacedo
+      NEXT_PUBLIC_REGISTRY_NAMESPACE_URL: https://www.spacedo.org/r
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build standalone release
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm check-types
+
+      - name: Verify i18n
+        run: pnpm i18n:check
+
+      - name: Test
+        run: pnpm vitest run
+
+      - name: Package standalone artifact
+        run: |
+          set -euo pipefail
+          test -f .next/standalone/server.js
+          rm -rf release
+          mkdir -p release/.next
+          cp -R .next/standalone/. release/
+          cp -R .next/static release/.next/static
+          cp -R public release/public
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Open PostgreSQL tunnel
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          ssh -o ExitOnForwardFailure=yes -f -N \
+            -L 15432:127.0.0.1:5432 \
+            "${DEPLOY_USER}@${DEPLOY_HOST}"
+
+      - name: Migrate and seed database
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          pnpm db:migrate
+          pnpm db:seed
+
+      - name: Publish release
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          release="/var/www/spacedo/releases/${GITHUB_SHA}"
+          ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p '${release}'"
+          rsync -az --delete release/ "${DEPLOY_USER}@${DEPLOY_HOST}:${release}/"
+          ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
+            set -euo pipefail
+            chown -R spacedo:spacedo /var/www/spacedo/releases '${release}'
+            ln -sfn '${release}' /var/www/spacedo/current
+            systemctl restart spacedo
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              if curl -fsS http://127.0.0.1:3400/console/login >/dev/null; then
+                exit 0
+              fi
+              sleep 2
+            done
+            systemctl status spacedo --no-pager || true
+            journalctl -u spacedo -n 80 --no-pager || true
+            exit 1
+          "
+
+      - name: Verify HTTPS
+        run: curl -fsS --retry 8 --retry-delay 3 https://www.spacedo.org/console/login >/dev/null

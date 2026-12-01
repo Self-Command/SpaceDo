@@ -1,0 +1,16 @@
+{
+  "tagline": "简历",
+  "title": "BY9700 的简历",
+  "description": "独立开发者的可打印简历，包含简介、经历、项目与技术栈。",
+  "backHome": "返回主页",
+  "open": "查看简历",
+  "print": "打印 / 保存 PDF",
+  "printHint": "使用浏览器打印，选择“另存为 PDF”即可保存。",
+  "experience": "工作经历",
+  "projects": "代表项目",
+  "education": "教育背景",
+  "skills": "技术栈",
+  "contact": "联系方式",
+  "openProject": "打开项目",
+  "present": "至今"
+}

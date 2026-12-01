@@ -623,7 +623,7 @@ export const components: Registry["items"] = [
     title: "TOC Minimap",
     description:
       "Navigate page sections with a compact, hoverable TOC minimap.",
-    dependencies: ["motion"],
+    dependencies: ["motion", "jotai"],
     registryDependencies: ["hover-card"],
     files: [
       {
@@ -854,7 +854,7 @@ export const components: Registry["items"] = [
     title: "Spotlight Logo",
     description:
       "SVG logo with a cursor-tracking gradient highlight and tactile press.",
-    dependencies: ["motion"],
+    dependencies: ["motion", "jotai"],
     files: [
       {
         path: "components/spotlight-logo/spotlight-logo.tsx",
@@ -1209,6 +1209,11 @@ function getSoundcnFiles(
       path: "src/hooks/soundcn/use-sound.ts",
       type: "registry:hook",
       target: "@hooks/soundcn/use-sound.ts",
+    },
+    {
+      path: "src/hooks/use-sound-enabled.ts",
+      type: "registry:hook",
+      target: "@hooks/use-sound-enabled.ts",
     },
   ]
 }

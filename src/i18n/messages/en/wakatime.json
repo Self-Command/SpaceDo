@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Coding Stats",
+    "description": "Real coding time, languages, and projects from WakaTime."
+  },
+  "tagline": "Coding Stats",
+  "heading": "See where the hours actually go.",
+  "description": "A live snapshot of coding time from WakaTime, broken down by language, project, and editor.",
+  "navLabel": "Coding Stats",
+  "source": "Source",
+  "sourceName": "WakaTime",
+  "range": {
+    "label": "Range",
+    "last_7_days": "7 days",
+    "last_30_days": "30 days",
+    "last_6_months": "6 months",
+    "last_year": "1 year",
+    "all_time": "All time"
+  },
+  "metrics": {
+    "totalTime": "Total coding time",
+    "dailyAverage": "Daily average",
+    "bestDay": "Best day"
+  },
+  "breakdown": {
+    "title": "Activity breakdown",
+    "languages": "Languages",
+    "projects": "Projects",
+    "editors": "Editors",
+    "operatingSystems": "Operating systems",
+    "categories": "Categories",
+    "empty": "No data yet"
+  },
+  "status": {
+    "notConfiguredTitle": "WakaTime is not configured",
+    "notConfiguredDescription": "Set WAKATIME_API_KEY to show real coding stats here.",
+    "upstreamErrorTitle": "WakaTime is unavailable right now",
+    "upstreamErrorDescription": "The upstream service could not be reached. Try again later."
+  },
+  "updatedAt": "Updated {date}",
+  "percent": "{percent}%",
+  "period": "Period",
+  "notPublished": "Not published"
+}

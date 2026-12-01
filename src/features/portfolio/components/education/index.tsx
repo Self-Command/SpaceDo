@@ -1,27 +1,30 @@
+import { getTranslations } from "next-intl/server"
+
 import {
   Panel,
   PanelHeader,
   PanelTitle,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { EDUCATION } from "@/features/portfolio/data/education"
 import type { Education } from "@/features/portfolio/types/education"
 
 import { EducationItem } from "./education-item"
 
 const ID = "education"
 
-export function Education() {
+export async function Education({ items }: { items: Education[] }) {
+  const t = await getTranslations("nav")
+
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Education</a>
+          <a href={`#${ID}`}>{t("education")}</a>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
-      {EDUCATION.map((item) => (
+      {items.map((item) => (
         <div
           key={item.id}
           id={`education-${item.id}`}

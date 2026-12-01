@@ -1,4 +1,9 @@
-import { formatCompactNumber, formatNumber } from "@/utils/format"
+import {
+  formatCompactNumber,
+  formatNumber,
+  toFormatLocale,
+} from "@/utils/format"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import {
   Tooltip,
@@ -10,7 +15,9 @@ import { NUMBERS } from "@/features/portfolio/data/numbers"
 
 const ID = "numbers"
 
-export function Numbers() {
+export async function Numbers() {
+  const t = await getTranslations("home")
+  const locale = toFormatLocale(await getLocale())
   const { githubStars, npmDownloads, pageViews, xFollowers } = NUMBERS
 
   return (
@@ -21,23 +28,47 @@ export function Numbers() {
 
       <div className="flex items-center justify-center py-4">
         <h2 className="text-center text-sm/none font-medium tracking-wide text-muted-foreground uppercase">
-          Growing with the community
+          {t("numbers.title")}
         </h2>
       </div>
 
       <div className="screen-line-bottom h-px" />
 
       <dl className="grid gap-4 p-4">
-        <Stat label="GitHub stars" value={githubStars} />
-        <Stat label="X followers" value={xFollowers} />
-        <Stat label="npm downloads" value={npmDownloads} />
-        <Stat label="Page views" value={pageViews} />
+        <Stat
+          label={t("numbers.githubStars")}
+          value={githubStars}
+          locale={locale}
+        />
+        <Stat
+          label={t("numbers.xFollowers")}
+          value={xFollowers}
+          locale={locale}
+        />
+        <Stat
+          label={t("numbers.npmDownloads")}
+          value={npmDownloads}
+          locale={locale}
+        />
+        <Stat
+          label={t("numbers.pageViews")}
+          value={pageViews}
+          locale={locale}
+        />
       </dl>
     </Panel>
   )
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+function Stat({
+  label,
+  value,
+  locale,
+}: {
+  label: string
+  value: number
+  locale: "zh" | "en"
+}) {
   return (
     <div className="flex items-baseline gap-2">
       {/* The leader is a pseudo-element because a `dl` group may only hold
@@ -48,10 +79,10 @@ function Stat({ label, value }: { label: string; value: number }) {
       <dd className="text-sm/4 font-medium tabular-nums">
         <Tooltip>
           <TooltipTrigger render={<data value={value} tabIndex={0} />}>
-            {formatCompactNumber(value)}
+            {formatCompactNumber(value, locale)}
           </TooltipTrigger>
           <TooltipContent className="tabular-nums">
-            {formatNumber(value)}
+            {formatNumber(value, locale)}
           </TooltipContent>
         </Tooltip>
       </dd>

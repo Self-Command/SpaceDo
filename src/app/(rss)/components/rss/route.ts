@@ -1,3 +1,4 @@
+import { messages } from "@/i18n/messages"
 import { escapeXml, toISODateSafe } from "@/utils/string"
 
 import { SITE_INFO } from "@/config/site"
@@ -7,7 +8,8 @@ export const revalidate = false
 export const dynamic = "force-static"
 
 export function GET() {
-  const itemsXml = getComponentDocs()
+  const copy = messages.zh.metadata.components
+  const itemsXml = getComponentDocs("zh")
     .map((doc) => {
       const pubDate = toISODateSafe(doc.metadata.createdAt)
       if (!pubDate) return null
@@ -24,9 +26,10 @@ export function GET() {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-      <title>Components | ${SITE_INFO.name}</title>
+      <title>${escapeXml(copy.title)} | ${SITE_INFO.name}</title>
       <link>${SITE_INFO.url}/components</link>
-      <description>Pixel-perfect, uniquely crafted.</description>
+      <language>zh-CN</language>
+      <description>${escapeXml(copy.description)}</description>
       ${itemsXml}
     </channel>
   </rss>`

@@ -1,0 +1,23 @@
+{
+  "subtitle": "放下世俗、享受孤独！",
+  "craftedBy": "创作者",
+  "build": "构建",
+  "date": "日期",
+  "registry": "注册表",
+  "items": "{count} 项",
+  "deployedOn": "部署平台",
+  "sourceCode": "源码",
+  "license": "许可证",
+  "typeface": "字体",
+  "stack": "技术栈",
+  "analytics": "分析服务",
+  "off": "未启用",
+  "forAgents": "面向智能体",
+  "inspiredBy": "灵感来源",
+  "links": "链接",
+  "approvedBy": "认证",
+  "unavailable": "不可用",
+  "local": "本地",
+  "production": "生产环境",
+  "preview": "预览"
+}

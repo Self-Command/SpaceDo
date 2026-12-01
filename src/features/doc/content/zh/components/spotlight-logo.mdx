@@ -1,0 +1,108 @@
+---
+title: 聚光灯标志
+description: SVG 徽标，带有光标跟踪渐变突出显示和触觉按压。
+image: /brand/placeholder.png
+createdAt: 2026-06-29
+updatedAt: 2026-06-29
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="spotlight-logo-demo"
+  openInV0Url="https://www.spacedo.org/r/spotlight-logo.json"
+/>
+
+<DocDependencies name="spotlight-logo" />
+
+## 功能
+
+- 径向渐变突出显示跟踪光标并描绘 SVG 轮廓。
+- 按下标记会通过弹簧改变其路径并发出触觉点击声。
+- 跳过触摸设备上的指针跟踪。
+
+<Callout>
+  这是我的SVG标志，**仅供参考**。请更换它 在生产中使用此组件之前，请使用您自己的
+  SVG 徽标。
+</Callout>
+
+## 使用场景
+
+- 英雄部分或页脚中的品牌标记。
+- 404 或即将推出的页面上的徽标。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/spotlight-logo
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="spotlight-logo" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion
+```
+
+<Step>安装所需组件</Step>
+
+- [@soundcn/metal-click](https://www.soundcn.xyz/?sound=metal-click)
+- [@soundcn/use-sound](https://www.soundcn.xyz)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="spotlight-logo" title="components/spotlight-logo.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+该标记呈现自己的 SVG，因此通过替换组件内的路径来带来您自己的艺术作品。将其包裹在一个大小合适的容器中以控制布局。
+
+```tsx
+import { SpotlightLogo } from "@/components/spotlight-logo"
+```
+
+```tsx
+<SpotlightLogo />
+```
+
+## 无障碍
+
+- 使用`prefers-reduced-motion`，突出显示将停止跟踪光标。
+
+## 致谢
+
+- [Tailwind CSS](https://tailwindcss.com/blog/tailwindcss-v4)
+- [X（登录）](https://x.com)
+- [马努·阿罗拉](https://www.youtube.com/watch?v=vE5jB6LEnM8)
+
+## 参考
+
+- [Motion 变体](https://motion.dev/docs/react-animation#variants)
+- [Motion useTransform](https://motion.dev/docs/react-use-transform)
+- [Motion useSpring](https://motion.dev/docs/react-use-spring)
+- [SVG 径向渐变](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/radialGradient)
+- [soundcn](https://www.soundcn.xyz)

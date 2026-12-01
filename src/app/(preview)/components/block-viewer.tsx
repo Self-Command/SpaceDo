@@ -94,8 +94,26 @@ import { serializePreviewSearchParams } from "@/app/(preview)/lib/search-params"
 
 type View = "preview" | "code"
 
+export type BlockViewerLabels = {
+  preview: string
+  code: string
+  mobile: string
+  tablet: string
+  desktop: string
+  openInNewTab: string
+  refreshPreview: string
+  theme: string
+  searchTheme: string
+  noResults: string
+  currentTheme: string
+  default: string
+  themeGroup: string
+}
+
 type BlockViewerContext = {
   item: z.infer<typeof registryItemSchema>
+  labels: BlockViewerLabels
+  blockDescription: string
 
   setView: (view: View) => void
 
@@ -131,11 +149,21 @@ function useBlockViewer() {
 
 function BlockViewerProvider({
   item,
+  labels,
+  blockDescription,
   tree,
   highlightedFiles,
   themes,
   children,
-}: Pick<BlockViewerContext, "item" | "tree" | "highlightedFiles" | "themes"> & {
+}: Pick<
+  BlockViewerContext,
+  | "item"
+  | "labels"
+  | "blockDescription"
+  | "tree"
+  | "highlightedFiles"
+  | "themes"
+> & {
   children: React.ReactNode
 }) {
   const [view, setView] = useState<View>("preview")
@@ -153,6 +181,8 @@ function BlockViewerProvider({
     <BlockViewerContext.Provider
       value={{
         item,
+        labels,
+        blockDescription,
         setView,
         activeFile,
         setActiveFile,
@@ -194,11 +224,18 @@ function BlockViewerProvider({
 
 type BlockViewerProps = Pick<
   BlockViewerContext,
-  "item" | "tree" | "highlightedFiles" | "themes"
+  | "item"
+  | "labels"
+  | "blockDescription"
+  | "tree"
+  | "highlightedFiles"
+  | "themes"
 >
 
 export function BlockViewer({
   item,
+  labels,
+  blockDescription,
   tree,
   highlightedFiles,
   themes,
@@ -207,6 +244,8 @@ export function BlockViewer({
   return (
     <BlockViewerProvider
       item={item}
+      labels={labels}
+      blockDescription={blockDescription}
       tree={tree}
       highlightedFiles={highlightedFiles}
       themes={themes}
@@ -222,8 +261,15 @@ export function BlockViewer({
 }
 
 function BlockViewerToolbar() {
-  const { setView, item, resizablePanelRef, setIframeKey, theme } =
-    useBlockViewer()
+  const {
+    setView,
+    item,
+    labels,
+    blockDescription,
+    resizablePanelRef,
+    setIframeKey,
+    theme,
+  } = useBlockViewer()
 
   const { state, copy } = useCopyToClipboard()
 
@@ -231,10 +277,10 @@ function BlockViewerToolbar() {
     <div className="flex w-full items-center gap-2 px-2 max-lg:hidden">
       <TabsList>
         <TabsTrigger className="px-3" value="preview">
-          Preview
+          {labels.preview}
         </TabsTrigger>
         <TabsTrigger className="px-3" value="code">
-          Code
+          {labels.code}
         </TabsTrigger>
         <TabsIndicator />
       </TabsList>
@@ -248,7 +294,7 @@ function BlockViewerToolbar() {
         href={`#${item.name}`}
         className="line-clamp-1 text-sm font-medium link"
       >
-        {item.description?.replace(/\.$/, "")}
+        {blockDescription.replace(/[.。]$/, "")}
       </a>
 
       <div className="ml-auto flex items-center gap-2">
@@ -267,15 +313,15 @@ function BlockViewerToolbar() {
               })
             }}
           >
-            <ToggleGroupItem aria-label="Mobile" value="30%">
+            <ToggleGroupItem aria-label={labels.mobile} value="30%">
               <SmartPhoneIcon />
             </ToggleGroupItem>
 
-            <ToggleGroupItem aria-label="Tablet" value="60%">
+            <ToggleGroupItem aria-label={labels.tablet} value="60%">
               <TabletIcon />
             </ToggleGroupItem>
 
-            <ToggleGroupItem aria-label="Desktop" value="100%">
+            <ToggleGroupItem aria-label={labels.desktop} value="100%">
               <DesktopIcon />
             </ToggleGroupItem>
           </ToggleGroup>
@@ -297,7 +343,7 @@ function BlockViewerToolbar() {
                 })}
                 target="_blank"
                 rel="noopener"
-                aria-label="Open in New Tab"
+                aria-label={labels.openInNewTab}
                 onClick={() =>
                   trackEvent({
                     name: "block_viewer_open_preview",
@@ -319,7 +365,7 @@ function BlockViewerToolbar() {
             className="rounded-sm border-none dark:hover:bg-muted"
             variant="ghost"
             size="icon-xs"
-            aria-label="Refresh Preview"
+            aria-label={labels.refreshPreview}
             onClick={() => {
               setView("preview")
               setIframeKey?.((v) => v + 1)
@@ -640,13 +686,13 @@ function BlockCopyCodeButton() {
 }
 
 function BlockViewerMobile() {
-  const { item } = useBlockViewer()
+  const { item, blockDescription } = useBlockViewer()
 
   return (
     <div className="flex flex-col gap-2 lg:hidden">
       <div className="flex items-center gap-2 px-2">
         <div className="line-clamp-2 text-sm font-medium text-balance">
-          {item.description?.replace(/\.$/, "")}
+          {blockDescription.replace(/[.。]$/, "")}
         </div>
 
         <div className="ml-auto shrink-0 font-mono text-sm text-muted-foreground">
@@ -664,7 +710,7 @@ function BlockViewerMobile() {
 }
 
 function ThemePicker() {
-  const { item, themes, theme, setTheme } = useBlockViewer()
+  const { item, labels, themes, theme, setTheme } = useBlockViewer()
 
   const themeItem = theme ? themes.get(theme) : null
 
@@ -695,7 +741,7 @@ function ThemePicker() {
                   className="bg-transparent px-1.75 shadow-none active:scale-100 dark:border-border dark:bg-transparent dark:aria-expanded:bg-input/50"
                   variant="outline"
                   size="sm"
-                  aria-label="Theme"
+                  aria-label={labels.theme}
                 >
                   <ThemePalette cssVars={themeItem?.cssVars} />
                 </Button>
@@ -704,7 +750,7 @@ function ThemePicker() {
           }
         />
         <TooltipContent>
-          {themeItem?.title || themeItem?.name || "Default"}
+          {themeItem?.title || themeItem?.name || labels.default}
         </TooltipContent>
       </Tooltip>
 
@@ -722,16 +768,16 @@ function ThemePicker() {
             "[&_[cmdk-item]_svg]:size-5 **:[[cmdk-item]]:p-2"
           )}
         >
-          <CommandInput placeholder="Search theme…" />
+          <CommandInput placeholder={labels.searchTheme} />
 
           <div className="rounded-xl bg-background ring-1 ring-border">
             <CommandList className="min-h-80 scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{labels.noResults}</CommandEmpty>
 
-              <CommandGroup heading="Current theme">
+              <CommandGroup heading={labels.currentTheme}>
                 <CommandItem onSelect={() => handleThemeSelect(null)}>
                   <ThemePalette />
-                  Default
+                  {labels.default}
                   {!theme && <CheckIcon className="ml-auto" strokeWidth={3} />}
                 </CommandItem>
               </CommandGroup>
@@ -768,8 +814,14 @@ function ThemePickerGroup({
   activeTheme: PreviewSearchParams["theme"]
   onThemeSelect: (theme: PreviewSearchParams["theme"]) => void
 }) {
+  const { labels } = useBlockViewer()
+
   return (
-    <CommandGroup heading={`${title} themes (${themes.length})`}>
+    <CommandGroup
+      heading={labels.themeGroup
+        .replace("{name}", title)
+        .replace("{count}", String(themes.length))}
+    >
       {themes.map((item) => (
         <CommandItem key={item.name} onSelect={() => onThemeSelect(item.name)}>
           <ThemePalette cssVars={item.cssVars} />

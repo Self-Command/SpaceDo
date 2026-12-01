@@ -1,9 +1,15 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+
 import { cn } from "@/lib/utils"
 import type { Doc } from "@/features/doc/types/document"
 
 import { PostItem } from "./post-item"
 
 export function PostList({ posts }: { posts: Doc[] }) {
+  const t = useTranslations("blog")
+
   return (
     <div className="relative -mx-px pt-4">
       <div className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-1 gap-4 max-sm:hidden sm:grid-cols-2">
@@ -29,7 +35,10 @@ export function PostList({ posts }: { posts: Doc[] }) {
 
         {posts.length === 0 && (
           <li className="screen-line-top screen-line-bottom p-4">
-            <p className="font-mono text-sm">No posts found.</p>
+            <p className="font-mono text-sm">{t("empty.title")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t("empty.description")}
+            </p>
           </li>
         )}
       </ul>

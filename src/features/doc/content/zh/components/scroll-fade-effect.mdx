@@ -1,0 +1,144 @@
+---
+title: 滚动淡入淡出效果
+description: 对于垂直和水平布局，滚动时淡化内容边缘。
+image: /brand/placeholder.png
+createdAt: 2025-12-08
+updatedAt: 2026-06-27
+---
+
+<Callout title="滚动淡入淡出效果组件已弃用">
+  请使用shadcn/ui [scroll-fade](https://ui.shadcn.com/docs/utils/scroll-fade)
+  实用程序代替。
+</Callout>
+
+<ComponentPreview
+  name="scroll-fade-effect-demo"
+  openInV0Url="https://www.spacedo.org/r/scroll-fade-effect.json"
+/>
+
+<DocDependencies name="scroll-fade-effect" />
+
+## 功能
+
+- 当您滚动时，内容会平滑地淡入和淡出。
+- 支持垂直和水平滚动。
+
+## 使用场景
+
+- 在固定高度内滚动的侧边栏和菜单。
+- 在小屏幕上水平溢出的选项卡栏。
+- 弹出框或对话框内的长列表。
+
+## 浏览器兼容性
+
+该组件使用 CSS `animation-timeline: scroll()`。在生产中使用之前，请检查 MDN 上最新的[浏览器兼容性](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline#browser_compatibility)。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/scroll-fade-effect
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="scroll-fade-effect" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>添加Tailwind CSS实用程序和动画</Step>
+
+<ComponentSource src="src/styles/scroll-fade-effect.css" title="globals.css" />
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="scroll-fade-effect"
+  title="components/scroll-fade-effect.tsx"
+  collapsible="false"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { ScrollFadeEffect } from "@/components/scroll-fade-effect"
+```
+
+```tsx
+<div className="rounded-lg border">
+  <ScrollFadeEffect className="h-72 w-48">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Turpis egestas pretium
+    aenean pharetra. Orci eu lobortis elementum nibh tellus molestie. Vulputate
+    dignissim suspendisse in est. Vel pharetra vel turpis nunc. Malesuada nunc
+    vel risus commodo. Nisi vitae suscipit tellus mauris. Posuere morbi leo urna
+    molestie at elementum eu. Urna duis convallis convallis tellus. Urna
+    molestie at elementum eu. Nunc sed blandit libero volutpat.
+  </ScrollFadeEffect>
+</div>
+```
+
+## API 参考
+
+### 滚动淡入淡出效果
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="ScrollFadeEffectProps"
+/>
+
+## 示例
+
+### 水平滚动
+
+<ComponentPreview name="scroll-fade-effect-demo-02" data-code-meta="{28}" />
+
+### shadcn/ui 滚动区域
+
+<ComponentPreview name="scroll-fade-effect-demo-03" data-code-meta="{16}" />
+
+### shadcn/ui 滚动区域 – 水平滚动
+
+<ComponentPreview name="scroll-fade-effect-demo-04" data-code-meta="{31}" />
+
+## 致谢
+
+- [罗希特·辛格·拉瓦特](https://craft.rohitsinghrawat.com/crafts/scroll-timeline)
+
+## 参考
+
+- [动画时间线](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline#browser_compatibility)
+- [滚动区域](https://ui.shadcn.com/docs/components/base/scroll-area)

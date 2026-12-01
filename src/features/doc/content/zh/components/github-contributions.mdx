@@ -1,0 +1,144 @@
+---
+title: GitHub 贡献
+description: 通过每日计数、工具提示和个人资料链接可视化长达一年的 GitHub 贡献活动。
+image: /brand/placeholder.png
+createdAt: 2026-04-18
+updatedAt: 2026-08-22
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="github-contributions-demo"
+  openInV0Url="https://www.spacedo.org/r/github-contributions.json"
+/>
+
+<DocDependencies name="github-contributions" />
+
+## 功能
+
+- 显示全年的日常活动，并带有颜色图例和总数。
+- 缓存获取一天的贡献，因此重复访问不会命中 API。
+- 在数据加载时，在 Suspense 边界后面流式传输，并带有旋转器回退。
+- 适用于任何与 GitHub 贡献 API 兼容的 API。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/github-contributions
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="github-contributions" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install date-fns cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需的shadcn/ui组件</Step>
+
+- [旋转器](https://ui.shadcn.com/docs/components/base/spinner)
+- [工具提示](https://ui.shadcn.com/docs/components/base/tooltip)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="contribution-graph"
+  title="components/contribution-graph.tsx"
+/>
+
+<ComponentSource
+  name="github-contributions"
+  title="components/github-contributions.tsx"
+/>
+
+<ComponentSource
+  src="src/registry/components/github-contributions/lib/get-cached-contributions.ts"
+  title="lib/get-cached-contributions.ts"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 设置
+
+设置 API 基本 URL。它是必需的，如果没有它，fetcher 就会抛出异常：
+
+```bash title=".env.local"
+NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL=https://github-contributions-api.jogruber.de/v4
+```
+
+从 `{base URL}/{username}?y=last` 请求数据
+
+## 用法
+
+<ComponentSource name="github-contributions-demo" collapsible="false" />
+
+## API 参考
+
+### GitHub贡献
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="GitHubContributionsProps"
+/>
+
+## 示例
+
+### GitHub 默认主题
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="github-contributions-default-theme"
+/>
+
+### GitHub冬季主题
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="github-contributions-winter-theme"
+/>
+
+### GitHub万圣节主题
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="github-contributions-halloween-theme"
+/>
+
+## 致谢
+
+- [Kibo UI](https://www.kibo-ui.com/components/contribution-graph)
+
+## 参考
+
+- [GitHub 贡献 API](https://github.com/grubersjoe/github-contributions-api) 作者：[Jonathan Gruber](https://jogruber.de)

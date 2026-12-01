@@ -1,0 +1,100 @@
+---
+title: 分享菜单
+description: 共享菜单可将链接或帖子复制到 X、LinkedIn 和本机共享表。
+image: /brand/placeholder.png
+createdAt: 2026-06-26
+updatedAt: 2026-06-26
+---
+
+<ComponentPreview
+  name="share-menu-demo"
+  openInV0Url="https://www.spacedo.org/r/share-menu.json"
+/>
+
+<DocDependencies name="share-menu" />
+
+## 功能
+
+- 将带有 Toast 反馈的链接复制到剪贴板。
+- 在新选项卡中直接分享到 X 和 LinkedIn。
+- 根据当前源解析相对 URL。
+- 仅当网络共享 API 可用时才显示本机共享选项。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/share-menu
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="share-menu" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn lucide-react
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [Button](https://ui.shadcn.com/docs/components/base/button)
+- [下拉菜单](https://ui.shadcn.com/docs/components/base/dropdown-menu)
+- [祝酒](https://ui.shadcn.com/docs/components/base/toast)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="share-menu" title="components/share-menu.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { ShareMenu } from "@/components/share-menu"
+```
+
+```tsx
+<ShareMenu title="www.spacedo.org" url="https://www.spacedo.org" />
+```
+
+## API 参考
+
+### 分享菜单
+
+<AutoTypeTable
+  path="src/registry/components/share-menu/share-menu.tsx"
+  name="ShareMenuProps"
+/>
+
+## 参考
+
+- [网络共享 API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API)

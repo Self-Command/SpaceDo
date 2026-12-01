@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import { Markdown } from "@/components/markdown"
 import { HelloTitle } from "@/features/portfolio/components/hello-title"
 import {
@@ -5,21 +7,23 @@ import {
   PanelContent,
   PanelHeader,
 } from "@/features/portfolio/components/panel"
-import { USER } from "@/features/portfolio/data/user"
 
 const ID = "hello"
 
-export function Hello() {
+export async function Hello() {
+  const t = await getTranslations("home")
+  const portfolio = await getTranslations("portfolio")
+
   return (
     <Panel id={ID} className="screen-line-bottom-none">
       <PanelHeader>
-        <h2 className="sr-only">About</h2>
+        <h2 className="sr-only">{t("about")}</h2>
         <HelloTitle />
       </PanelHeader>
 
       <PanelContent>
         <div className="typeset typeset-description [&_li]:ps-0.5 [&_ul]:ps-3.5">
-          <Markdown>{USER.about}</Markdown>
+          <Markdown>{portfolio("user.about")}</Markdown>
         </div>
       </PanelContent>
 

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "编程统计",
+    "description": "来自 WakaTime 的真实编码时长、语言与项目分布。"
+  },
+  "tagline": "编程统计",
+  "heading": "把时间花在哪里，一眼看清。",
+  "description": "来自 WakaTime 的真实编码记录，按时间范围展示语言、项目与编辑器分布。",
+  "navLabel": "编程统计",
+  "source": "数据源",
+  "sourceName": "WakaTime",
+  "range": {
+    "label": "时间范围",
+    "last_7_days": "7 天",
+    "last_30_days": "30 天",
+    "last_6_months": "6 个月",
+    "last_year": "1 年",
+    "all_time": "全部"
+  },
+  "metrics": {
+    "totalTime": "总编码时长",
+    "dailyAverage": "日均编码",
+    "bestDay": "单日最高"
+  },
+  "breakdown": {
+    "title": "活动分布",
+    "languages": "语言",
+    "projects": "项目",
+    "editors": "编辑器",
+    "operatingSystems": "操作系统",
+    "categories": "类别",
+    "empty": "暂无数据"
+  },
+  "status": {
+    "notConfiguredTitle": "尚未配置 WakaTime",
+    "notConfiguredDescription": "配置 WAKATIME_API_KEY 后，这里会展示真实的编程统计。",
+    "upstreamErrorTitle": "暂时无法获取 WakaTime 数据",
+    "upstreamErrorDescription": "WakaTime 暂时不可用，请稍后再试。"
+  },
+  "updatedAt": "更新于 {date}",
+  "percent": "{percent}%",
+  "period": "统计周期",
+  "notPublished": "未发布"
+}

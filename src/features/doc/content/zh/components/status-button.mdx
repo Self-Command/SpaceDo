@@ -1,0 +1,155 @@
+---
+title: 状态按钮
+description: 显示异步操作的加载和成功反馈的按钮。
+image: /brand/placeholder.png
+createdAt: 2026-08-23
+updatedAt: 2026-08-23
+---
+
+<ComponentPreview
+  name="status-button-demo"
+  openInV0Url="https://www.spacedo.org/r/status-button.json"
+/>
+
+<DocDependencies name="status-button" />
+
+## 功能
+
+- 通过异步点击处理程序工作，或遵循您从表单状态控制的状态。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/status-button
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="status-button" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn class-variance-authority lucide-react motion @base-ui/react
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [Button](https://ui.shadcn.com/docs/components/base/button)
+
+<Step>将旋转动画添加到全局 CSS</Step>
+
+```css title="globals.css"
+@theme inline {
+  --animate-spinner-opacity: spinner-opacity
+    var(--tw-animation-duration, var(--tw-duration, 1s)) linear infinite;
+
+  @keyframes spinner-opacity {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.15;
+    }
+  }
+}
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="use-controllable-state"
+  title="hooks/use-controllable-state.tsx"
+/>
+
+<ComponentSource name="status-button" title="components/status-button.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { StatusButton } from "@/components/status-button"
+```
+
+```tsx
+<StatusButton onClick={save} successLabel="Saved">
+  Save
+</StatusButton>
+```
+
+返回来自 `onClick` 的承诺。当承诺悬而未决时，按钮显示一个旋转器，然后显示成功标签，然后返回空闲状态。如果承诺被拒绝，按钮会立即返回空闲状态。
+
+### 受控
+
+当表单拥有提交内容时，传递 `status` 和 `onStatusChange` 而不是 `onClick`。该按钮仍会自行返回空闲状态，并且当发生这种情况时 `onStatusChange` 会收到 `"idle"`。
+
+```tsx
+import { StatusButton, type ButtonStatus } from "@/components/status-button"
+
+const [status, setStatus] = useState<ButtonStatus>("idle")
+```
+
+```tsx
+<StatusButton
+  type="submit"
+  status={status}
+  onStatusChange={setStatus}
+  successLabel="Sent"
+>
+  Send
+</StatusButton>
+```
+
+## API 参考
+
+### 状态Button
+
+使用加载和成功状态扩展 [Button](https://ui.shadcn.com/docs/components/base/button)。
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="StatusButtonProps"
+/>
+
+有关更多信息，请参阅 [shadcn/ui](https://ui.shadcn.com/docs/components/base/button#api-reference) 文档。
+
+## 示例
+
+### 表单提交
+
+<ComponentPreview name="status-button-form-demo" />
+
+## 无障碍
+
+- 忙碌时保持焦点，因此操作完成时键盘焦点不会丢失。
+- 向屏幕阅读器宣布加载和成功。
+- 使用`prefers-reduced-motion`，状态交换没有动画。

@@ -1,0 +1,95 @@
+---
+title: 流体渐变文本
+description: 使用随指针移动而变化的流体渐变渲染文本。
+image: /brand/placeholder.png
+createdAt: 2026-05-03
+updatedAt: 2026-05-03
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="fluid-gradient-text-demo"
+  openInV0Url="https://www.spacedo.org/r/fluid-gradient-text.json"
+  customizeUrl="https://www.spacedo.org"
+/>
+
+<DocDependencies name="fluid-gradient-text" />
+
+## 功能
+
+- 通过水平指针移动进行渐变移动，以实现交互式文本效果。
+- 平滑的过渡在文本上移动时保持自然的效果。
+- `svgViewBoxWidth` 和 `svgViewBoxHeight` 可让您调整不同布局的文本比例。
+
+## 使用场景
+
+- 登陆页面英雄的标题。
+- 页脚或启动画面中的大文字标记。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/fluid-gradient-text
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="fluid-gradient-text" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="fluid-gradient-text"
+  title="components/fluid-gradient-text.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { FluidGradientText } from "@/components/fluid-gradient-text"
+```
+
+```tsx
+<FluidGradientText text="shadcn" />
+```
+
+## API 参考
+
+### 流体渐变文本
+
+<AutoTypeTable
+  path="src/registry/components/fluid-gradient-text/fluid-gradient-text.tsx"
+  name="FluidGradientTextProps"
+/>
+
+## 致谢
+
+- [维塞尔](https://vercel.com/design)

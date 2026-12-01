@@ -1,0 +1,181 @@
+---
+title: 弹性滑块
+description: 具有弹性橡皮筋拖动和磁性按扣反馈的滑块。
+image: /brand/placeholder.png
+createdAt: 2026-04-18
+updatedAt: 2026-04-18
+---
+
+<ComponentPreview
+  name="elastic-slider-demo"
+  openInV0Url="https://www.spacedo.org/r/elastic-slider.json"
+/>
+
+<DocPullQuote
+  authorName="joshpuckett"
+  authorTagline="interfacecraft.dev 讲师"
+  url="https://x.com/joshpuckett/status/2045487801618284892"
+  quote="还原得很棒！焦点状态处理得很细。"
+/>
+
+<DocDependencies name="elastic-slider" />
+
+## 功能
+
+- 当拖过边界时，轨道会随着橡皮筋张力而拉伸。
+- 通过磁性捕捉到精确的步长或连续的十分位数。
+- 内嵌标签和值文本动态淡入淡出以避免句柄重叠。
+
+<Callout>
+  想要精心制作组件，例如弹性组件 滑块？我强烈推荐[界面
+  工艺](https://www.interfacecraft.dev) 课程 [Josh
+  帕克特](https://joshpuckett.me)。
+</Callout>
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/elastic-slider
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="elastic-slider" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="use-controllable-state"
+  title="hooks/use-controllable-state.tsx"
+/>
+
+<ComponentSource name="elastic-slider" title="components/elastic-slider.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { ElasticSlider } from "@/components/elastic-slider"
+```
+
+```tsx
+const [opacity, setOpacity] = useState(0.5)
+
+<ElasticSlider
+  label="Opacity"
+  min={0}
+  max={1}
+  value={opacity}
+  onValueChange={setOpacity}
+/>
+```
+
+不受控制：
+
+```tsx
+<ElasticSlider label="Opacity" min={0} max={1} defaultValue={0.5} />
+```
+
+## 无障碍
+
+### 键盘
+
+| 关键                    | 描述                 |
+| ----------------------- | -------------------- |
+| `ArrowRight` `ArrowUp`  | 增加一 `step`        |
+| `ArrowLeft` `ArrowDown` | 减少一 `step`        |
+| `Shift + Arrow`         | 增加或减少 `step*10` |
+| `Home`                  | 跳转至 `min`         |
+| `End`                   | 跳转至 `max`         |
+
+### 减少运动
+
+当 `prefers-reduced-motion` 打开时，将跳过橡皮筋拉伸和基于弹簧的填充运动；手柄仍然会更新，而不会在不透明度和比例上进行弹簧过渡。
+
+## API 参考
+
+### 弹性滑块
+
+<AutoTypeTable
+  path="src/registry/components/elastic-slider/elastic-slider.tsx"
+  name="ElasticSliderProps"
+/>
+
+## 造型
+
+### CSS 变量
+
+<div data-table-nowrap="">
+
+| 变量                           | 意义                                          |
+| ------------------------------ | --------------------------------------------- |
+| `--elastic-slider-height`      | 控件的总高度（主题间距比例）。                |
+| `--elastic-slider-radius`      | 轨道的拐角半径。                              |
+| `--elastic-slider-bg`          | 轨道背景。                                    |
+| `--elastic-slider-fill`        | 当轨道空闲时，在拇指后面填充。                |
+| `--elastic-slider-fill-active` | 悬停、键盘聚焦或拖动时在拇指后面填充。        |
+| `--elastic-slider-hash`        | 当轨道处于活动状态时，Step 或十分位数刻度线。 |
+| `--elastic-slider-handle`      | 拇指颜色。                                    |
+| `--elastic-slider-label`       | 标签文字颜色；数值的基色。                    |
+| `--elastic-slider-focus`       | 轨道处于活动状态时的数值颜色（比标签更强）。  |
+
+</div>
+
+### 数据槽
+
+<div data-table-nowrap="">
+
+| 插槽                        | 描述                             |
+| --------------------------- | -------------------------------- |
+| `elastic-slider`            | 根包装； CSS 变量在这里定义。    |
+| `elastic-slider-track`      | 可对焦轨道、橡皮筋宽度、对焦环。 |
+| `elastic-slider-hash-marks` | 刻度线的容器。                   |
+| `elastic-slider-fill`       | 轨道的填充部分。                 |
+| `elastic-slider-handle`     | 垂直手柄。                       |
+| `elastic-slider-label`      | 内联标签。                       |
+| `elastic-slider-value`      | 格式化值。                       |
+
+</div>
+
+## 致谢
+
+- [乔什·帕克特](https://joshpuckett.me/dialkit)
+
+## 参考
+
+- [创建滑块组件](https://www.interfacecraft.dev) — Josh Puckett 的《界面工艺》课程

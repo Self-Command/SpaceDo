@@ -1,5 +1,6 @@
-import { formatCompactNumber, formatNumber } from "@/utils/format"
+import { formatCompactNumber, toFormatLocale } from "@/utils/format"
 import { addQueryParams } from "@/utils/url"
+import { getTranslations } from "next-intl/server"
 
 import { UTM_PARAMS } from "@/config/site"
 import { Button } from "@/components/ui/button"
@@ -10,11 +11,19 @@ import {
 } from "@/components/ui/tooltip"
 
 type GitHubStarsProps = {
+  locale: "zh" | "en"
   repo: string
   stargazersCount: number
 }
 
-export function GitHubStars({ repo, stargazersCount }: GitHubStarsProps) {
+export async function GitHubStars({
+  locale,
+  repo,
+  stargazersCount,
+}: GitHubStarsProps) {
+  const t = await getTranslations({ locale, namespace: "common" })
+  const formatLocale = toFormatLocale(locale)
+
   return (
     <Tooltip>
       <TooltipTrigger
@@ -41,17 +50,17 @@ export function GitHubStars({ repo, stargazersCount }: GitHubStarsProps) {
                   className="text-[0.8125rem]/none text-muted-foreground tabular-nums"
                   style={{ textBox: "trim-end cap alphabetic" }}
                 >
-                  {formatCompactNumber(stargazersCount)}
+                  {formatCompactNumber(stargazersCount, formatLocale)}
                 </span>
 
-                <span className="sr-only">GitHub stars</span>
+                <span className="sr-only">{t("githubStars")}</span>
               </a>
             }
           />
         }
       />
       <TooltipContent className="tabular-nums">
-        {formatNumber(stargazersCount)} stars
+        {t("starsCount", { count: stargazersCount })}
       </TooltipContent>
     </Tooltip>
   )

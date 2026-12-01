@@ -1,0 +1,33 @@
+{
+  "tagline": "数据洞察",
+  "heading": "公开构建，公开衡量。",
+  "description": "过去 30 天的访客、页面浏览与互动情况。",
+  "period": "周期（30 天）",
+  "source": "数据源",
+  "metrics": {
+    "uniqueVisitors": "独立访客",
+    "pageViews": "页面浏览",
+    "pagesPerSession": "每次会话页数",
+    "sessionDuration": "会话时长"
+  },
+  "duration": {
+    "hours": "{hours} 小时",
+    "minutes": "{minutes} 分钟",
+    "seconds": "{seconds} 秒",
+    "zero": "0 秒"
+  },
+  "empty": {
+    "title": "暂无洞察数据。",
+    "description": "连接统计服务后，这里会显示真实的访问数据。"
+  },
+  "chart": {
+    "title": "页面浏览",
+    "rowLabel": "页面浏览"
+  },
+  "topPages": {
+    "title": "热门页面",
+    "path": "路径",
+    "views": "浏览",
+    "viewsSr": "次浏览"
+  }
+}

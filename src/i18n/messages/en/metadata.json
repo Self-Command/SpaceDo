@@ -1,0 +1,43 @@
+{
+  "site": {
+    "title": "BY9700 – Independent Developer",
+    "description": "Independent developer compiling ideas into products with AI agents.",
+    "keywords": "BY9700,SpaceDo,indie developer,Next.js,React,AI agent,portfolio"
+  },
+  "home": {
+    "title": "BY9700 – Independent Developer",
+    "description": "A portfolio, project log, and writing space."
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Stories, milestones, and things I learn along the way."
+  },
+  "bookmarks": {
+    "title": "Bookmarks",
+    "description": "Hand-picked articles, courses, books, and references worth your time."
+  },
+  "craft": {
+    "title": "Craft",
+    "description": "Building interfaces and interactions."
+  },
+  "insights": {
+    "title": "Insights",
+    "description": "Visitors, page views, and engagement over the last 30 days."
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "description": "Trusted by top builders."
+  },
+  "timeline": {
+    "title": "Timeline",
+    "description": "A life in milestones."
+  },
+  "blocks": {
+    "title": "Blocks",
+    "description": "Beautifully designed, production-ready."
+  },
+  "components": {
+    "title": "Components",
+    "description": "Pixel-perfect, uniquely crafted."
+  }
+}

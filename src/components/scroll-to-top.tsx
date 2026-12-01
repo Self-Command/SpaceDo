@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { ArrowUpIcon } from "lucide-react"
 import { useMotionValueEvent, useScroll } from "motion/react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 import { useIsScrolled } from "@/hooks/use-is-scrolled"
@@ -12,6 +13,7 @@ export function ScrollToTop({
   className,
   ...props
 }: React.ComponentProps<"button">) {
+  const t = useTranslations("common")
   const { scrollY } = useScroll()
 
   const visible = useIsScrolled() === true
@@ -36,7 +38,7 @@ export function ScrollToTop({
       )}
       variant="eink"
       size="icon-sm"
-      aria-label="Scroll to top"
+      aria-label={t("scrollToTop")}
       onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
       {...props}
     >

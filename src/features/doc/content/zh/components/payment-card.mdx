@@ -1,0 +1,235 @@
+---
+title: 支付卡
+description: ISO 尺寸的信用卡或借记卡，带有浮雕文字和可翻转背面。
+image: /brand/placeholder.png
+new: true
+createdAt: 2026-11-29
+updatedAt: 2026-11-29
+---
+
+<ComponentPreview
+  name="payment-card-demo"
+  className="**:data-[slot=preview]:py-8"
+/>
+
+<DocDependencies name="payment-card" />
+
+## 功能
+
+- 每个部件都位于 ISO 标准放置的位置，并随卡缩放。
+- 从号码的第一位数字检测 Visa 或 Mastercard。
+- 隐藏除最后四位之外的所有数字。
+- 可选的跟随指针的倾斜和眩光。
+
+## 使用场景
+
+- 结帐表格旁边的实时预览。
+- 在帐户页面上保存付款方式。
+- 卡或银行产品的英雄插图。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/payment-card
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="payment-card" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="payment-card" title="components/payment-card.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  PaymentCard,
+  PaymentCardBack,
+  PaymentCardBrand,
+  PaymentCardChip,
+  PaymentCardContactless,
+  PaymentCardCvv,
+  PaymentCardExpiry,
+  PaymentCardFront,
+  PaymentCardGlare,
+  PaymentCardIssuer,
+  PaymentCardMagstripe,
+  PaymentCardName,
+  PaymentCardNumber,
+  PaymentCardSignature,
+  PaymentCardTilt,
+} from "@/components/payment-card"
+```
+
+```tsx
+<PaymentCardTilt>
+  <PaymentCard flipped={flipped}>
+    <PaymentCardFront className="bg-primary text-primary-foreground">
+      <PaymentCardIssuer>Acme Bank</PaymentCardIssuer>
+      <PaymentCardChip />
+      <PaymentCardContactless />
+      <PaymentCardNumber value="4242 4242 4242 4242" />
+      <PaymentCardExpiry>12/30</PaymentCardExpiry>
+      <PaymentCardName>YOUR NAME</PaymentCardName>
+      <PaymentCardBrand brand="visa" />
+      <PaymentCardGlare />
+    </PaymentCardFront>
+
+    <PaymentCardBack className="bg-primary text-primary-foreground">
+      <PaymentCardMagstripe />
+      <PaymentCardSignature />
+      <PaymentCardCvv>123</PaymentCardCvv>
+      <PaymentCardBrand brand="visa" />
+      <PaymentCardGlare />
+    </PaymentCardBack>
+  </PaymentCard>
+</PaymentCardTilt>
+```
+
+使用 `className` 移动任何部分或调整其大小。零件采用脸部的文字颜色。
+
+`PaymentCardTilt`和`PaymentCardGlare`是可选的，但眩光需要倾斜。
+
+## 成分
+
+使用以下组合构建 `PaymentCard`
+
+```text
+PaymentCardTilt (optional)
+└── PaymentCard
+    ├── PaymentCardFront
+    │   ├── PaymentCardIssuer
+    │   ├── PaymentCardChip
+    │   ├── PaymentCardContactless
+    │   ├── PaymentCardNumber
+    │   ├── PaymentCardExpiry
+    │   ├── PaymentCardName
+    │   ├── PaymentCardBrand
+    │   └── PaymentCardGlare (optional)
+    └── PaymentCardBack
+        ├── PaymentCardMagstripe
+        ├── PaymentCardSignature
+        ├── PaymentCardCvv
+        ├── PaymentCardBrand
+        └── PaymentCardGlare (optional)
+```
+
+## API 参考
+
+### 支付卡
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardProps"
+/>
+
+### 支付卡号码
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardNumberProps"
+/>
+
+### 付款卡到期
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardExpiryProps"
+/>
+
+### 支付卡品牌
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardBrandProps"
+/>
+
+### PaymentCardTilt
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardTiltProps"
+/>
+
+### 获取PaymentCardBrand
+
+```tsx
+getPaymentCardBrand("4242 4242 4242 4242") // "visa"
+getPaymentCardBrand("5555 5555 5555 4444") // "mastercard"
+getPaymentCardBrand("3782 822463 10005") // null
+```
+
+### 数据属性
+
+| 属性           | 元素               | 出现时间                        |
+| -------------- | ------------------ | ------------------------------- |
+| `data-flipped` | `PaymentCard`      | 背面朝外。                      |
+| `data-brand`   | `PaymentCardBrand` | 始终为 `visa` 或 `mastercard`。 |
+
+## 示例
+
+### 结账
+
+当 CVC 字段获得焦点时，卡片会翻转。
+
+<ComponentPreview
+  name="payment-card-checkout-demo"
+  className="**:data-[slot=preview]:py-16"
+/>
+
+### 已保存的卡片
+
+<ComponentPreview
+  name="payment-card-saved-demo"
+  className="**:data-[slot=preview]:py-8"
+/>
+
+## 无障碍
+
+- 转过脸去的脸是`inert`。
+- 屏幕阅读器仅读取屏蔽号码的最后四位数字。
+- 倾斜会忽略触摸，因此滚动不会移动卡片。
+- 使用`prefers-reduced-motion`时，卡片会交叉淡入淡出而不是旋转，并且不会倾斜。眩光依然存在。
+
+## 参考
+
+- [ISO/IEC 7810](https://en.wikipedia.org/wiki/ISO/IEC_7810) — 卡片尺寸和圆角半径
+- [ISO/IEC 7816](https://en.wikipedia.org/wiki/ISO/IEC_7816) — 芯片接触位置

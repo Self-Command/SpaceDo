@@ -1,7 +1,9 @@
 import { addQueryParams } from "@/utils/url"
 import { BriefcaseBusinessIcon, CodeXmlIcon, LightbulbIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { UTM_PARAMS } from "@/config/site"
+import type { User } from "@/features/portfolio/types/user"
 
 import {
   IntroItem,
@@ -14,21 +16,25 @@ type JobItemProps = {
   title: string
   company: string
   website: string
+  icon?: User["jobs"][number]["icon"]
   experienceId?: string
 }
 
-export function JobItem({
+export async function JobItem({
   title,
   company,
   website,
+  icon,
   experienceId,
 }: JobItemProps) {
+  const t = await getTranslations("portfolio")
+
   return (
     <IntroItem className="sm:col-span-2">
-      <IntroItemIcon>{getJobIcon(title)}</IntroItemIcon>
+      <IntroItemIcon>{getJobIcon(icon)}</IntroItemIcon>
 
       <IntroItemContent>
-        {title} <span aria-label="at">@</span>
+        {title} <span aria-label={t("labels.at")}>@</span>
         <IntroItemLink
           className="ml-0.5 font-medium"
           {...(experienceId
@@ -48,14 +54,13 @@ export function JobItem({
   )
 }
 
-function getJobIcon(title: string) {
-  if (/(developer|engineer)/i.test(title)) {
-    return <CodeXmlIcon />
+function getJobIcon(icon: JobItemProps["icon"]) {
+  switch (icon) {
+    case "developer":
+      return <CodeXmlIcon />
+    case "founder":
+      return <LightbulbIcon />
+    default:
+      return <BriefcaseBusinessIcon />
   }
-
-  if (/(founder|co-founder)/i.test(title)) {
-    return <LightbulbIcon />
-  }
-
-  return <BriefcaseBusinessIcon />
 }

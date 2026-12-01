@@ -1,0 +1,96 @@
+{
+  "page": {
+    "title": "区块库",
+    "description": "精心设计、可直接用于生产的页面区块。"
+  },
+  "all": "全部",
+  "moreOnTheWay": "更多区块即将推出…",
+  "empty": "没有找到区块。",
+  "home": {
+    "notePrimary": "同样的做法，",
+    "noteSecondary": "更大的区块",
+    "allBlocks": "全部区块"
+  },
+  "navigation": {
+    "previous": "上一个区块",
+    "next": "下一个区块"
+  },
+  "ui": {
+    "preview": "预览",
+    "code": "代码",
+    "mobile": "手机",
+    "tablet": "平板",
+    "desktop": "桌面",
+    "openInNewTab": "在新标签页打开",
+    "refreshPreview": "刷新预览",
+    "theme": "主题",
+    "searchTheme": "搜索主题…",
+    "noResults": "没有找到结果。",
+    "currentTheme": "当前主题",
+    "default": "默认",
+    "themeGroup": "{name} 主题（{count}）"
+  },
+  "categories": {
+    "marketing": "营销",
+    "application": "应用",
+    "ecommerce": "电商"
+  },
+  "items": {
+    "login-01": {
+      "title": "登录表单 01",
+      "description": "一个简洁的登录表单。"
+    },
+    "hero-01": {
+      "title": "首屏区块 01",
+      "description": "带黄金螺旋背景的首屏区块。"
+    },
+    "blog-01": {
+      "title": "博客区块 01",
+      "description": "使用网格布局的博客区块。"
+    },
+    "blog-02": {
+      "title": "博客区块 02",
+      "description": "使用线条网格布局的博客区块。"
+    },
+    "testimonials-01": {
+      "title": "推荐语区块 01",
+      "description": "使用双向跑马灯的推荐语区块。"
+    },
+    "testimonials-02": {
+      "title": "推荐语区块 02",
+      "description": "使用线条布局的推荐语区块。"
+    },
+    "experience-01": {
+      "title": "工作经历区块 01",
+      "description": "使用线条布局的工作经历区块。"
+    },
+    "team-01": {
+      "title": "团队区块 01",
+      "description": "使用发光卡片的团队区块。"
+    },
+    "metrics-01": {
+      "title": "指标区块 01",
+      "description": "使用折线图的指标区块。"
+    },
+    "social-links-01": {
+      "title": "社交链接区块 01",
+      "description": "使用线条网格布局的社交链接区块。"
+    },
+    "social-proof-01": {
+      "title": "社会证明区块 01",
+      "description": "使用 Logo 轮播的社会证明区块。"
+    },
+    "social-proof-02": {
+      "title": "社会证明区块 02",
+      "description": "使用 Logo 切换的社会证明区块。"
+    },
+    "tech-stack-01": {
+      "title": "技术栈区块 01",
+      "description": "使用分类徽章的技术栈区块。"
+    },
+    "not-found-01": {
+      "title": "404 页面 01",
+      "description": "带可玩打砖块游戏的 404 页面。"
+    }
+  }
+}

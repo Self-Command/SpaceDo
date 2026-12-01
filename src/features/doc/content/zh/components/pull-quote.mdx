@@ -1,0 +1,94 @@
+---
+title: 重要报价
+description: 显示带有作者归属和来源链接的推荐引用。
+image: /brand/placeholder.png
+createdAt: 2026-06-26
+updatedAt: 2026-06-26
+---
+
+<ComponentPreview
+  name="pull-quote-demo"
+  openInV0Url="https://www.spacedo.org/r/pull-quote.json"
+/>
+
+<DocDependencies name="pull-quote" />
+
+## 使用场景
+
+- 文档页面或文章中的一段出色引用。
+- 着陆页各部分之间的客户反馈。
+- 产品演示旁边的认可。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/pull-quote
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="pull-quote" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="pull-quote" title="components/pull-quote.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { PullQuote } from "@/components/pull-quote"
+```
+
+```tsx
+<PullQuote
+  authorName="Guillermo Rauch"
+  authorTagline="Vercel 首席执行官"
+  url="https://x.com/rauchg/status/1978913158514237669"
+  quote="太棒了。很喜欢这些组件，尤其是滑动解锁。做得好。"
+/>
+```
+
+## API 参考
+
+### 拉引
+
+<AutoTypeTable
+  path="src/registry/components/pull-quote/pull-quote.tsx"
+  name="PullQuoteProps"
+/>

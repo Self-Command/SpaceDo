@@ -1,10 +1,34 @@
-import { formatDuration, formatNumber } from "@/utils/format"
+import { formatNumber, getDurationParts, toFormatLocale } from "@/utils/format"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { cn } from "@/lib/utils"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { InsightsSummary } from "@/features/portfolio/data/insights"
 
-export function InsightsMetrics({ summary }: { summary: InsightsSummary }) {
+export async function InsightsMetrics({
+  summary,
+}: {
+  summary: InsightsSummary
+}) {
+  const t = await getTranslations("insights")
+  const locale = toFormatLocale(await getLocale())
+  const duration = getDurationParts(summary.avg_session_duration)
+  const durationParts = [
+    duration.hours > 0
+      ? t("duration.hours", { hours: formatNumber(duration.hours, locale) })
+      : null,
+    duration.minutes > 0
+      ? t("duration.minutes", {
+          minutes: formatNumber(duration.minutes, locale),
+        })
+      : null,
+    duration.seconds > 0
+      ? t("duration.seconds", {
+          seconds: formatNumber(duration.seconds, locale),
+        })
+      : null,
+  ].filter((part): part is string => part !== null)
+
   return (
     <div className="relative">
       <div className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-2 md:grid-cols-4">
@@ -15,26 +39,35 @@ export function InsightsMetrics({ summary }: { summary: InsightsSummary }) {
 
       <dl className="grid grid-cols-2 md:grid-cols-4">
         <Metric>
-          <MetricLabel>Unique visitors</MetricLabel>
-          <MetricValue>{formatNumber(summary.unique_visitors)}</MetricValue>
-        </Metric>
-
-        <Metric>
-          <MetricLabel>Page views</MetricLabel>
-          <MetricValue>{formatNumber(summary.total_screen_views)}</MetricValue>
-        </Metric>
-
-        <Metric>
-          <MetricLabel>Pages per session</MetricLabel>
+          <MetricLabel>{t("metrics.uniqueVisitors")}</MetricLabel>
           <MetricValue>
-            {formatNumber(Math.round(summary.views_per_session * 10) / 10)}
+            {formatNumber(summary.unique_visitors, locale)}
           </MetricValue>
         </Metric>
 
         <Metric>
-          <MetricLabel>Session duration</MetricLabel>
+          <MetricLabel>{t("metrics.pageViews")}</MetricLabel>
           <MetricValue>
-            {formatDuration(summary.avg_session_duration)}
+            {formatNumber(summary.total_screen_views, locale)}
+          </MetricValue>
+        </Metric>
+
+        <Metric>
+          <MetricLabel>{t("metrics.pagesPerSession")}</MetricLabel>
+          <MetricValue>
+            {formatNumber(
+              Math.round(summary.views_per_session * 10) / 10,
+              locale
+            )}
+          </MetricValue>
+        </Metric>
+
+        <Metric>
+          <MetricLabel>{t("metrics.sessionDuration")}</MetricLabel>
+          <MetricValue>
+            {durationParts.length > 0
+              ? durationParts.join(" ")
+              : t("duration.zero")}
           </MetricValue>
         </Metric>
       </dl>

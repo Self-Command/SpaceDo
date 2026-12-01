@@ -1,5 +1,6 @@
 import { differenceInMonths, parse } from "date-fns"
 import { BriefcaseBusinessIcon, InfinityIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { cn } from "@/lib/utils"
 import {
@@ -16,14 +17,26 @@ import {
 import { Markdown } from "@/components/markdown"
 import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
-export function ExperiencePositionItem({
+export async function ExperiencePositionItem({
   position,
 }: {
   position: ExperiencePosition
 }) {
+  const t = await getTranslations("portfolio")
   const { start, end } = position.employmentPeriod
   const isOngoing = !end
-  const duration = formatDuration(start, end)
+  const duration = getDurationParts(start, end)
+  const durationLabel = duration
+    ? duration.years > 0 && duration.months > 0
+      ? t("labels.yearsMonths", duration)
+      : duration.years > 0
+        ? t("labels.years", { count: duration.years })
+        : t("labels.months", { count: duration.months })
+    : ""
+  const employmentType =
+    position.id === "indie-developer"
+      ? t("experience.independent.employmentType")
+      : position.employmentType
 
   return (
     <Collapsible
@@ -58,8 +71,8 @@ export function ExperiencePositionItem({
           {position.employmentType && (
             <>
               <div>
-                <dt className="sr-only">Employment Type</dt>
-                <dd>{position.employmentType}</dd>
+                <dt className="sr-only">{t("labels.employmentType")}</dt>
+                <dd>{employmentType}</dd>
               </div>
               <Separator
                 className="data-vertical:h-4 data-vertical:self-center"
@@ -70,14 +83,14 @@ export function ExperiencePositionItem({
           )}
 
           <div>
-            <dt className="sr-only">Employment Period</dt>
+            <dt className="sr-only">{t("labels.employmentPeriod")}</dt>
             <dd className="flex items-center gap-0.5 tabular-nums">
               <span>{start}</span>
               <span className="font-mono">—</span>
               {isOngoing ? (
                 <InfinityIcon
                   className="size-4.5 translate-y-[0.5px]"
-                  aria-label="Present"
+                  aria-label={t("labels.present")}
                   strokeWidth={1.5}
                 />
               ) : (
@@ -86,7 +99,7 @@ export function ExperiencePositionItem({
             </dd>
           </div>
 
-          {duration && (
+          {durationLabel && (
             <>
               <Separator
                 className="data-vertical:h-4 data-vertical:self-center"
@@ -94,8 +107,8 @@ export function ExperiencePositionItem({
                 aria-hidden
               />
               <div>
-                <dt className="sr-only">Duration</dt>
-                <dd className="tabular-nums">{duration}</dd>
+                <dt className="sr-only">{t("labels.duration")}</dt>
+                <dd className="tabular-nums">{durationLabel}</dd>
               </div>
             </>
           )}
@@ -123,7 +136,10 @@ export function ExperiencePositionItem({
   )
 }
 
-function formatDuration(start: string, end?: string): string {
+function getDurationParts(
+  start: string,
+  end?: string
+): { years: number; months: number } | null {
   const startHasMonth = start.includes(".")
   const endHasMonth = end ? end.includes(".") : true
 
@@ -131,9 +147,9 @@ function formatDuration(start: string, end?: string): string {
   if (!startHasMonth && end && !endHasMonth) {
     const years = parseInt(end, 10) - parseInt(start, 10)
     if (years <= 0) {
-      return ""
+      return null
     }
-    return `${years}y`
+    return { years, months: 0 }
   }
 
   const startDate = parsePeriodDate(start, "first")
@@ -142,19 +158,16 @@ function formatDuration(start: string, end?: string): string {
   // +1 to count both the start and end months inclusively.
   const totalMonths = differenceInMonths(endDate, startDate) + 1
   if (totalMonths <= 0) {
-    return ""
+    return null
   }
 
   if (totalMonths < 12) {
-    return `${totalMonths}m`
+    return { years: 0, months: totalMonths }
   }
 
   const years = Math.floor(totalMonths / 12)
   const months = totalMonths % 12
-  if (months === 0) {
-    return `${years}y`
-  }
-  return `${years}y ${months}m`
+  return { years, months }
 }
 
 function parsePeriodDate(str: string, fallbackMonth: "first" | "last"): Date {

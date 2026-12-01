@@ -1,16 +1,25 @@
 import dynamic from "next/dynamic"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
+import { getTranslations } from "next-intl/server"
 
-import { MAIN_NAV } from "@/config/site"
+import { FEATURES } from "@/config/features"
+import { MAIN_NAV, MORE_NAV } from "@/config/site"
 import { Separator } from "@/components/ui/separator"
+import { LanguageSwitcher } from "@/components/language-switcher"
 import { NavDesktop } from "@/components/nav-desktop"
 import { NavItemGitHub } from "@/components/nav-item-github"
+import { NavMore } from "@/components/nav-more"
 import { PixelSignature } from "@/components/pixel-signature"
+import { SoundToggle } from "@/components/sound-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
 import blocks from "@/registry/__blocks__.json"
-import { BOOKMARKS } from "@/features/bookmark/data"
 import { sortBookmarksNewestFirst } from "@/features/bookmark/lib/sort"
 import type { BookmarkPreview } from "@/features/bookmark/types"
+import {
+  getPublicBlogPosts,
+  getPublicBookmarks,
+  getPublicSocialLinks,
+} from "@/features/content/public-content"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
 
@@ -20,8 +29,28 @@ const BrandContextMenu = dynamic(
 
 const CommandMenu = dynamic(() => import("@/components/command-menu"))
 
-export function SiteHeader() {
-  const docs = getAllDocs()
+export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
+  const t = await getTranslations({ locale, namespace: "nav" })
+  const a11y = await getTranslations({ locale, namespace: "a11y" })
+  const [blogDocs, bookmarkPreviews, socialLinks] = await Promise.all([
+    getPublicBlogPosts(locale),
+    getPublicBookmarks(locale),
+    getPublicSocialLinks(),
+  ])
+  const docs = [
+    ...getAllDocs(locale).filter(
+      (doc) => doc.metadata.category === "components"
+    ),
+    ...blogDocs,
+  ]
+  const mainNav = MAIN_NAV.map(({ key, href }) => ({
+    title: t(key),
+    href,
+  }))
+  const moreNav = MORE_NAV.map(({ key, href }) => ({
+    title: t(key),
+    href,
+  }))
 
   // Minimize data serialized to client component - only send necessary fields
   const docPreviews: DocPreview[] = docs.map((doc) => ({
@@ -30,8 +59,8 @@ export function SiteHeader() {
     category: doc.metadata.category,
   }))
 
-  const bookmarkPreviews: BookmarkPreview[] = sortBookmarksNewestFirst(
-    BOOKMARKS
+  const bookmarkPreviewItems: BookmarkPreview[] = sortBookmarksNewestFirst(
+    bookmarkPreviews
   ).map((bookmark) => ({
     title: bookmark.title,
     url: bookmark.url,
@@ -41,14 +70,15 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 h-(--header-height) max-w-screen overflow-x-clip bg-background px-2 pt-1">
       <div className="screen-line-top screen-line-bottom mx-auto flex h-full items-center gap-2 border-x border-x-line pr-2 pl-4 group-has-data-[slot=layout-wide]/layout:container after:z-1 sm:gap-4 md:max-w-3xl">
         <BrandContextMenu>
-          <Link href="/" aria-label="Home">
+          <Link href="/" aria-label={a11y("homeLink")}>
             <PixelSignature className="h-5" />
           </Link>
         </BrandContextMenu>
 
         <div className="flex-1" />
 
-        <NavDesktop items={MAIN_NAV} />
+        <NavDesktop items={mainNav} />
+        <NavMore items={moreNav} label={t("more")} />
 
         <div className="flex items-center max-sm:*:data-[slot=command-menu-trigger]:hidden">
           <Separator
@@ -58,18 +88,21 @@ export function SiteHeader() {
           <CommandMenu
             docs={docPreviews}
             blocks={blocks}
-            bookmarks={bookmarkPreviews}
+            bookmarks={bookmarkPreviewItems}
+            socialLinks={socialLinks}
             enabledHotkeys
           />
           <Separator
             orientation="vertical"
             className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
           />
-          <NavItemGitHub />
+          <NavItemGitHub locale={locale} />
           <Separator
             orientation="vertical"
             className="mx-2 data-vertical:h-5 data-vertical:self-center"
           />
+          <LanguageSwitcher />
+          {FEATURES.sound && <SoundToggle />}
           <ThemeToggle />
         </div>
 

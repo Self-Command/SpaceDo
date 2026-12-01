@@ -1,4 +1,13 @@
 import type { NextConfig } from "next"
+import createNextIntlPlugin from "next-intl/plugin"
+
+import {
+  getSecurityHeaders,
+  PUBLIC_ASSET_CACHE_CONTROL,
+  PUBLIC_ASSET_DIRECTORIES,
+} from "./src/lib/security-headers"
+
+const withNextIntl = createNextIntlPlugin()
 
 /**
  * Component slugs that used to also render under /blog/<slug> (a shared MDX
@@ -57,6 +66,13 @@ const acceptsMarkdown = {
 }
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  allowedDevOrigins: [
+    "127.0.0.1",
+    "localhost",
+    "yourname.localhost",
+    "yourname.local",
+  ],
   /**
    * Stamped once per build and inlined. Reading the clock at render time would
    * instead report whenever a page was regenerated, which drifts on the ISR
@@ -68,7 +84,6 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
   transpilePackages: ["next-mdx-remote"],
-  allowedDevOrigins: ["yourname.localhost", "yourname.local"],
   devIndicators: false,
   experimental: {
     // Rewrite barrel imports to deep imports so a single icon doesn't pull the
@@ -101,6 +116,25 @@ const nextConfig: NextConfig = {
           },
         }
       : undefined,
+  async headers() {
+    const isDevelopment = process.env.NODE_ENV !== "production"
+
+    return [
+      {
+        source: "/:path*",
+        headers: getSecurityHeaders({ isDevelopment }),
+      },
+      ...PUBLIC_ASSET_DIRECTORIES.map((directory) => ({
+        source: `${directory}/:path*`,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: PUBLIC_ASSET_CACHE_CONTROL,
+          },
+        ],
+      })),
+    ]
+  },
   async redirects() {
     return [
       {
@@ -244,4 +278,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default withNextIntl(nextConfig)

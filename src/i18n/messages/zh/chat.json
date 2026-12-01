@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "对话",
+    "description": "询问 SpaceDo 的项目、经历、写作和文档。"
+  },
+  "tagline": "对话",
+  "heading": "直接问我。",
+  "description": "回答只来自本站公开的项目、经历、文章和文档。",
+  "poweredBy": "由 SpaceDo 内容驱动",
+  "input": {
+    "placeholder": "问我关于项目、经历或写作的问题…",
+    "send": "发送消息",
+    "stop": "停止生成",
+    "label": "输入问题",
+    "hint": "Enter 发送，Shift+Enter 换行"
+  },
+  "thinking": "正在查找本站内容…",
+  "assistant": "SpaceDo",
+  "you": "你",
+  "sources": "参考来源",
+  "suggestions": {
+    "title": "可以这样问",
+    "projects": "你做过哪些项目？",
+    "experience": "你的独立开发经历是什么？",
+    "stack": "你常用哪些技术？",
+    "writing": "最近写了些什么？"
+  },
+  "errors": {
+    "unavailable": "对话服务暂未配置。请稍后再试，或直接发邮件：{email}",
+    "rateLimited": "问题有点频繁，请等一会儿再问。",
+    "sessionEnded": "这次对话已经达到轮数上限，可以开一个新对话。",
+    "blocked": "这个问题不适合在这里回答。你可以问我关于本站项目或经历的问题。",
+    "generic": "对话暂时不可用，请稍后再试。"
+  },
+  "unavailable": {
+    "title": "对话尚未启用",
+    "description": "在环境变量中设置 OPENROUTER_API_KEY 后即可启用。",
+    "email": "也可以直接发邮件：{email}"
+  },
+  "clear": "新对话"
+}

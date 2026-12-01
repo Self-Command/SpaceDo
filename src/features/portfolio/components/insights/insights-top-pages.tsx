@@ -1,6 +1,7 @@
 import type { Route } from "next"
 import Link from "next/link"
-import { formatNumber } from "@/utils/format"
+import { formatNumber, toFormatLocale } from "@/utils/format"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { Skeleton } from "@/components/ui/skeleton"
 import { PanelHeader, PanelTitle } from "@/features/portfolio/components/panel"
@@ -9,11 +10,17 @@ import type { InsightsPage } from "@/features/portfolio/data/insights"
 
 const ID = "top-pages"
 
-export function InsightsTopPages({ pages }: { pages: InsightsPage[] }) {
+export async function InsightsTopPages({ pages }: { pages: InsightsPage[] }) {
+  const t = await getTranslations("insights")
+  const locale = toFormatLocale(await getLocale())
+
   return (
     <section id={ID}>
-      <InsightsTopPagesHeading />
-      <InsightsTopPagesColumns />
+      <InsightsTopPagesHeading title={t("topPages.title")} />
+      <InsightsTopPagesColumns
+        pathLabel={t("topPages.path")}
+        viewsLabel={t("topPages.views")}
+      />
 
       <ol className="grid grid-cols-1 gap-4 p-4">
         {pages.map((page) => (
@@ -33,8 +40,8 @@ export function InsightsTopPages({ pages }: { pages: InsightsPage[] }) {
               aria-hidden
             />
             <span className="font-medium">
-              {formatNumber(page.pageviews)}
-              <span className="sr-only"> views</span>
+              {formatNumber(page.pageviews, locale)}
+              <span className="sr-only"> {t("topPages.viewsSr")}</span>
             </span>
           </li>
         ))}
@@ -54,11 +61,11 @@ function MiddleTruncatedPath({ path }: { path: string }) {
   )
 }
 
-function InsightsTopPagesHeading() {
+function InsightsTopPagesHeading({ title }: { title: string }) {
   return (
     <PanelHeader>
       <PanelTitle>
-        <a href={`#${ID}`}>Top pages</a>
+        <a href={`#${ID}`}>{title}</a>
         <PanelTitleCopy id={ID} />
       </PanelTitle>
     </PanelHeader>
@@ -69,14 +76,20 @@ function InsightsTopPagesHeading() {
  * Visual only: an `ol` cannot hold a header row, and each row already
  * announces its count as views.
  */
-function InsightsTopPagesColumns() {
+function InsightsTopPagesColumns({
+  pathLabel,
+  viewsLabel,
+}: {
+  pathLabel: string
+  viewsLabel: string
+}) {
   return (
     <div
       className="screen-line-bottom flex justify-between gap-4 px-4 py-2 text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase"
       aria-hidden
     >
-      <span>Path</span>
-      <span>Views</span>
+      <span>{pathLabel}</span>
+      <span>{viewsLabel}</span>
     </div>
   )
 }
@@ -85,8 +98,7 @@ function InsightsTopPagesColumns() {
 export function InsightsTopPagesSkeleton() {
   return (
     <div aria-hidden inert>
-      <InsightsTopPagesHeading />
-      <InsightsTopPagesColumns />
+      <div className="screen-line-bottom h-12" />
 
       <div className="grid gap-4 p-4">
         {Array.from({ length: 10 }, (_, index) => (

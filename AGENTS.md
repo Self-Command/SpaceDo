@@ -43,10 +43,20 @@ Built on shadcn/ui. Registry types and their definition files:
 
 ## Content system
 
-All content lives in `src/features/doc/content/` as MDX files, split into `blog/` and `components/`. The category is derived from the immediate subfolder name (not declared in frontmatter), so a file's location determines whether it's a blog post or component doc.
+Portfolio and blog content is managed from the locale-aware Postgres admin at
+`/[locale]/admin`. Public pages read through
+`src/features/content/public-content.tsx`; it is DB-first and keeps the existing
+static content as a read-only fallback when `DATABASE_URL` is absent.
 
-- **Data layer**: `src/features/doc/data/documents.ts` (`getAllDocs`, `getDocBySlug`, `getDocsByCategory`)
-- **Blog UI**: `src/features/blog/` (rendering only, imports data from `features/doc`)
+Documentation and component examples still live in `src/features/doc/content/`
+as MDX files, split into `blog/` and `components/`. The category is derived from
+the immediate subfolder name (not declared in frontmatter).
+
+- **Admin**: `src/app/[locale]/admin/`, `src/features/admin/`
+- **Database**: `src/db/`, `drizzle/`
+- **Public adapter**: `src/features/content/public-content.tsx`
+- **Docs data layer**: `src/features/doc/data/documents.ts`
+- **Blog UI**: `src/features/blog/`
 
 ## Coding guidelines
 

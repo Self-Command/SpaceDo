@@ -1,0 +1,150 @@
+---
+title: 折叠式
+description: 像 iPhone Duo 一样打开的折叠卡片，随着盖子的转动而变得模糊。
+image: /brand/placeholder.png
+createdAt: 2026-10-27
+updatedAt: 2026-10-27
+---
+
+<ComponentPreview
+  name="foldable-demo"
+  className="text-foreground **:data-[slot=component-preview]:pb-2"
+/>
+
+<DocDependencies name="foldable" />
+
+## 功能
+
+- 拖动、轻拂或点击卡片以打开和关闭它。
+- 只有纸张可以折叠。内容保持平淡。
+- 当盖子转动时，其内容在远离铰链处会变得模糊和变暗，就像 iPhone Duo 一样。
+
+## 使用场景
+
+- 个人网站上的数字名片。
+- 点击即可打开的活动邀请函或贺卡。
+- 显示促销代码或门票。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/foldable
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="foldable" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [滑块](https://ui.shadcn.com/docs/components/base/slider)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="foldable" title="components/foldable.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Foldable,
+  FoldableCover,
+  FoldableInsideLeft,
+  FoldableInsideRight,
+  FoldableSlider,
+  FoldableStage,
+} from "@/components/foldable"
+```
+
+```tsx
+<Foldable>
+  <FoldableStage>
+    <FoldableInsideRight>Inside right</FoldableInsideRight>
+    <FoldableCover>Cover</FoldableCover>
+    <FoldableInsideLeft>Inside left</FoldableInsideLeft>
+  </FoldableStage>
+  <FoldableSlider />
+</Foldable>
+```
+
+## 成分
+
+使用以下组合构建 `Foldable`
+
+```text
+Foldable
+├── FoldableStage
+│   ├── FoldableInsideRight
+│   ├── FoldableCover
+│   └── FoldableInsideLeft
+└── FoldableSlider
+```
+
+## API 参考
+
+### CSS 变量
+
+将它们设置为 `Foldable`，例如 `[--foldable-w:16rem]`。
+
+| 变量                 | 默认                            | 描述                        |
+| -------------------- | ------------------------------- | --------------------------- |
+| `--foldable-w`       | `min(20rem, calc(50vw - 2rem))` | 一页的宽度。高度是它的7/5。 |
+| `--foldable-radius`  | `--spacing(4)`                  | 纸张的角半径。              |
+| `--foldable-surface` | `var(--background)`             | 每页内容背后的纸张颜色。    |
+
+## 示例
+
+###传播
+
+`FoldableInsideLeft` 和 `FoldableInsideRight` 各自显示两页布局的一半，因此打开时内部读起来就像一个跨页。 `FoldableStage` 是其容器查询的容器，因此内容随页面调整大小。
+
+<ComponentPreview
+  name="foldable-spread-demo"
+  className="text-foreground **:data-[slot=component-preview]:pb-2"
+/>
+
+## 无障碍
+
+- 该卡对辅助技术来说是隐藏的。在其之外重复重要内容。
+- `FoldableSlider` 通过键盘工作并由其可见文本标记。
+- 使用`prefers-reduced-motion`，卡片会短暂地轻松而不是弹簧地稳定下来。
+
+## 致谢
+
+- [苹果](https://www.apple.com/iphone-duo/)

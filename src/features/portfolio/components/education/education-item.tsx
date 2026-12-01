@@ -1,4 +1,5 @@
 import { GraduationCapIcon, InfinityIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { cn } from "@/lib/utils"
 import {
@@ -15,7 +16,8 @@ import {
 import { Markdown } from "@/components/markdown"
 import type { Education } from "@/features/portfolio/types/education"
 
-export function EducationItem({ item }: { item: Education }) {
+export async function EducationItem({ item }: { item: Education }) {
+  const t = await getTranslations("a11y")
   const { start, end } = item.period
   const isOngoing = !end
 
@@ -51,14 +53,14 @@ export function EducationItem({ item }: { item: Education }) {
 
           <dl className="flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground">
             <div>
-              <dt className="sr-only">Study period</dt>
+              <dt className="sr-only">{t("studyPeriod")}</dt>
               <dd className="flex items-center gap-0.5 tabular-nums">
                 <span>{start}</span>
                 <span className="font-mono">—</span>
                 {isOngoing ? (
                   <InfinityIcon
                     className="size-4.5 translate-y-[0.5px]"
-                    aria-label="Present"
+                    aria-label={t("present")}
                     strokeWidth={1.5}
                   />
                 ) : (
@@ -76,7 +78,7 @@ export function EducationItem({ item }: { item: Education }) {
                 />
 
                 <div>
-                  <dt className="sr-only">Degree</dt>
+                  <dt className="sr-only">{t("degree")}</dt>
                   <dd>{item.degree}</dd>
                 </div>
               </>
@@ -91,7 +93,7 @@ export function EducationItem({ item }: { item: Education }) {
                 />
 
                 <div>
-                  <dt className="sr-only">Field of study</dt>
+                  <dt className="sr-only">{t("fieldOfStudy")}</dt>
                   <dd>{item.fieldOfStudy}</dd>
                 </div>
               </>

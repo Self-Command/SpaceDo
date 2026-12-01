@@ -1,0 +1,92 @@
+---
+title: 图标交换
+description: 通过缩放、模糊和淡入淡出过渡来制作图标交换动画。
+image: /brand/placeholder.png
+createdAt: 2026-05-18
+updatedAt: 2026-05-18
+---
+
+<ComponentPreview
+  name="icon-swap-demo"
+  openInV0Url="https://www.spacedo.org/r/icon-swap.json"
+/>
+
+<DocDependencies name="icon-swap" />
+
+## 使用场景
+
+- 复制切换到检查成功的按钮。
+- 切换按钮，例如播放和暂停。
+- 所选选项卡或选项后面的图标。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/icon-swap
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="icon-swap" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion
+```
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="icon-swap" title="components/icon-swap.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { IconSwap, IconSwapItem } from "@/components/icon-swap"
+```
+
+```tsx
+<IconSwap>
+  <IconSwapItem key={isCopied ? "check" : "copy"}>
+    {isCopied ? <CheckIcon /> : <CopyIcon />}
+  </IconSwapItem>
+</IconSwap>
+```
+
+每当图标需要交换时，更改 `IconSwapItem` 上的 `key`。
+
+## 成分
+
+使用以下组合构建 `IconSwap`
+
+```text
+IconSwap
+└── IconSwapItem
+    └── {icon}
+```
+
+## 致谢
+
+- [埃米尔·科瓦尔斯基](https://emilkowal.ski/ui/7-practical-animation-tips#7.-use-blur-when-nothing-else-works)

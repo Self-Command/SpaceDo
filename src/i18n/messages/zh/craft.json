@@ -1,0 +1,42 @@
+{
+  "tagline": "作品",
+  "title": "构建界面与交互。",
+  "metaDescription": "界面、动效与交互实验。",
+  "workbench": {
+    "label": "{section} / 工作台 {index}",
+    "status": "状态",
+    "inProgress": "制作中",
+    "figures": "作品",
+    "drawingNo": "图号 {index} / 暂无作品",
+    "reserved": "已预留",
+    "frame": "画框 {index}",
+    "sheetReserved": "此页留给完成的作品"
+  },
+  "empty": {
+    "title": "暂无已发布作品，更多正在制作中。",
+    "description": "这里将展示完成的作品：静帧、动态实验，以及它们背后的过程。不放占位项目，只放真正可以独立成立的作品。",
+    "note": "第一件真实作品完成后会出现在这里。在此之前，工作台保持开放。",
+    "browseBlocks": "浏览区块",
+    "buildLog": "构建日志",
+    "slots": {
+      "stills": {
+        "title": "静帧",
+        "description": "单帧、裁切与色彩研究。"
+      },
+      "motion": {
+        "title": "动态",
+        "description": "循环、节奏与交互测试。"
+      },
+      "process": {
+        "title": "过程",
+        "description": "草图、死路与决策记录。"
+      }
+    }
+  },
+  "item": {
+    "figure": "图 {number}",
+    "getCode": "获取代码",
+    "viewOnX": "在 X 查看",
+    "pickedBy": "Best Designs on X 精选"
+  }
+}

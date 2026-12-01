@@ -1,23 +1,7 @@
-import { markdownResponse } from "@/lib/markdown-response"
-import { EDUCATION } from "@/features/portfolio/data/education"
+import { getEducationMarkdown } from "@/features/llms/localized-content"
+import { createRootLlmsRoute } from "@/features/llms/root-route"
 
-const content = `# Education
+export const revalidate = 300
+export const dynamic = "force-dynamic"
 
-${EDUCATION.map((item) => {
-  const heading =
-    [item.degree, item.fieldOfStudy].filter(Boolean).join(", ") || item.school
-  const school = heading === item.school ? "" : ` | ${item.school}`
-  const skills = item.skills?.length
-    ? `\n\nSkills: ${item.skills.join(", ")}`
-    : ""
-  const description = item.description ? `\n\n${item.description.trim()}` : ""
-  return `## ${heading}${school}\n\nDuration: ${item.period.start} - ${item.period.end || "Present"}${skills}${description}`
-}).join("\n\n")}
-`
-
-export const revalidate = false
-export const dynamic = "force-static"
-
-export async function GET() {
-  return markdownResponse(content)
-}
+export const GET = createRootLlmsRoute(getEducationMarkdown)

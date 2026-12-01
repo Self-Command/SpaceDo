@@ -4,10 +4,19 @@ import { useEffect, useId, useRef, useState } from "react"
 import { useTextMorph } from "torph/react"
 
 import { InlineScript } from "@/components/inline-script"
+import {
+  formatClockOffset,
+  getClockOrder,
+  type ClockOffsetLabels,
+} from "@/features/portfolio/lib/time-format"
 
 import { IntroItem, IntroItemContent, IntroItemIcon } from "./intro-item"
 
-export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
+export function CurrentLocalTimeItem({
+  timeZone,
+  locale,
+  labels,
+}: CurrentLocalTimeItemProps) {
   const uid = useId()
   const ids = {
     hour: `lt-hour-${uid}`,
@@ -28,7 +37,12 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
     let timeout: ReturnType<typeof setTimeout>
 
     const updateTime = () => {
-      const { time, diff, hour, minute } = computeClock(timeZone)
+      const { time, diff, hour, minute } = computeClock(
+        timeZone,
+        locale,
+        labels,
+        formatClockOffset
+      )
       setTime(time)
       setDiffText(diff)
       setHandsPath(clockHandsPath(hour, minute))
@@ -43,7 +57,7 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
     updateTime()
 
     return () => clearTimeout(timeout)
-  }, [timeZone])
+  }, [labels, locale, timeZone])
 
   return (
     <IntroItem>
@@ -66,6 +80,11 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
       <IntroItemContent>
         {/* Split so each number rolls by place value; torph treats "11:05"
             as text because of the colon. */}
+        {getClockOrder(locale) === "period-time" && (
+          <>
+            <MorphText id={ids.period} value={time.period} />{" "}
+          </>
+        )}
         <MorphText id={ids.hour} value={time.hour} />
         <span
           ref={colonRef}
@@ -74,8 +93,13 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
         >
           :
         </span>
-        <MorphText id={ids.minute} value={time.minute} />{" "}
-        <MorphText id={ids.period} value={time.period} />
+        <MorphText id={ids.minute} value={time.minute} />
+        {getClockOrder(locale) === "time-period" && (
+          <>
+            {" "}
+            <MorphText id={ids.period} value={time.period} />
+          </>
+        )}
         <span
           id={ids.diff}
           className="text-muted-foreground"
@@ -86,7 +110,7 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
         </span>
       </IntroItemContent>
 
-      <InlineScript html={getInlineScript(timeZone, ids)} />
+      <InlineScript html={getInlineScript(timeZone, locale, labels, ids)} />
     </IntroItem>
   )
 }
@@ -112,6 +136,8 @@ function MorphText({ id, value }: { id: string; value: string }) {
 
 type CurrentLocalTimeItemProps = {
   timeZone: string
+  locale: string
+  labels: ClockOffsetLabels
 }
 
 type ClockIds = {
@@ -142,10 +168,15 @@ function clockHandsPath(hour: number, minute: number) {
   return `M12 12 L${hx} ${hy} M12 12 L${mx} ${my}`
 }
 
-function computeClock(timeZone: string) {
+function computeClock(
+  timeZone: string,
+  locale: string,
+  labels: ClockOffsetLabels,
+  formatOffset: typeof formatClockOffset
+) {
   const now = new Date()
 
-  const parts = new Intl.DateTimeFormat("en-US", {
+  const parts = new Intl.DateTimeFormat(locale, {
     timeZone,
     hour: "2-digit",
     minute: "2-digit",
@@ -167,10 +198,7 @@ function computeClock(timeZone: string) {
       new Date(now.toLocaleString("en-US", { timeZone: "UTC" })).getTime()) /
     60000
   const hoursDiff = Math.abs(targetOffset - viewerOffset) / 60
-  const diff =
-    hoursDiff < 1
-      ? " // same time"
-      : ` // ${Math.floor(hoursDiff)}h ${targetOffset > viewerOffset ? "ahead" : "behind"}`
+  const diff = formatOffset(labels, hoursDiff, targetOffset > viewerOffset)
 
   return {
     time,
@@ -193,13 +221,21 @@ function syncBlink(el: Element | null) {
 
 function runClockScript(
   timeZone: string,
+  locale: string,
+  labels: CurrentLocalTimeItemProps["labels"],
   ids: ClockIds,
   compute: typeof computeClock,
+  formatOffset: typeof formatClockOffset,
   handsPath: typeof clockHandsPath,
   sync: typeof syncBlink
 ) {
   try {
-    const { time, diff, hour, minute } = compute(timeZone)
+    const { time, diff, hour, minute } = compute(
+      timeZone,
+      locale,
+      labels,
+      formatOffset
+    )
     const setText = (id: string, text: string) => {
       const el = document.getElementById(id)
       if (el) el.textContent = text
@@ -219,6 +255,11 @@ function runClockScript(
 // Blocking inline script that paints the viewer-local clock before hydration
 // (Next.js "prevent flash before hydration"). Sharing `computeClock` with the
 // effect guarantees the pre-hydration value matches what React renders.
-function getInlineScript(timeZone: string, ids: ClockIds) {
-  return `(${runClockScript.toString()})(${JSON.stringify(timeZone)},${JSON.stringify(ids)},${computeClock.toString()},${clockHandsPath.toString()},${syncBlink.toString()})`
+function getInlineScript(
+  timeZone: string,
+  locale: string,
+  labels: CurrentLocalTimeItemProps["labels"],
+  ids: ClockIds
+) {
+  return `(${runClockScript.toString()})(${JSON.stringify(timeZone)},${JSON.stringify(locale)},${JSON.stringify(labels)},${JSON.stringify(ids)},${computeClock.toString()},${formatClockOffset.toString()},${clockHandsPath.toString()},${syncBlink.toString()})`
 }

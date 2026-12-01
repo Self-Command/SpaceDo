@@ -1,3 +1,5 @@
+import { localizedPath } from "@/i18n/path"
+import type { AppLocale } from "@/i18n/routing"
 import type { Person } from "schema-dts"
 
 import { SITE_INFO } from "@/config/site"
@@ -13,6 +15,10 @@ export const JSON_LD_ID = {
   website: `${SITE_INFO.url}/#website`,
   person: `${SITE_INFO.url}/#person`,
 } as const
+
+export function getWebsiteJsonLdId(locale: AppLocale) {
+  return `${SITE_INFO.url}${localizedPath(locale, "/")}#website`
+}
 
 export const personJsonLd: Person = {
   "@type": "Person",

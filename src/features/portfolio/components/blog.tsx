@@ -1,10 +1,11 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ArrowRightIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { PostItem } from "@/features/blog/components/post-item"
-import { getBlogPosts } from "@/features/doc/data/documents"
+import type { Doc } from "@/features/doc/types/document"
 import {
   Panel,
   PanelHeader,
@@ -15,15 +16,16 @@ import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy
 
 const ID = "blog"
 
-export function Blog() {
-  const allPosts = getBlogPosts()
+export async function Blog({ posts }: { posts: Doc[] }) {
+  const t = await getTranslations("home")
+  const nav = await getTranslations("nav")
 
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Blog</a>
-          <PanelTitleSup>({allPosts.length})</PanelTitleSup>
+          <a href={`#${ID}`}>{nav("blog")}</a>
+          <PanelTitleSup>({posts.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
@@ -35,7 +37,7 @@ export function Blog() {
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {allPosts.slice(0, 4).map((post) => (
+          {posts.slice(0, 4).map((post) => (
             <li
               key={post.slug}
               className={cn(
@@ -57,7 +59,7 @@ export function Blog() {
           nativeButton={false}
           render={<Link href="/blog" />}
         >
-          All posts
+          {t("blog.allPosts")}
           <ArrowRightIcon />
         </Button>
       </div>

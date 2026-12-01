@@ -1,0 +1,113 @@
+---
+title: 目录小地图
+description: 使用紧凑、可悬停的 TOC 小地图导航页面部分。
+image: /brand/placeholder.png
+createdAt: 2026-04-27
+updatedAt: 2026-04-27
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="toc-minimap-demo"
+  openInV0Url="https://www.spacedo.org/r/toc-minimap.json"
+/>
+
+<DocDependencies name="toc-minimap" />
+
+## 功能
+
+- 当读者滚动页面时，活动标题状态会更新。
+- 嵌套标题深度在小地图和扩展目录中都有体现。
+- 将鼠标悬停在小地图上会显示可滚动的目录。
+- 部分链接更新 URL 哈希并平滑滚动到目标标题。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/toc-minimap
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="toc-minimap" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [悬停卡](https://ui.shadcn.com/docs/components/base/hover-card)
+- [@soundcn/u-mini-map-open](https://www.soundcn.xyz/?sound=u-mini-map-open)
+- [@soundcn/use-sound](https://www.soundcn.xyz)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="toc-minimap" title="components/toc-minimap.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { TOCMinimap } from "@/components/toc-minimap"
+```
+
+```tsx
+<TOCMinimap items={toc} />
+```
+
+## API 参考
+
+### TOC小地图
+
+<AutoTypeTable
+  path="src/registry/components/toc-minimap/toc-minimap.tsx"
+  name="TOCMinimapProps"
+/>
+
+### TOCItemType
+
+<AutoTypeTable
+  path="src/registry/components/toc-minimap/toc-minimap.tsx"
+  name="TOCItemType"
+/>
+
+## 致谢
+
+- [概念](https://www.notion.com)
+- [维塞尔](https://vercel.com/kb)
+
+## 参考
+
+- [soundcn](https://www.soundcn.xyz) — u-mini-map-open 音效源。

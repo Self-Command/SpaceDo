@@ -5,6 +5,7 @@ import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodePhoneNumber, formatPhoneNumber } from "@/utils/string"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { PhoneIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -25,6 +26,7 @@ type PhoneItemProps = {
 }
 
 export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
+  const t = useTranslations("common")
   const id = useId()
   const isClient = useIsClient()
   const phoneNumberDecoded = decodePhoneNumber(phoneNumberB64)
@@ -41,7 +43,7 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
       },
     })
     success()
-    toast.add({ type: "success", title: "Phone number copied" })
+    toast.add({ type: "success", title: t("phoneCopied") })
   })
 
   return (

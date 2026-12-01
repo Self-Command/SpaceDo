@@ -1,4 +1,6 @@
+import type { Route } from "next"
 import Link from "next/link"
+import { getPathname } from "@/i18n/navigation"
 
 import type { Block } from "@/features/blocks/data/blocks"
 
@@ -10,13 +12,23 @@ type HeadingTypes = "h2" | "h3" | "h4"
 export function BlockItem({
   block,
   headingAs,
+  locale,
+  title = block.title,
+  description = block.description,
 }: {
   block: Block
   headingAs?: HeadingTypes
+  locale: "zh" | "en"
+  title?: string
+  description?: string
 }) {
   const Heading = headingAs ?? "h2"
   const Mockup = BLOCK_MOCKUPS[block.name]
   const category = block.categories?.[0]
+  const href = getPathname({
+    locale,
+    href: `/blocks/${category}/${block.name}`,
+  })
 
   return (
     <div className="group/block relative flex h-full flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent-muted">
@@ -31,14 +43,14 @@ export function BlockItem({
 
       <div className="flex flex-col gap-1 p-2">
         <Heading className="text-lg/snug font-medium text-balance">
-          <Link href={`/blocks/${category}/${block.name}`}>
+          <Link href={href as Route}>
             <span className="absolute inset-0" aria-hidden />
-            {block.title}
+            {title}
           </Link>
         </Heading>
 
-        {block.description && (
-          <p className="text-sm text-muted-foreground">{block.description}</p>
+        {description && (
+          <p className="text-sm text-muted-foreground">{description}</p>
         )}
       </div>
     </div>

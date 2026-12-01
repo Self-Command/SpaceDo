@@ -1,0 +1,96 @@
+{
+  "page": {
+    "title": "Blocks",
+    "description": "Beautifully designed, production-ready."
+  },
+  "all": "All",
+  "moreOnTheWay": "More blocks on the way…",
+  "empty": "No blocks found.",
+  "home": {
+    "notePrimary": "same deal,",
+    "noteSecondary": "bigger pieces",
+    "allBlocks": "All blocks"
+  },
+  "navigation": {
+    "previous": "Previous Block",
+    "next": "Next Block"
+  },
+  "ui": {
+    "preview": "Preview",
+    "code": "Code",
+    "mobile": "Mobile",
+    "tablet": "Tablet",
+    "desktop": "Desktop",
+    "openInNewTab": "Open in New Tab",
+    "refreshPreview": "Refresh Preview",
+    "theme": "Theme",
+    "searchTheme": "Search theme…",
+    "noResults": "No results found.",
+    "currentTheme": "Current theme",
+    "default": "Default",
+    "themeGroup": "{name} themes ({count})"
+  },
+  "categories": {
+    "marketing": "Marketing",
+    "application": "Application",
+    "ecommerce": "Ecommerce"
+  },
+  "items": {
+    "login-01": {
+      "title": "Login 01",
+      "description": "A simple login form."
+    },
+    "hero-01": {
+      "title": "Hero 01",
+      "description": "A hero section with a golden spiral background."
+    },
+    "blog-01": {
+      "title": "Blog 01",
+      "description": "A blog section with a grid layout."
+    },
+    "blog-02": {
+      "title": "Blog 02",
+      "description": "A blog section with a lined grid layout."
+    },
+    "testimonials-01": {
+      "title": "Testimonials 01",
+      "description": "A testimonials section with dual marquees."
+    },
+    "testimonials-02": {
+      "title": "Testimonials 02",
+      "description": "A testimonials section with a lined layout."
+    },
+    "experience-01": {
+      "title": "Experience 01",
+      "description": "A work experience section with a lined layout."
+    },
+    "team-01": {
+      "title": "Team 01",
+      "description": "A team section with glowing cards."
+    },
+    "metrics-01": {
+      "title": "Metrics 01",
+      "description": "A metrics section with a line chart."
+    },
+    "social-links-01": {
+      "title": "Social Links 01",
+      "description": "A social links section with a lined grid layout."
+    },
+    "social-proof-01": {
+      "title": "Social Proof 01",
+      "description": "A social proof section with a logos carousel."
+    },
+    "social-proof-02": {
+      "title": "Social Proof 02",
+      "description": "A social proof section with a logos swap."
+    },
+    "tech-stack-01": {
+      "title": "Tech Stack 01",
+      "description": "A tech stack section with categorized badges."
+    },
+    "not-found-01": {
+      "title": "Not Found 01",
+      "description": "A 404 page with a playable brick breaker game."
+    }
+  }
+}

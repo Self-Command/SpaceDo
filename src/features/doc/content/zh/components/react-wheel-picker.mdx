@@ -1,0 +1,152 @@
+---
+title: React 轮式拾取器
+description: 适用于 React 的类似 iOS 的轮式选择器，具有平滑的惯性滚动和无限循环支持。
+image: /brand/placeholder.png
+createdAt: 2025-05-16
+updatedAt: 2026-02-08
+---
+
+<ComponentPreview
+  name="wheel-picker-demo"
+  openInV0Url="https://www.spacedo.org/r/wheel-picker.json"
+/>
+
+<DocPullQuote
+  authorName="shadcn"
+  authorTagline="shadcn/ui 创作者"
+  url="https://x.com/shadcn/status/2057717991387869600"
+  quote="看看 @yourname 的滚轮选择器。它已经在注册表里，安装很快。"
+/>
+
+<DocDependencies name="wheel-picker" />
+
+## 功能
+
+构建于 [React Wheel Picker](https://www.spacedo.org) 之上 – 由 ▲ Vercel OSS 程序支持。
+
+- 自然的触摸滚动，具有平滑的惯性，鼠标拖动和滚动桌面。
+- 无限循环滚动。
+- 无样式核心，用于完整的样式定制。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/wheel-picker
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="wheel-picker" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install @ncdai/react-wheel-picker cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="wheel-picker" title="components/wheel-picker.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  WheelPicker,
+  WheelPickerWrapper,
+  type WheelPickerOption,
+} from "@/components/wheel-picker"
+```
+
+```tsx
+const options: WheelPickerOption[] = [
+  {
+    label: "React",
+    value: "react",
+  },
+  {
+    label: "Vue",
+    value: "vue",
+  },
+  {
+    label: "Angular",
+    value: "angular",
+    disabled: true,
+  },
+  {
+    label: "Svelte",
+    value: "svelte",
+  },
+]
+
+export function WheelPickerDemo() {
+  const [value, setValue] = useState("react")
+
+  return (
+    <WheelPickerWrapper>
+      <WheelPicker options={options} value={value} onValueChange={setValue} />
+    </WheelPickerWrapper>
+  )
+}
+```
+
+有关更多信息，请参阅 [React 轮式选取器](https://www.spacedo.org) 文档。
+
+## 成分
+
+使用以下组合构建 `WheelPicker`
+
+```text
+WheelPickerWrapper
+└── WheelPicker
+```
+
+## 示例
+
+### 多个选择器，无限循环
+
+<ComponentPreview
+  name="wheel-picker-demo"
+  openInV0Url="https://www.spacedo.org/r/wheel-picker.json"
+/>
+
+### React 钩子形式
+
+<ComponentPreview
+  name="wheel-picker-form-demo"
+  openInV0Url="https://www.spacedo.org/r/wheel-picker.json"
+/>
+
+## 无障碍
+
+- 全键盘导航和预输入搜索。

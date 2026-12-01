@@ -1,0 +1,98 @@
+---
+title: 文本交换
+description: 通过淡入淡出过渡在项目之间交换的动画文本。
+image: /brand/placeholder.png
+createdAt: 2026-02-19
+updatedAt: 2026-11-01
+---
+
+<ComponentPreview
+  name="text-swap-demo"
+  openInV0Url="https://www.spacedo.org/r/text-swap.json"
+/>
+
+<DocDependencies name="text-swap" />
+
+## 使用场景
+
+- 在首屏区域轮换角色或口号。
+- 在标题中切换词语。
+- 在产品演示中循环使用命令或关键字。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/text-swap
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="text-swap" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="text-swap" title="components/text-swap.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { TextSwap } from "@/components/text-swap"
+```
+
+```tsx
+<TextSwap>
+  <span>Developer</span>
+  <span>Designer</span>
+  <span>Creator</span>
+</TextSwap>
+```
+
+## API 参考
+
+### 文本交换
+
+<AutoTypeTable
+  path="src/registry/components/text-swap/text-swap.tsx"
+  name="TextSwapProps"
+/>
+
+## 无障碍
+
+- 使用`prefers-reduced-motion`，项目仍然循环但在原地淡出，不会移动或模糊。
+- 传递 `variants` 会替换此后备，因此自定义变体需要自己的变体。

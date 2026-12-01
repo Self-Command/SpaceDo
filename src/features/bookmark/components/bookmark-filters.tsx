@@ -1,20 +1,31 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import {
   BOOKMARK_CATEGORY_PARAMS,
   useBookmarkFilters,
   type BookmarkCategoryParam,
 } from "../lib/search-params"
 
-const CATEGORY_LABELS: Record<BookmarkCategoryParam, string> = {
-  article: "Article",
-  course: "Course",
-  book: "Book",
-  reference: "Reference",
-  "ui-library": "UI Library",
-  software: "Software",
-  inspiration: "Inspiration",
-}
+const CATEGORY_LABEL_KEYS = {
+  article: "filters.article",
+  course: "filters.course",
+  book: "filters.book",
+  reference: "filters.reference",
+  "ui-library": "filters.ui-library",
+  software: "filters.software",
+  inspiration: "filters.inspiration",
+} as const satisfies Record<
+  BookmarkCategoryParam,
+  | "filters.article"
+  | "filters.course"
+  | "filters.book"
+  | "filters.reference"
+  | "filters.ui-library"
+  | "filters.software"
+  | "filters.inspiration"
+>
 
 function FilterTab({
   active,
@@ -38,6 +49,7 @@ function FilterTab({
 }
 
 export function BookmarkFilters() {
+  const t = useTranslations("bookmarks")
   const [filters, setFilters] = useBookmarkFilters()
 
   return (
@@ -48,14 +60,14 @@ export function BookmarkFilters() {
         aria-labelledby="bookmark-category-filter-label"
       >
         <span id="bookmark-category-filter-label" className="sr-only">
-          Filter by category
+          {t("filters.label")}
         </span>
 
         <FilterTab
           active={filters.category === null}
           onClick={() => setFilters({ category: null })}
         >
-          All
+          {t("filters.all")}
         </FilterTab>
 
         {BOOKMARK_CATEGORY_PARAMS.map((category) => (
@@ -64,7 +76,7 @@ export function BookmarkFilters() {
             active={filters.category === category}
             onClick={() => setFilters({ category })}
           >
-            {CATEGORY_LABELS[category]}
+            {t(CATEGORY_LABEL_KEYS[category])}
           </FilterTab>
         ))}
       </div>

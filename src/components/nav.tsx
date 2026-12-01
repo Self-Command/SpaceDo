@@ -1,6 +1,5 @@
 import React from "react"
-import type { Route } from "next"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 
 import type { NavItem } from "@/types/nav"
 import { cn } from "@/lib/utils"
@@ -11,7 +10,7 @@ export function Nav({
   className,
   exactMatch = false,
 }: {
-  items: NavItem<Route>[]
+  items: NavItem[]
   activeId?: string
   className?: string
   exactMatch?: boolean
@@ -50,7 +49,7 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "text-sm font-medium tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground",
+        "shrink-0 text-sm font-medium tracking-wide whitespace-nowrap text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground",
         className
       )}
       {...props}

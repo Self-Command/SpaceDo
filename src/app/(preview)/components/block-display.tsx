@@ -9,9 +9,18 @@ import {
   getRegistryItem,
 } from "@/lib/registry"
 import { BlockViewer } from "@/app/(preview)/components/block-viewer"
+import type { BlockViewerLabels } from "@/app/(preview)/components/block-viewer"
 import { getCachedThemes } from "@/app/(preview)/lib/get-themes"
 
-export async function BlockDisplay({ name }: { name: string }) {
+export async function BlockDisplay({
+  name,
+  labels,
+  blockDescription,
+}: {
+  name: string
+  labels: BlockViewerLabels
+  blockDescription: string
+}) {
   const item = await getCachedRegistryItem(name)
 
   if (!item?.files) {
@@ -27,6 +36,8 @@ export async function BlockDisplay({ name }: { name: string }) {
   return (
     <BlockViewer
       item={item}
+      labels={labels}
+      blockDescription={blockDescription}
       tree={tree}
       highlightedFiles={highlightedFiles}
       themes={themes}

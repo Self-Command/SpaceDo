@@ -2,6 +2,7 @@
 
 import { memo, useRef } from "react"
 import { useInView, usePageInView } from "motion/react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -47,6 +48,7 @@ const TESTIMONIALS_2_FILTERED = TESTIMONIALS_2.filter(
 )
 
 export function Testimonials() {
+  const t = useTranslations("home")
   const ref = useRef<HTMLDivElement>(null)
   const isPageInView = usePageInView()
   const isInView = useInView(ref)
@@ -61,7 +63,7 @@ export function Testimonials() {
 
       <div className="flex items-center justify-center py-4">
         <h2 className="text-center text-sm/none font-medium tracking-wide text-muted-foreground uppercase">
-          Trusted by top builders on 𝕏
+          {t("handwritten.trustedBy")}
         </h2>
       </div>
 
@@ -120,9 +122,9 @@ export function Testimonials() {
         aria-hidden
       >
         <span className="-rotate-3">
-          made my day,
+          {t("handwritten.madeMyDay")}
           <span className="block" />
-          keeps me going
+          {t("handwritten.keepsMeGoing")}
         </span>
         <HandwrittenArrow className="mt-2 -rotate-3" />
       </HandwrittenNote>

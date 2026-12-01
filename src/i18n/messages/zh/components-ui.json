@@ -1,0 +1,53 @@
+{
+  "common": {
+    "home": "首页",
+    "list": "列表",
+    "showcase": "展示",
+    "trustedRegistry": "可信注册表"
+  },
+  "page": {
+    "title": "组件",
+    "tagline": "组件",
+    "description": "像素级精准，独特设计。",
+    "count": "{count} 个组件"
+  },
+  "benefits": {
+    "aria": "组件优势",
+    "builtWithCare": {
+      "title": "用心打造",
+      "description": "每个像素与交互都经过细致打磨。"
+    },
+    "oneCommand": {
+      "title": "一条命令安装",
+      "description": "用一条 shadcn 命令添加组件。"
+    },
+    "yours": {
+      "title": "真正归你所有",
+      "description": "源码就在你的仓库里，可以自由调整。"
+    },
+    "agentReady": {
+      "title": "面向智能体",
+      "description": "Markdown 文档帮助智能体正确使用每个组件。"
+    }
+  },
+  "sponsors": {
+    "title": "赞助",
+    "tagline": "赞助",
+    "heading": "来自社区的支持。",
+    "description": "感谢赞助者让这份开源工作得以持续。",
+    "cta": "赞助我的工作",
+    "individual": "个人赞助者",
+    "logo": "{name} 标志",
+    "tiers": {
+      "platinum": "白金赞助者",
+      "gold": "黄金赞助者",
+      "silver": "白银赞助者",
+      "osp": "开源计划"
+    }
+  },
+  "showcase": {
+    "title": "组件展示",
+    "tagline": "组件展示",
+    "description": "像素级精准，独特设计。"
+  }
+}

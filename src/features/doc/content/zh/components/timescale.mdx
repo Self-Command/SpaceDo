@@ -1,0 +1,141 @@
+---
+title: 时间尺度
+description: 标尺式时间线，用于沿水平或垂直轴绘制里程碑。
+image: /brand/placeholder.png
+createdAt: 2026-07-25
+updatedAt: 2026-07-25
+---
+
+<ComponentPreview
+  className="**:data-[slot=preview]:px-0"
+  name="timescale-demo"
+  openInV0Url="https://www.spacedo.org/r/timescale.json"
+/>
+
+<DocDependencies name="timescale" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/timescale
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="timescale" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource name="timescale" title="components/timescale.tsx" />
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  TimescaleAge,
+  TimescaleContent,
+  TimescaleHeader,
+  TimescaleIntroScroll,
+  TimescaleItem,
+  TimescaleRail,
+  TimescaleRoot,
+  TimescaleTick,
+  TimescaleTrack,
+  TimescaleViewport,
+  TimescaleYear,
+} from "@/components/timescale"
+```
+
+```tsx
+<TimescaleIntroScroll>
+  <TimescaleRoot>
+    <TimescaleHeader>
+      <TimescaleAge />
+      <TimescaleYear />
+    </TimescaleHeader>
+
+    <TimescaleViewport>
+      <TimescaleTrack>
+        <TimescaleRail />
+
+        <TimescaleItem>
+          <TimescaleTick />
+          <TimescaleAge />
+          <TimescaleYear />
+          <TimescaleContent />
+        </TimescaleItem>
+      </TimescaleTrack>
+    </TimescaleViewport>
+  </TimescaleRoot>
+</TimescaleIntroScroll>
+```
+
+## 成分
+
+使用以下组合构建 `Timescale`
+
+```text
+TimescaleRoot
+├── TimescaleHeader
+│   ├── TimescaleAge
+│   └── TimescaleYear
+└── TimescaleViewport
+    └── TimescaleTrack
+        ├── TimescaleRail
+        └── TimescaleItem
+            ├── TimescaleTick
+            ├── TimescaleAge
+            ├── TimescaleYear
+            └── TimescaleContent
+```
+
+包裹在 `TimescaleIntroScroll` 中以将水平 `Timescale` 滚动到安装上的最新项目，尊重 `prefers-reduced-motion`。
+
+## API 参考
+
+### 时间刻度根
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="TimescaleRootProps"
+/>
+
+## 致谢
+
+- [邪恶的兔子](https://lifeline.evilrabbit.com)

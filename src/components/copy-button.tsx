@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import type { Event } from "@/lib/events"
 import { trackEvent } from "@/lib/events"
 import type { CopyButtonProps } from "@/registry/components/copy-button"
@@ -12,8 +14,11 @@ export function CopyButton({
 }: CopyButtonProps & {
   event?: Event["name"]
 }) {
+  const t = useTranslations("common")
+
   return (
     <CopyButtonPrimitive
+      aria-label={t("copy")}
       variant="secondary"
       size={size}
       onCopySuccess={(copiedValue) => {

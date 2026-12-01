@@ -1,0 +1,105 @@
+---
+title: 品牌资产菜单
+description: 用于复制品牌 SVG 和打开资产链接的上下文菜单。
+image: /brand/placeholder.png
+createdAt: 2026-05-07
+updatedAt: 2026-05-07
+---
+
+<ComponentPreview
+  name="brand-assets-menu-demo"
+  openInV0Url="https://www.spacedo.org/r/brand-assets-menu.json"
+/>
+
+<DocDependencies name="brand-assets-menu" />
+
+## 功能
+
+- 将标记和标识 SVG 复制到剪贴板并带有 Toast 反馈。
+- 从一个菜单链接到品牌指南和资产下载。
+- 包裹任何元素以将其用作右键单击或按住触发器。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/brand-assets-menu
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="brand-assets-menu" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install cn lucide-react @rexa-developer/tiks
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>安装所需组件</Step>
+
+- [上下文菜单](https://ui.shadcn.com/docs/components/base/context-menu)
+- [祝酒](https://ui.shadcn.com/docs/components/base/toast)
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="brand-assets-menu"
+  title="components/brand-assets-menu.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { BrandAssetsMenu } from "@/components/brand-assets-menu"
+```
+
+```tsx
+<BrandAssetsMenu
+  logomark={<BrandMark />}
+  logomarkSVG="<svg>...</svg>"
+  logotypeSVG="<svg>...</svg>"
+  brandGuidelinesURL="https://www.spacedo.org/blog"
+  brandAssetsURL="/brand/placeholder.png"
+>
+  <Link />
+</BrandAssetsMenu>
+```
+
+## API 参考
+
+### 品牌资产菜单
+
+<AutoTypeTable
+  path="src/registry/components/brand-assets-menu/brand-assets-menu.tsx"
+  name="BrandAssetsMenuProps"
+/>

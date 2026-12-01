@@ -1,10 +1,14 @@
+import { getTranslations } from "next-intl/server"
+
 import { LogosCarousel } from "@/registry/components/logos-carousel"
 import { SPONSORS } from "@/features/sponsor/data"
 
 import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
 import { Panel } from "./panel"
 
-export function SponsorsCarousel() {
+export async function SponsorsCarousel() {
+  const t = await getTranslations("home")
+
   return (
     <Panel className="@container screen-line-bottom-none screen-line-top-none">
       <div className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-3 *:border-r *:border-dashed *:border-line @2xl:grid-cols-4">
@@ -16,7 +20,7 @@ export function SponsorsCarousel() {
       <div className="flex justify-center">
         <div className="bg-background px-2 py-4">
           <h2 className="text-center text-sm/none font-medium tracking-wide text-muted-foreground uppercase">
-            Proudly supported by
+            {t("sponsors.proudlySupportedBy")}
           </h2>
         </div>
       </div>
@@ -50,7 +54,7 @@ export function SponsorsCarousel() {
         className="top-6 right-full mr-3 hidden w-20 flex-col items-end lg:flex"
         aria-hidden
       >
-        <span className="-rotate-6">big thanks</span>
+        <span className="-rotate-6">{t("handwritten.bigThanks")}</span>
         <HandwrittenArrow className="size-7 -scale-x-100 -rotate-6" />
       </HandwrittenNote>
     </Panel>

@@ -1,9 +1,8 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import type { Route } from "next"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
 
 import type { NavItem } from "@/types/nav"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -15,7 +14,7 @@ import {
 } from "@/components/ui/popover"
 import { haptic } from "@/registry/lib/haptic"
 
-export function NavMobile({ items }: { items: NavItem<Route>[] }) {
+export function NavMobile({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false)
 
   const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
@@ -73,12 +72,14 @@ export default NavMobile
 function NavMobileTrigger(
   props: Omit<React.ComponentProps<typeof Button>, "children">
 ) {
+  const t = useTranslations("common")
+
   return (
     <Button
       className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent"
       variant="ghost"
       size="icon-sm"
-      aria-label="Toggle Menu"
+      aria-label={t("toggleMenu")}
       {...props}
     >
       <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:translate-y-0.75 group-data-popup-open:rotate-45" />

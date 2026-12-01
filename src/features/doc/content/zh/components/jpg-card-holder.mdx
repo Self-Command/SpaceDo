@@ -1,0 +1,97 @@
+---
+title: JPG 卡夹
+description: JPG 文件形状的皮革卡夹，可拉出卡片。
+image: /brand/placeholder.png
+createdAt: 2026-09-18
+updatedAt: 2026-09-18
+---
+
+<ComponentPreview
+  className="**:data-[slot=component-preview]:pt-32"
+  name="jpg-card-holder-demo"
+  openInV0Url="https://www.spacedo.org/r/jpg-card-holder.json"
+/>
+
+<DocDependencies name="jpg-card-holder" />
+
+## 功能
+
+- 悬停或点击以提起卡片和折叠的角。
+- 向上拖动卡片将其拉出。释放时它会滑回。
+
+## 使用场景
+
+- 作品集上的互动英雄插图。
+- 关于页面上有趣的细节。
+
+## 安装
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @yourname/jpg-card-holder
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="jpg-card-holder" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>安装以下依赖</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>添加 cn 辅助函数</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>将以下代码复制并粘贴到项目中</Step>
+
+<ComponentSource
+  name="jpg-card-holder"
+  title="components/jpg-card-holder.tsx"
+/>
+
+<Step>更新导入路径以匹配项目配置</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { JpgCardHolder } from "@/components/jpg-card-holder"
+```
+
+```tsx
+<JpgCardHolder />
+```
+
+## 无障碍
+
+- 装饰性，因此对辅助技术来说是隐藏的。
+- 使用 `prefers-reduced-motion` 时，悬停不会移动任何内容，卡片返回时不会反弹。
+
+## 致谢
+
+- [tern®](https://in.tern.et/products/jpg-file-card-holder-gift)

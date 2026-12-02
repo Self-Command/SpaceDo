@@ -46,7 +46,7 @@
       "target": "@hooks/use-sound-enabled.ts"
     }
   ],
-  "docs": "https://www.spacedo.org/components/spotlight-logo",
+  "docs": "https://dev.spacedo.org/components/spotlight-logo",
   "categories": [
     "effects"
   ],

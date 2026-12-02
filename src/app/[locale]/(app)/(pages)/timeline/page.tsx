@@ -13,6 +13,7 @@ import {
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { TimescaleIntroScroll } from "@/registry/components/timescale"
+import { getPublicMarketingContent } from "@/features/content/marketing-content"
 import { Timeline } from "@/features/portfolio/components/timeline"
 import { TIMELINE_MILESTONES } from "@/features/portfolio/data/timeline"
 
@@ -35,6 +36,13 @@ export default async function TimelinePage({
   if (!hasLocale(routing.locales, requestedLocale)) notFound()
   const t = await getTranslations("timeline")
   const nav = await getTranslations("nav")
+  const marketing = await getPublicMarketingContent(requestedLocale)
+  const milestones = marketing?.timeline.length
+    ? marketing.timeline.map((item) => ({
+        year: item.year,
+        content: item.content,
+      }))
+    : TIMELINE_MILESTONES
 
   return (
     <>
@@ -60,7 +68,7 @@ export default async function TimelinePage({
       <div className="h-4" />
       <div className="screen-line-top h-3" />
 
-      {TIMELINE_MILESTONES.length === 0 ? (
+      {milestones.length === 0 ? (
         <div className="screen-line-top screen-line-bottom p-8 text-center">
           <p className="font-mono text-sm">{t("empty.title")}</p>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -70,10 +78,18 @@ export default async function TimelinePage({
       ) : (
         <>
           <TimescaleIntroScroll>
-            <Timeline orientation="horizontal" className="hidden md:flex" />
+            <Timeline
+              milestones={milestones}
+              orientation="horizontal"
+              className="hidden md:flex"
+            />
           </TimescaleIntroScroll>
 
-          <Timeline orientation="vertical" className="px-4 md:hidden" />
+          <Timeline
+            milestones={milestones}
+            orientation="vertical"
+            className="px-4 md:hidden"
+          />
         </>
       )}
 

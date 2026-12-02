@@ -16,7 +16,7 @@
       "target": "@components/wallet.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/wallet",
+  "docs": "https://dev.spacedo.org/components/wallet",
   "categories": [
     "illustrations"
   ],

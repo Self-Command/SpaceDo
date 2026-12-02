@@ -32,6 +32,8 @@
     "empty": "暂无数据"
   },
   "status": {
+    "disabledTitle": "编程统计已关闭",
+    "disabledDescription": "管理员已在后台关闭编程统计展示。",
     "notConfiguredTitle": "尚未配置 WakaTime",
     "notConfiguredDescription": "配置 WAKATIME_API_KEY 后，这里会展示真实的编程统计。",
     "upstreamErrorTitle": "暂时无法获取 WakaTime 数据",

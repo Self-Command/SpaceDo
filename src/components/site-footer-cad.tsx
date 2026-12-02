@@ -11,6 +11,10 @@ import {
   getPublicProfile,
   getPublicSocialLinks,
 } from "@/features/content/public-content"
+import {
+  getPublicFooter,
+  type FooterLink,
+} from "@/features/content/site-config-content"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
 // Imported here rather than through `@/config/site`, which client components
@@ -38,9 +42,10 @@ const SITE_TITLE = BRAND_NAME
 
 export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
   const t = await getTranslations({ locale, namespace: "footer" })
-  const [profile, socialLinks] = await Promise.all([
+  const [profile, socialLinks, footerOverride] = await Promise.all([
     getPublicProfile(locale),
     getPublicSocialLinks(),
+    getPublicFooter(),
   ])
   const byPlatform = new Map(socialLinks.map((link) => [link.platform, link]))
   const xLink = byPlatform.get("x") ?? {
@@ -55,6 +60,13 @@ export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
     handle: SOCIAL.bilibili.handle,
     url: SOCIAL.bilibili.href,
   }
+  const footerLinks: FooterLink[] = footerOverride?.links ?? [
+    { label: "X", href: xLink.url },
+    { label: "GitHub", href: githubLink.url },
+    { label: "Bilibili", href: bilibiliLink.url },
+  ]
+  const footerTitle = footerOverride?.title ?? SITE_TITLE
+  const footerDescription = footerOverride?.description ?? t("subtitle")
 
   const build = getBuildInfo()
   const stack = getStack()
@@ -71,10 +83,10 @@ export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
         <div className="relative">
           <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
             <span className="text-3xl/none font-medium text-background [-webkit-text-stroke:1px_var(--foreground)] [paint-order:stroke_fill]">
-              {SITE_TITLE}
+              {footerTitle}
             </span>
             <span className="text-sm text-muted-foreground">
-              {t("subtitle")}
+              {footerDescription}
             </span>
           </div>
 
@@ -209,38 +221,36 @@ export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
 
             <Field label={t("links")}>
               <ul className="flex flex-col gap-1">
-                <li>
-                  <a
-                    className="link-underline"
-                    href={xLink.url}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    X
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="link-underline"
-                    href={githubLink.url}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="link-underline"
-                    href={bilibiliLink.url}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Bilibili
-                  </a>
-                </li>
+                {footerLinks.map((link) => (
+                  <li key={`${link.label}:${link.href}`}>
+                    <FooterAnchor link={link} />
+                  </li>
+                ))}
               </ul>
             </Field>
+
+            {footerOverride?.columns.map((column, index) => (
+              <Field
+                className="col-span-2"
+                key={`${index}:${column.title}`}
+                label={column.title}
+              >
+                <div className="flex flex-col gap-2">
+                  {column.body && (
+                    <p className="text-muted-foreground">{column.body}</p>
+                  )}
+                  {column.links.length > 0 && (
+                    <ul className="flex flex-col gap-1">
+                      {column.links.map((link) => (
+                        <li key={`${link.label}:${link.href}`}>
+                          <FooterAnchor link={link} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </Field>
+            ))}
 
             <Field label={t("approvedBy")}>
               <div className="flex h-full flex-col justify-end gap-2">
@@ -251,6 +261,12 @@ export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
               </div>
             </Field>
           </dl>
+
+          {footerOverride?.copyright && (
+            <p className="border-t border-line px-4 py-3 text-xs text-muted-foreground">
+              {footerOverride.copyright}
+            </p>
+          )}
         </div>
       </div>
 
@@ -259,6 +275,20 @@ export async function SiteFooterCad({ locale }: { locale: "zh" | "en" }) {
       <div className="h-(--fade-bottom-height)" />
       <div className="pb-[env(safe-area-inset-bottom,0)]" />
     </footer>
+  )
+}
+
+function FooterAnchor({ link }: { link: FooterLink }) {
+  const external = /^https?:\/\//i.test(link.href)
+
+  return (
+    <a
+      className="link-underline"
+      href={link.href}
+      {...(external ? { target: "_blank", rel: "noopener" } : {})}
+    >
+      {link.label}
+    </a>
   )
 }
 

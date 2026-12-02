@@ -16,7 +16,7 @@
       "target": "@components/bookshelf.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/bookshelf",
+  "docs": "https://dev.spacedo.org/components/bookshelf",
   "categories": [
     "illustrations"
   ],

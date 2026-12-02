@@ -1,5 +1,7 @@
 export * from "./auth"
 export * from "./blog"
+export * from "./marketing"
 export * from "./media"
 export * from "./portfolio"
 export * from "./seo"
+export * from "./site-config"

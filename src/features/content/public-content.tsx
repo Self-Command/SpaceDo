@@ -210,13 +210,19 @@ export async function getPublicBookmarks(
 
 export async function getPublicSiteSettings(): Promise<SiteSettingsData> {
   if ((await getContentSource()) !== "ready") {
-    return { homeSections: {}, siteSeo: {} }
+    return {
+      homeSections: {},
+      siteSeo: {},
+    }
   }
 
   try {
     return await getSiteSettings()
   } catch {
-    return { homeSections: {}, siteSeo: {} }
+    return {
+      homeSections: {},
+      siteSeo: {},
+    }
   }
 }
 

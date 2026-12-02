@@ -15,7 +15,7 @@
       "target": "@components/mobius-loop-icon.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/mobius-loop-icon",
+  "docs": "https://dev.spacedo.org/components/mobius-loop-icon",
   "categories": [
     "effects"
   ],

@@ -2,6 +2,10 @@ import "server-only"
 
 import { unstable_cache } from "next/cache"
 
+import type { AnalyticsSettings } from "@/features/content/content-config"
+
+import { getContentConfig, PORTFOLIO_TAG } from "./queries"
+
 type ISODateString = string
 
 export type InsightsSummary = {
@@ -39,11 +43,21 @@ const TOP_PAGES_LIMIT = 10
 
 async function fetchInsights<T>(
   endpoint: string,
+  config: AnalyticsSettings,
   range?: DateRange
 ): Promise<T | null> {
   try {
+    const projectId =
+      config.openpanelProjectId.trim() || process.env.OPENPANEL_PROJECT_ID
+    const clientId =
+      config.openpanelClientId.trim() || process.env.OPENPANEL_CLIENT_ID
+    const clientSecret =
+      config.openpanelClientSecret.trim() || process.env.OPENPANEL_CLIENT_SECRET
+
+    if (!projectId || !clientId || !clientSecret) return null
+
     const url = new URL(
-      `https://api.openpanel.dev/insights/${process.env.OPENPANEL_PROJECT_ID}/${endpoint}`
+      `https://api.openpanel.dev/insights/${projectId}/${endpoint}`
     )
 
     if (range) {
@@ -53,8 +67,8 @@ async function fetchInsights<T>(
 
     const res = await fetch(url, {
       headers: {
-        "openpanel-client-id": process.env.OPENPANEL_CLIENT_ID!,
-        "openpanel-client-secret": process.env.OPENPANEL_CLIENT_SECRET!,
+        "openpanel-client-id": clientId,
+        "openpanel-client-secret": clientSecret,
       },
     })
 
@@ -73,8 +87,11 @@ async function fetchInsights<T>(
  * defaults to 30. The endpoint ignores `limit` and ranks by sessions, so every
  * row comes back and is re-ranked by views here.
  */
-async function fetchTopPages(range: DateRange): Promise<InsightsPage[]> {
-  const pages = await fetchInsights<InsightsPage[]>("pages", range)
+async function fetchTopPages(
+  range: DateRange,
+  config: AnalyticsSettings
+): Promise<InsightsPage[]> {
+  const pages = await fetchInsights<InsightsPage[]>("pages", config, range)
 
   return (pages ?? [])
     .map(({ path, pageviews }) => ({ path, pageviews }))
@@ -84,7 +101,10 @@ async function fetchTopPages(range: DateRange): Promise<InsightsPage[]> {
 
 export const getInsights = unstable_cache(
   async (): Promise<InsightsResponse | null> => {
-    const overview = await fetchInsights<OverviewResponse>("overview")
+    const config = (await getContentConfig()).analytics
+    if (!config.enabled || !config.insightsEnabled) return null
+
+    const overview = await fetchInsights<OverviewResponse>("overview", config)
 
     if (overview === null) {
       return null
@@ -97,9 +117,11 @@ export const getInsights = unstable_cache(
       series: overview.series.filter(
         (item) => item.date.slice(0, 10) < overview.endDate
       ),
-      topPages: await fetchTopPages(overview),
+      topPages: config.showTopPages
+        ? await fetchTopPages(overview, config)
+        : [],
     }
   },
   ["openpanel-insights"],
-  { revalidate: 86400 } // 1 day
+  { revalidate: 86400, tags: [PORTFOLIO_TAG] } // 1 day
 )

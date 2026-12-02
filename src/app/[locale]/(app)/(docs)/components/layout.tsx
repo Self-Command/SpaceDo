@@ -1,9 +1,9 @@
 import type { Route } from "next"
 import { getLocale } from "next-intl/server"
 
+import { getPublicComponentDocs } from "@/features/content/registry-content"
 import { DocGrid, DocLeftCol } from "@/features/doc/components/doc-layout"
 import { DocPageRoot } from "@/features/doc/components/doc-page-root"
-import { getComponentDocs } from "@/features/doc/data/documents"
 
 import { Sidebar, SidebarContent } from "./sidebar"
 
@@ -13,7 +13,7 @@ export default async function ComponentDocsLayout({
   children: React.ReactNode
 }) {
   const locale = await getLocale()
-  const componentDocs = getComponentDocs(locale)
+  const componentDocs = (await getPublicComponentDocs(locale))
     .slice()
     .sort((a, b) =>
       a.metadata.title.localeCompare(b.metadata.title, "en", {

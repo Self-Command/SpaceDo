@@ -25,6 +25,7 @@ import { CarbonAds } from "@/components/carbon-ads"
 import { MDX } from "@/components/mdx"
 import { TOCInline } from "@/components/toc-inline"
 import { TOCMinimap } from "@/components/toc-minimap"
+import { getPublicComponentDocs } from "@/features/content/registry-content"
 import { DocFeedback } from "@/features/doc/components/doc-feedback"
 import { DocKeyboardShortcuts } from "@/features/doc/components/doc-keyboard-shortcuts"
 import {
@@ -37,11 +38,7 @@ import { DocShareMenu } from "@/features/doc/components/doc-share-menu"
 import { DocSponsorCallout } from "@/features/doc/components/doc-sponsor-callout"
 import { DocSponsors } from "@/features/doc/components/doc-sponsors"
 import { DocSponsorsRail } from "@/features/doc/components/doc-sponsors-rail"
-import {
-  findNeighbour,
-  getComponentDocs,
-  getDocBySlug,
-} from "@/features/doc/data/documents"
+import { findNeighbour, getComponentDocs } from "@/features/doc/data/documents"
 import { withLicenseSection } from "@/features/doc/lib/component-license"
 import type { Doc } from "@/features/doc/types/document"
 
@@ -65,7 +62,8 @@ export async function generateMetadata({
   const slug = (await params).slug
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const doc = getDocBySlug(slug, locale)
+  const docs = await getPublicComponentDocs(locale)
+  const doc = docs.find((item) => item.slug === slug)
 
   if (!doc || doc.metadata.category !== "components") {
     return notFound()
@@ -159,7 +157,8 @@ export default async function Page({
   if (!hasLocale(routing.locales, locale)) notFound()
   const t = await getTranslations("a11y")
   const uiT = await getTranslations("componentsUi")
-  const doc = getDocBySlug(slug, locale)
+  const docs = await getPublicComponentDocs(locale)
+  const doc = docs.find((item) => item.slug === slug)
 
   if (!doc) {
     notFound()
@@ -172,13 +171,11 @@ export default async function Page({
   const content = withLicenseSection(doc.content)
   const toc = getTableOfContents(content)
 
-  const allDocs = getComponentDocs(locale)
-    .slice()
-    .sort((a, b) =>
-      a.metadata.title.localeCompare(b.metadata.title, locale, {
-        sensitivity: "base",
-      })
-    )
+  const allDocs = docs.slice().sort((a, b) =>
+    a.metadata.title.localeCompare(b.metadata.title, locale, {
+      sensitivity: "base",
+    })
+  )
   const { previous, next } = findNeighbour(allDocs, slug)
 
   return (

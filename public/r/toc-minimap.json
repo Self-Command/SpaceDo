@@ -49,7 +49,7 @@
       "target": "@hooks/use-sound-enabled.ts"
     }
   ],
-  "docs": "https://www.spacedo.org/components/toc-minimap",
+  "docs": "https://dev.spacedo.org/components/toc-minimap",
   "categories": [
     "navigation"
   ],

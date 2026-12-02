@@ -12,7 +12,7 @@
       "target": "@components/timescale.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/timescale",
+  "docs": "https://dev.spacedo.org/components/timescale",
   "categories": [
     "data-display"
   ],

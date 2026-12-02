@@ -28,7 +28,7 @@
       "target": "@hooks/use-copy-to-clipboard.ts"
     }
   ],
-  "docs": "https://www.spacedo.org/components/copy-button",
+  "docs": "https://dev.spacedo.org/components/copy-button",
   "categories": [
     "utilities"
   ],

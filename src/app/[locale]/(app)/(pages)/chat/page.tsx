@@ -14,6 +14,8 @@ import {
 } from "@/components/page-heading"
 import { Chat } from "@/features/chat/components/chat"
 import { CONTACT_EMAIL } from "@/features/chat/config"
+import { DEFAULT_CONTENT_CONFIG } from "@/features/content/content-config"
+import { getContentConfig } from "@/features/portfolio/data/queries"
 
 export const dynamic = "force-dynamic"
 
@@ -44,7 +46,15 @@ export default async function ChatPage({
     getTranslations("chat"),
     getTranslations("nav"),
   ])
-  const enabled = Boolean(process.env.OPENROUTER_API_KEY)
+  let chatConfig = DEFAULT_CONTENT_CONFIG.chat
+  try {
+    chatConfig = (await getContentConfig()).chat
+  } catch {
+    // Keep the public page usable while the CMS database is unavailable.
+  }
+  const enabled =
+    chatConfig.enabled &&
+    Boolean(chatConfig.apiKey || process.env.OPENROUTER_API_KEY)
 
   return (
     <>

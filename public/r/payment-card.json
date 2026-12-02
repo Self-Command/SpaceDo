@@ -15,7 +15,7 @@
       "target": "@components/payment-card.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/payment-card",
+  "docs": "https://dev.spacedo.org/components/payment-card",
   "categories": [
     "illustrations"
   ],

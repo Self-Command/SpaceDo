@@ -20,7 +20,7 @@
       "target": "@components/share-menu.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/share-menu",
+  "docs": "https://dev.spacedo.org/components/share-menu",
   "categories": [
     "menus"
   ],

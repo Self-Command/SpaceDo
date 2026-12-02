@@ -10,15 +10,20 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import type { PublicNumber } from "@/features/content/site-config-content"
 import { Panel } from "@/features/portfolio/components/panel"
-import { NUMBERS } from "@/features/portfolio/data/numbers"
 
 const ID = "numbers"
 
-export async function Numbers() {
+export async function Numbers({ items }: { items: PublicNumber[] }) {
   const t = await getTranslations("home")
   const locale = toFormatLocale(await getLocale())
-  const { githubStars, npmDownloads, pageViews, xFollowers } = NUMBERS
+  const labels: Record<string, string> = {
+    githubStars: t("numbers.githubStars"),
+    npmDownloads: t("numbers.npmDownloads"),
+    pageViews: t("numbers.pageViews"),
+    xFollowers: t("numbers.xFollowers"),
+  }
 
   return (
     <Panel id={ID}>
@@ -35,26 +40,14 @@ export async function Numbers() {
       <div className="screen-line-bottom h-px" />
 
       <dl className="grid gap-4 p-4">
-        <Stat
-          label={t("numbers.githubStars")}
-          value={githubStars}
-          locale={locale}
-        />
-        <Stat
-          label={t("numbers.xFollowers")}
-          value={xFollowers}
-          locale={locale}
-        />
-        <Stat
-          label={t("numbers.npmDownloads")}
-          value={npmDownloads}
-          locale={locale}
-        />
-        <Stat
-          label={t("numbers.pageViews")}
-          value={pageViews}
-          locale={locale}
-        />
+        {items.map((item) => (
+          <Stat
+            key={item.key}
+            label={item.label ?? labels[item.key] ?? item.key}
+            value={item.value}
+            locale={locale}
+          />
+        ))}
       </dl>
     </Panel>
   )

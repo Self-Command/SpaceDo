@@ -15,7 +15,7 @@
       "target": "@components/fluid-gradient-text.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/fluid-gradient-text",
+  "docs": "https://dev.spacedo.org/components/fluid-gradient-text",
   "categories": [
     "text-effects"
   ],

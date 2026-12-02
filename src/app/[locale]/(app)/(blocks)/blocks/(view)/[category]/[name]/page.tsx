@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/tooltip"
 import { CarbonAds } from "@/components/carbon-ads"
 import { BlockDisplay } from "@/app/(preview)/components/block-display"
+import { getPublicBlocks } from "@/features/content/registry-content"
 import { DocKeyboardShortcuts } from "@/features/doc/components/doc-keyboard-shortcuts"
 import { DocShareMenu } from "@/features/doc/components/doc-share-menu"
 
@@ -65,13 +66,17 @@ export async function generateMetadata({
 
   const copy = messages[locale].blocks
   const itemCopy = copy.items[item.name as keyof typeof copy.items] ?? item
+  const publicBlocks = await getPublicBlocks(locale)
+  const override = publicBlocks.find((block) => block.name === item.name)
+  const title = override?.title ?? itemCopy.title
+  const description = override?.description ?? itemCopy.description
 
   return getCustomPageMetadata(
     locale,
     `/blocks/${category}/${item.name}`,
     {
-      title: itemCopy.title,
-      description: itemCopy.description,
+      title,
+      description,
     },
     "article"
   )
@@ -144,6 +149,11 @@ export default async function BlockViewPage({
   const copy = messages[locale].blocks
   const navCopy = messages[locale].nav
   const blockCopy = copy.items[name as keyof typeof copy.items]
+  const publicBlocks = item ? await getPublicBlocks(locale) : []
+  const override = publicBlocks.find((block) => block.name === name)
+  const blockTitle = override?.title ?? blockCopy?.title ?? item?.name ?? name
+  const blockDescription =
+    override?.description ?? blockCopy?.description ?? item?.description ?? ""
   const categoryTitle = categoryItem
     ? (copy.categories[categoryItem.name as keyof typeof copy.categories] ??
       categoryItem.title)
@@ -182,8 +192,8 @@ export default async function BlockViewPage({
           data={getSoftwareSourceCodeJsonLd(
             category,
             item,
-            blockCopy?.title ?? item.name,
-            blockCopy?.description ?? item.description ?? "",
+            blockTitle,
+            blockDescription,
             locale
           )}
         />
@@ -302,7 +312,7 @@ export default async function BlockViewPage({
       <BlockDisplay
         name={name}
         labels={viewerLabels}
-        blockDescription={blockCopy?.description ?? item?.description ?? ""}
+        blockDescription={blockDescription}
       />
     </>
   )

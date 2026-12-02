@@ -10,6 +10,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core"
 
+import type { ContentConfig } from "@/features/content/content-config"
+
 import { media } from "./media"
 
 const timestamps = {
@@ -85,6 +87,10 @@ export const siteSettings = pgTable("site_settings", {
     .notNull()
     .default({}),
   siteSeo: jsonb("site_seo").$type<SiteSeoSettings>().notNull().default({}),
+  contentConfig: jsonb("content_config")
+    .$type<Partial<ContentConfig>>()
+    .notNull()
+    .default({}),
   /**
    * When the content in `seed/` was applied (or skipped because the database
    * already had content). Set once, so the seed never runs again.

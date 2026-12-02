@@ -14,6 +14,7 @@ import {
   PageHeadingTagline,
   PageHeadingTitle,
 } from "@/components/page-heading"
+import { getContentConfig } from "@/features/portfolio/data/queries"
 import {
   WakatimeDashboard,
   WakatimeRangeSelector,
@@ -51,11 +52,15 @@ export default async function StatsPage({
 
   const { range: rangeParam } = await searchParams
   const range = parseWakatimeRange(rangeParam)
-  const [t, nav, result] = await Promise.all([
+  const [t, nav, contentConfig] = await Promise.all([
     getTranslations("wakatime"),
     getTranslations("nav"),
-    getWakatimeSnapshot(range),
+    getContentConfig(),
   ])
+  const result =
+    !contentConfig.analytics.enabled || !contentConfig.analytics.wakatimeEnabled
+      ? ({ status: "disabled" } as const)
+      : await getWakatimeSnapshot(range, contentConfig.analytics.wakatimeApiKey)
   const formatLocale = toFormatLocale(requestedLocale)
 
   return (

@@ -7,8 +7,9 @@ type GitHubContributionsResponse = {
 }
 
 export const getCachedContributions = unstable_cache(
-  async (username: string) => {
-    const apiUrl = process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL
+  async (username: string, endpoint?: string) => {
+    const apiUrl =
+      endpoint?.trim() || process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL
     if (!apiUrl) {
       throw new Error("NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL is not set")
     }

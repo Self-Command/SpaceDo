@@ -4,8 +4,7 @@ import { isWakatimeConfigured } from "./config"
 
 describe("isWakatimeConfigured", () => {
   it("requires a non-empty API key", () => {
-    expect(isWakatimeConfigured({})).toBe(false)
-    expect(isWakatimeConfigured({ WAKATIME_API_KEY: "  " })).toBe(false)
-    expect(isWakatimeConfigured({ WAKATIME_API_KEY: "key" })).toBe(true)
+    expect(isWakatimeConfigured("  ")).toBe(false)
+    expect(isWakatimeConfigured("key")).toBe(true)
   })
 })

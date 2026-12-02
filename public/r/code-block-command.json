@@ -42,7 +42,7 @@
       "code-foreground": "oklch(0.985 0 0)"
     }
   },
-  "docs": "https://www.spacedo.org/components/code-block-command",
+  "docs": "https://dev.spacedo.org/components/code-block-command",
   "categories": [
     "data-display"
   ],

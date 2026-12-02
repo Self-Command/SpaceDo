@@ -32,6 +32,8 @@
     "empty": "No data yet"
   },
   "status": {
+    "disabledTitle": "Coding stats are disabled",
+    "disabledDescription": "The administrator has turned off coding stats.",
     "notConfiguredTitle": "WakaTime is not configured",
     "notConfiguredDescription": "Set WAKATIME_API_KEY to show real coding stats here.",
     "upstreamErrorTitle": "WakaTime is unavailable right now",

@@ -14,11 +14,11 @@ import {
   PageHeadingTagline,
   PageHeadingTitle,
 } from "@/components/page-heading"
+import { getPublicMarketingContent } from "@/features/content/marketing-content"
 import { SponsorItem } from "@/features/sponsor/components/sponsor-item"
 import { INDIVIDUAL_SPONSORS, SPONSORS } from "@/features/sponsor/data"
 import type {
   IndividualSponsor,
-  Sponsor,
   SponsorTier,
   SponsorTierColumns,
 } from "@/features/sponsor/types"
@@ -60,20 +60,50 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-const SPONSORS_BY_TIER = SPONSORS.reduce(
-  (acc, sponsor) => {
-    if (!acc[sponsor.tier]) {
-      acc[sponsor.tier] = []
-    }
-    acc[sponsor.tier].push(sponsor)
-    return acc
-  },
-  {} as Record<SponsorTier, Sponsor[]>
-)
+type SponsorView = {
+  logo?: (props: React.ComponentProps<"svg">) => React.JSX.Element
+  logoUrl?: string
+  name: string
+  tier: SponsorTier
+  url: string
+}
+
+function groupSponsors(sponsors: SponsorView[]) {
+  return sponsors.reduce(
+    (acc, sponsor) => {
+      if (!acc[sponsor.tier]) {
+        acc[sponsor.tier] = []
+      }
+      acc[sponsor.tier].push(sponsor)
+      return acc
+    },
+    {} as Record<SponsorTier, SponsorView[]>
+  )
+}
 
 export default async function Page() {
   const locale = await getLocale()
   const t = await getTranslations("componentsUi")
+  const marketing = await getPublicMarketingContent(locale)
+  const databaseSponsors = marketing?.sponsors ?? []
+  const databaseOrganizations = databaseSponsors
+    .filter((item) => item.kind === "organization")
+    .map<SponsorView>((item) => ({
+      name: item.name,
+      url: item.url,
+      tier: item.tier as SponsorTier,
+      logoUrl: item.logoUrl,
+    }))
+  const databaseIndividuals = databaseSponsors
+    .filter((item) => item.kind === "individual")
+    .map((item) => ({ githubUsername: item.githubUsername }))
+  const sponsors = databaseOrganizations.length
+    ? databaseOrganizations
+    : (SPONSORS as SponsorView[])
+  const individualSponsors = databaseIndividuals.length
+    ? databaseIndividuals
+    : INDIVIDUAL_SPONSORS
+  const sponsorsByTier = groupSponsors(sponsors)
   const sponsorTitles: Record<SponsorTier, string> = {
     platinum: t("sponsors.tiers.platinum"),
     gold: t("sponsors.tiers.gold"),
@@ -114,14 +144,14 @@ export default async function Page() {
             key={tier.name}
             title={sponsorTitles[tier.name]}
             columns={tier.columns}
-            sponsors={SPONSORS_BY_TIER[tier.name] ?? []}
+            sponsors={sponsorsByTier[tier.name] ?? []}
             logoLabel={(name) => t("sponsors.logo", { name })}
           />
         ))}
 
         <IndividualSponsorsGroup
           title={t("sponsors.individual")}
-          sponsors={INDIVIDUAL_SPONSORS}
+          sponsors={individualSponsors}
         />
 
         <div className="flex justify-center py-4">
@@ -169,7 +199,7 @@ function SponsorsGroup({
 }: {
   title: string
   columns: SponsorTierColumns
-  sponsors: Sponsor[]
+  sponsors: SponsorView[]
   logoLabel: (name: string) => string
 }) {
   if (sponsors.length === 0) {
@@ -191,7 +221,17 @@ function SponsorsGroup({
               data-tier={item.tier}
               className="min-h-15 data-[tier=gold]:min-h-18 data-[tier=platinum]:min-h-22.5 [&_svg]:w-full [&_svg]:max-w-50 [&_svg]:shrink-0 data-[tier=gold]:[&_svg]:max-w-60 data-[tier=platinum]:[&_svg]:max-w-75"
             >
-              <item.logo aria-hidden />
+              {item.logo ? (
+                <item.logo aria-hidden />
+              ) : item.logoUrl ? (
+                <img
+                  src={item.logoUrl}
+                  alt=""
+                  className="max-h-12 w-full max-w-50 object-contain"
+                />
+              ) : (
+                <span className="truncate font-medium">{item.name}</span>
+              )}
             </SponsorItem>
           </li>
         ))}

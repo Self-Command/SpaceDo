@@ -12,17 +12,22 @@ import { setRequestLocale } from "next-intl/server"
 import type { ProfilePage, WithContext } from "schema-dts"
 
 import { AD_PLACEMENTS, CARBON_ADS } from "@/config/ads"
-import { FEATURES } from "@/config/features"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
+import { getPublicMarketingContent } from "@/features/content/marketing-content"
 import {
   getPublicBlogPosts,
   getPublicContentSnapshot,
   getPublicPageText,
   isHomeSectionVisible,
 } from "@/features/content/public-content"
+import {
+  getPublicFeatureFlags,
+  getPublicNumbers,
+  getPublicRecognition,
+} from "@/features/content/site-config-content"
 import { Blocks } from "@/features/portfolio/components/blocks"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Components } from "@/features/portfolio/components/components"
@@ -42,14 +47,13 @@ import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { SponsorsCarousel } from "@/features/portfolio/components/sponsors-carousel"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { Testimonials } from "@/features/portfolio/components/testimonials"
-import { NUMBERS } from "@/features/portfolio/data/numbers"
-import { RECOGNITION } from "@/features/portfolio/data/recognition"
 import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
 } from "@/features/portfolio/data/testimonials"
 import type { User } from "@/features/portfolio/types/user"
 import { INDIVIDUAL_SPONSORS, SPONSORS } from "@/features/sponsor/data"
+import type { PublicSponsor } from "@/features/sponsor/types"
 
 export async function generateMetadata({
   params,
@@ -80,15 +84,45 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   // Sections render only when they have content, so an empty data file removes
   // the whole block instead of leaving a heading with nothing under it.
-  const hasTestimonials = TESTIMONIALS_1.length + TESTIMONIALS_2.length > 0
-  const hasNumbers = Object.values(NUMBERS).some(
-    (value) => typeof value === "number" && value > 0
-  )
+  const [content, blogPosts, features, numbers, recognition, marketing] =
+    await Promise.all([
+      getPublicContentSnapshot(locale),
+      getPublicBlogPosts(locale),
+      getPublicFeatureFlags(),
+      getPublicNumbers(),
+      getPublicRecognition(),
+      getPublicMarketingContent(locale),
+    ])
+  const homeTestimonials = marketing?.testimonials.map((item) => ({
+    authorAvatar: item.avatarUrl || "/brand/avatar.png",
+    authorName: item.authorName,
+    authorTagline: item.authorTagline,
+    url: item.authorUrl || `#testimonial-${item.id}`,
+    quote: item.quote,
+    date: item.date,
+    isVerified: item.isVerified,
+    isFeatured: item.isFeatured,
+    order: item.sortOrder,
+  }))
+  const hasTestimonials =
+    (homeTestimonials?.length ?? 0) +
+      TESTIMONIALS_1.length +
+      TESTIMONIALS_2.length >
+    0
   const hasSponsors = SPONSORS.length + INDIVIDUAL_SPONSORS.length > 0
-  const [content, blogPosts] = await Promise.all([
-    getPublicContentSnapshot(locale),
-    getPublicBlogPosts(locale),
-  ])
+  const homeSponsors: PublicSponsor[] =
+    marketing?.sponsors
+      .filter((sponsor) => sponsor.kind === "organization")
+      .map((sponsor) => ({
+        name: sponsor.name,
+        url: sponsor.url,
+        tier: sponsor.tier as PublicSponsor["tier"],
+        logoUrl: sponsor.logoUrl || null,
+        logoSlug: sponsor.logoSlug,
+      })) ?? []
+  const hasHomeSponsors = homeSponsors.length > 0 || hasSponsors
+  const hasNumbers = numbers.some((item) => item.value > 0)
+  const hasRecognition = recognition.length > 0
   const hasBlogPosts = blogPosts.length > 0
   const sections = content.homeSections
 
@@ -111,26 +145,30 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <Separator />
 
           {isHomeSectionVisible(sections, "hello") && <Hello />}
-          {FEATURES.sponsors && hasSponsors && <SponsorsCarousel />}
-          {hasTestimonials && <Testimonials />}
-          {hasNumbers && <Numbers />}
+          {features.sponsors && hasHomeSponsors && (
+            <SponsorsCarousel
+              sponsors={homeSponsors.length ? homeSponsors : undefined}
+            />
+          )}
+          {hasTestimonials && <Testimonials items={homeTestimonials} />}
+          {hasNumbers && <Numbers items={numbers} />}
           <Separator />
 
-          {FEATURES.components && (
+          {features.components && (
             <>
               <Components />
               <Separator />
             </>
           )}
 
-          {FEATURES.blocks && (
+          {features.blocks && (
             <>
               <Blocks locale={locale} />
               <Separator />
             </>
           )}
 
-          {FEATURES.blog &&
+          {features.blog &&
             hasBlogPosts &&
             isHomeSectionVisible(sections, "blog") && (
               <>
@@ -171,14 +209,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </>
             )}
 
-          {RECOGNITION.length > 0 && (
+          {hasRecognition && (
             <>
-              <Recognition />
+              <Recognition entries={recognition} />
               <Separator />
             </>
           )}
 
-          {FEATURES.sponsors && hasSponsors && <Sponsors />}
+          {features.sponsors && hasHomeSponsors && (
+            <Sponsors
+              sponsors={homeSponsors.length ? homeSponsors : undefined}
+            />
+          )}
         </div>
       </div>
     </>

@@ -15,7 +15,7 @@
       "target": "@components/icon-swap.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/icon-swap",
+  "docs": "https://dev.spacedo.org/components/icon-swap",
   "categories": [
     "effects"
   ],

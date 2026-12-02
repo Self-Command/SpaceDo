@@ -15,7 +15,7 @@
       "target": "@components/apple-hello-effect-vietnamese.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/apple-hello-effect",
+  "docs": "https://dev.spacedo.org/components/apple-hello-effect",
   "categories": [
     "text-effects"
   ],

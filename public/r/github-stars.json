@@ -16,7 +16,7 @@
       "target": "@components/github-stars.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/github-stars",
+  "docs": "https://dev.spacedo.org/components/github-stars",
   "categories": [
     "data-display"
   ],

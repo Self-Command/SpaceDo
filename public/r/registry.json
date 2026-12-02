@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "your-name-site",
-  "homepage": "https://www.spacedo.org/components",
+  "homepage": "https://dev.spacedo.org/components",
   "items": [
     {
       "name": "haptic",
@@ -14,7 +14,7 @@
           "target": "@lib/haptic.ts"
         }
       ],
-      "docs": "https://www.spacedo.org/components/haptic",
+      "docs": "https://dev.spacedo.org/components/haptic",
       "categories": [
         "utilities"
       ],
@@ -74,7 +74,7 @@
           "target": "@components/theme-switcher.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/theme-switcher",
+      "docs": "https://dev.spacedo.org/components/theme-switcher",
       "categories": [
         "controls"
       ],
@@ -95,7 +95,7 @@
           "target": "@components/text-swap.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/text-swap",
+      "docs": "https://dev.spacedo.org/components/text-swap",
       "categories": [
         "text-effects"
       ],
@@ -116,7 +116,7 @@
           "target": "@components/apple-hello-effect-english.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/apple-hello-effect",
+      "docs": "https://dev.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
@@ -137,7 +137,7 @@
           "target": "@components/apple-hello-effect-hindi.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/apple-hello-effect",
+      "docs": "https://dev.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
@@ -158,7 +158,7 @@
           "target": "@components/apple-hello-effect-spanish.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/apple-hello-effect",
+      "docs": "https://dev.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
@@ -179,7 +179,7 @@
           "target": "@components/apple-hello-effect-vietnamese.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/apple-hello-effect",
+      "docs": "https://dev.spacedo.org/components/apple-hello-effect",
       "categories": [
         "text-effects"
       ],
@@ -201,7 +201,7 @@
           "target": "@components/swipe-actions.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/swipe-actions",
+      "docs": "https://dev.spacedo.org/components/swipe-actions",
       "categories": [
         "controls"
       ],
@@ -222,7 +222,7 @@
           "target": "@components/wheel-picker.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/react-wheel-picker",
+      "docs": "https://dev.spacedo.org/components/react-wheel-picker",
       "categories": [
         "controls"
       ],
@@ -242,7 +242,7 @@
           "target": "@components/chevrons-up-down-icon.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/chevrons-up-down-icon",
+      "docs": "https://dev.spacedo.org/components/chevrons-up-down-icon",
       "categories": [
         "effects"
       ],
@@ -306,7 +306,7 @@
           "target": "@components/work-experience.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/work-experience-component",
+      "docs": "https://dev.spacedo.org/components/work-experience-component",
       "categories": [
         "marketing"
       ],
@@ -327,7 +327,7 @@
           "target": "@components/shimmering-text.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/shimmering-text",
+      "docs": "https://dev.spacedo.org/components/shimmering-text",
       "categories": [
         "text-effects"
       ],
@@ -351,7 +351,7 @@
           "target": "@components/slide-to-unlock.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/slide-to-unlock",
+      "docs": "https://dev.spacedo.org/components/slide-to-unlock",
       "categories": [
         "controls"
       ],
@@ -366,7 +366,7 @@
         "@kibo-ui/marquee",
         "https://www.spacedo.org/r/testimonial.json"
       ],
-      "docs": "https://www.spacedo.org/components/testimonials-marquee",
+      "docs": "https://dev.spacedo.org/components/testimonials-marquee",
       "categories": [
         "marketing"
       ],
@@ -385,7 +385,7 @@
           "target": "@components/testimonial.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/testimonial",
+      "docs": "https://dev.spacedo.org/components/testimonial",
       "categories": [
         "marketing"
       ],
@@ -407,7 +407,7 @@
           "target": "@components/github-stars.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/github-stars",
+      "docs": "https://dev.spacedo.org/components/github-stars",
       "categories": [
         "data-display"
       ],
@@ -499,7 +499,7 @@
           "animation-fill-mode": "both"
         }
       },
-      "docs": "https://www.spacedo.org/components/scroll-fade-effect",
+      "docs": "https://dev.spacedo.org/components/scroll-fade-effect",
       "categories": [
         "effects"
       ],
@@ -523,7 +523,7 @@
           "target": "@components/consent-manager.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/consent-manager",
+      "docs": "https://dev.spacedo.org/components/consent-manager",
       "categories": [
         "utilities"
       ],
@@ -556,7 +556,7 @@
           "target": "@hooks/use-copy-to-clipboard.ts"
         }
       ],
-      "docs": "https://www.spacedo.org/components/copy-button",
+      "docs": "https://dev.spacedo.org/components/copy-button",
       "categories": [
         "utilities"
       ],
@@ -603,7 +603,7 @@
           "code-foreground": "oklch(0.985 0 0)"
         }
       },
-      "docs": "https://www.spacedo.org/components/code-block-command",
+      "docs": "https://dev.spacedo.org/components/code-block-command",
       "categories": [
         "data-display"
       ],
@@ -624,7 +624,7 @@
           "target": "@components/testimonial-spotlight.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/testimonial-spotlight",
+      "docs": "https://dev.spacedo.org/components/testimonial-spotlight",
       "categories": [
         "marketing"
       ],
@@ -642,7 +642,7 @@
           "target": "@components/glow-card-grid.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/glow-card-grid",
+      "docs": "https://dev.spacedo.org/components/glow-card-grid",
       "categories": [
         "effects"
       ],
@@ -660,7 +660,7 @@
           "target": "@components/middle-truncation.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/middle-truncation",
+      "docs": "https://dev.spacedo.org/components/middle-truncation",
       "categories": [
         "typography"
       ],
@@ -694,7 +694,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/twemoji",
+      "docs": "https://dev.spacedo.org/components/twemoji",
       "categories": [
         "typography"
       ],
@@ -718,7 +718,7 @@
           "target": "@components/elastic-slider.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/elastic-slider",
+      "docs": "https://dev.spacedo.org/components/elastic-slider",
       "categories": [
         "controls"
       ],
@@ -775,7 +775,7 @@
           "@apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current": {}
         }
       },
-      "docs": "https://www.spacedo.org/components/github-contributions",
+      "docs": "https://dev.spacedo.org/components/github-contributions",
       "categories": [
         "data-display"
       ],
@@ -825,7 +825,7 @@
           "target": "@hooks/use-sound-enabled.ts"
         }
       ],
-      "docs": "https://www.spacedo.org/components/toc-minimap",
+      "docs": "https://dev.spacedo.org/components/toc-minimap",
       "categories": [
         "navigation"
       ],
@@ -846,7 +846,7 @@
           "target": "@components/fluid-gradient-text.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/fluid-gradient-text",
+      "docs": "https://dev.spacedo.org/components/fluid-gradient-text",
       "categories": [
         "text-effects"
       ],
@@ -872,7 +872,7 @@
           "target": "@components/brand-assets-menu.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/brand-assets-menu",
+      "docs": "https://dev.spacedo.org/components/brand-assets-menu",
       "categories": [
         "menus"
       ],
@@ -893,7 +893,7 @@
           "target": "@components/icon-swap.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/icon-swap",
+      "docs": "https://dev.spacedo.org/components/icon-swap",
       "categories": [
         "effects"
       ],
@@ -911,7 +911,7 @@
           "target": "@components/dot-grid-spotlight.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/dot-grid-spotlight",
+      "docs": "https://dev.spacedo.org/components/dot-grid-spotlight",
       "categories": [
         "effects"
       ],
@@ -941,7 +941,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/spinning-circular-text",
+      "docs": "https://dev.spacedo.org/components/spinning-circular-text",
       "categories": [
         "text-effects"
       ],
@@ -962,7 +962,7 @@
           "target": "@components/mobius-loop-icon.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/mobius-loop-icon",
+      "docs": "https://dev.spacedo.org/components/mobius-loop-icon",
       "categories": [
         "effects"
       ],
@@ -983,7 +983,7 @@
           "target": "@components/logos-carousel.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/logos-carousel",
+      "docs": "https://dev.spacedo.org/components/logos-carousel",
       "categories": [
         "marketing"
       ],
@@ -1004,7 +1004,7 @@
           "target": "@components/logos-flip.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/logos-flip",
+      "docs": "https://dev.spacedo.org/components/logos-flip",
       "categories": [
         "marketing"
       ],
@@ -1025,7 +1025,7 @@
           "target": "@components/logos-swap.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/logos-swap",
+      "docs": "https://dev.spacedo.org/components/logos-swap",
       "categories": [
         "marketing"
       ],
@@ -1043,7 +1043,7 @@
           "target": "@components/pull-quote.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/pull-quote",
+      "docs": "https://dev.spacedo.org/components/pull-quote",
       "categories": [
         "marketing"
       ],
@@ -1064,7 +1064,7 @@
           "target": "@components/line-nav.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/line-nav",
+      "docs": "https://dev.spacedo.org/components/line-nav",
       "categories": [
         "navigation"
       ],
@@ -1090,7 +1090,7 @@
           "target": "@components/share-menu.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/share-menu",
+      "docs": "https://dev.spacedo.org/components/share-menu",
       "categories": [
         "menus"
       ],
@@ -1137,7 +1137,7 @@
           "target": "@hooks/use-sound-enabled.ts"
         }
       ],
-      "docs": "https://www.spacedo.org/components/spotlight-logo",
+      "docs": "https://dev.spacedo.org/components/spotlight-logo",
       "categories": [
         "effects"
       ],
@@ -1155,7 +1155,7 @@
           "target": "@components/timescale.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/timescale",
+      "docs": "https://dev.spacedo.org/components/timescale",
       "categories": [
         "data-display"
       ],
@@ -1196,7 +1196,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/status-button",
+      "docs": "https://dev.spacedo.org/components/status-button",
       "categories": [
         "controls"
       ],
@@ -1226,7 +1226,7 @@
           "@apply text-xs text-muted-foreground/80 opacity-100": {}
         }
       },
-      "docs": "https://www.spacedo.org/components/carbon-ads",
+      "docs": "https://dev.spacedo.org/components/carbon-ads",
       "categories": [
         "utilities"
       ],
@@ -1247,7 +1247,7 @@
           "target": "@components/apple-carousel.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/apple-carousel",
+      "docs": "https://dev.spacedo.org/components/apple-carousel",
       "categories": [
         "marketing"
       ],
@@ -1269,7 +1269,7 @@
           "target": "@components/apple-accordion.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/apple-accordion",
+      "docs": "https://dev.spacedo.org/components/apple-accordion",
       "categories": [
         "marketing"
       ],
@@ -1290,7 +1290,7 @@
           "target": "@components/jpg-card-holder.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/jpg-card-holder",
+      "docs": "https://dev.spacedo.org/components/jpg-card-holder",
       "categories": [
         "illustrations"
       ],
@@ -1314,7 +1314,7 @@
           "target": "@components/foldable.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/foldable",
+      "docs": "https://dev.spacedo.org/components/foldable",
       "categories": [
         "illustrations"
       ],
@@ -1481,7 +1481,7 @@
           "target": "@components/ipod-classic/lib/wheel-scroll.ts"
         }
       ],
-      "docs": "https://www.spacedo.org/components/ipod-classic",
+      "docs": "https://dev.spacedo.org/components/ipod-classic",
       "categories": [
         "illustrations"
       ],
@@ -1503,7 +1503,7 @@
           "target": "@components/wallet.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/wallet",
+      "docs": "https://dev.spacedo.org/components/wallet",
       "categories": [
         "illustrations"
       ],
@@ -1524,7 +1524,7 @@
           "target": "@components/payment-card.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/payment-card",
+      "docs": "https://dev.spacedo.org/components/payment-card",
       "categories": [
         "illustrations"
       ],
@@ -1546,7 +1546,7 @@
           "target": "@components/bookshelf.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/bookshelf",
+      "docs": "https://dev.spacedo.org/components/bookshelf",
       "categories": [
         "illustrations"
       ],
@@ -1571,7 +1571,7 @@
           "target": "@components/lightbox.tsx"
         }
       ],
-      "docs": "https://www.spacedo.org/components/lightbox",
+      "docs": "https://dev.spacedo.org/components/lightbox",
       "categories": [
         "data-display"
       ],
@@ -1619,7 +1619,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/cover-flow",
+      "docs": "https://dev.spacedo.org/components/cover-flow",
       "categories": [
         "data-display"
       ],
@@ -2161,7 +2161,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
@@ -2198,7 +2198,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
@@ -2235,7 +2235,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
@@ -2276,7 +2276,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
@@ -2316,7 +2316,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
@@ -2368,7 +2368,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],
@@ -2407,7 +2407,7 @@
           }
         }
       },
-      "docs": "https://www.spacedo.org/components/theme-toggle-effect",
+      "docs": "https://dev.spacedo.org/components/theme-toggle-effect",
       "categories": [
         "effects"
       ],

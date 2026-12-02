@@ -42,12 +42,16 @@ The visitor may write in Chinese or English. Keep the same language as the visit
 
 export async function loadSystemPrompt(
   locale: ChatLocale,
-  entries: readonly CorpusEntry[]
+  entries: readonly CorpusEntry[],
+  customPrompt?: string
 ) {
   // Langfuse is optional. The repository prompt is the safe, deterministic
   // fallback and is fully sufficient when no prompt service is configured.
+  const base = buildSystemPrompt(locale, entries)
   return {
-    text: buildSystemPrompt(locale, entries),
+    text: customPrompt?.trim()
+      ? `${base}\n\n<admin_instructions>\n${customPrompt.trim()}\n</admin_instructions>`
+      : base,
     markers: [] as string[],
     source: "local" as const,
   }

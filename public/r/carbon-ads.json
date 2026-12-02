@@ -24,7 +24,7 @@
       "@apply text-xs text-muted-foreground/80 opacity-100": {}
     }
   },
-  "docs": "https://www.spacedo.org/components/carbon-ads",
+  "docs": "https://dev.spacedo.org/components/carbon-ads",
   "categories": [
     "utilities"
   ],

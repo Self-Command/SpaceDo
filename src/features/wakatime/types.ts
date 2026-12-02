@@ -38,4 +38,5 @@ export type WakatimeSnapshot = {
 export type WakatimeFetchResult =
   | { status: "ok"; snapshot: WakatimeSnapshot }
   | { status: "not-configured" }
+  | { status: "disabled" }
   | { status: "upstream-error"; statusCode?: number }

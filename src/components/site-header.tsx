@@ -2,8 +2,6 @@ import dynamic from "next/dynamic"
 import { Link } from "@/i18n/navigation"
 import { getTranslations } from "next-intl/server"
 
-import { FEATURES } from "@/config/features"
-import { MAIN_NAV, MORE_NAV } from "@/config/site"
 import { Separator } from "@/components/ui/separator"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { NavDesktop } from "@/components/nav-desktop"
@@ -20,6 +18,10 @@ import {
   getPublicBookmarks,
   getPublicSocialLinks,
 } from "@/features/content/public-content"
+import {
+  getPublicFeatureFlags,
+  getPublicNavigation,
+} from "@/features/content/site-config-content"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
 
@@ -32,23 +34,26 @@ const CommandMenu = dynamic(() => import("@/components/command-menu"))
 export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
   const t = await getTranslations({ locale, namespace: "nav" })
   const a11y = await getTranslations({ locale, namespace: "a11y" })
-  const [blogDocs, bookmarkPreviews, socialLinks] = await Promise.all([
-    getPublicBlogPosts(locale),
-    getPublicBookmarks(locale),
-    getPublicSocialLinks(),
-  ])
+  const [blogDocs, bookmarkPreviews, socialLinks, navigation, features] =
+    await Promise.all([
+      getPublicBlogPosts(locale),
+      getPublicBookmarks(locale),
+      getPublicSocialLinks(),
+      getPublicNavigation(),
+      getPublicFeatureFlags(),
+    ])
   const docs = [
     ...getAllDocs(locale).filter(
       (doc) => doc.metadata.category === "components"
     ),
     ...blogDocs,
   ]
-  const mainNav = MAIN_NAV.map(({ key, href }) => ({
-    title: t(key),
+  const mainNav = navigation.main.map(({ key, href, title }) => ({
+    title: title ?? t(key),
     href,
   }))
-  const moreNav = MORE_NAV.map(({ key, href }) => ({
-    title: t(key),
+  const moreNav = navigation.more.map(({ key, href, title }) => ({
+    title: title ?? t(key),
     href,
   }))
 
@@ -102,7 +107,7 @@ export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
             className="mx-2 data-vertical:h-5 data-vertical:self-center"
           />
           <LanguageSwitcher />
-          {FEATURES.sound && <SoundToggle />}
+          {features.sound && <SoundToggle />}
           <ThemeToggle />
         </div>
 

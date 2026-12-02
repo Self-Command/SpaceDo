@@ -20,7 +20,7 @@
       "target": "@components/brand-assets-menu.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/brand-assets-menu",
+  "docs": "https://dev.spacedo.org/components/brand-assets-menu",
   "categories": [
     "menus"
   ],

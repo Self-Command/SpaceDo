@@ -8,17 +8,19 @@ import { getWakatimeStatsUrl, type WakatimeRange } from "./ranges"
 export const WAKATIME_REVALIDATE_SECONDS = 3600
 
 export async function getWakatimeSnapshot(
-  range: WakatimeRange
+  range: WakatimeRange,
+  configuredApiKey?: string
 ): Promise<WakatimeFetchResult> {
-  if (!isWakatimeConfigured()) {
+  const apiKey =
+    configuredApiKey?.trim() || process.env.WAKATIME_API_KEY?.trim()
+  if (!isWakatimeConfigured(apiKey)) {
     return { status: "not-configured" }
   }
 
   try {
-    const apiKey = process.env.WAKATIME_API_KEY!.trim()
     const response = await fetch(getWakatimeStatsUrl(range), {
       headers: {
-        Authorization: `Basic ${Buffer.from(apiKey).toString("base64")}`,
+        Authorization: `Basic ${Buffer.from(apiKey!).toString("base64")}`,
         Accept: "application/json",
       },
       next: {

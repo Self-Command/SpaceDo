@@ -21,7 +21,7 @@
     },
     {
       "path": "src/registry/components/github-contributions/lib/get-cached-contributions.ts",
-      "content": "import { unstable_cache } from \"next/cache\"\r\n\r\nimport type { Activity } from \"@/registry/components/contribution-graph\"\r\n\r\ntype GitHubContributionsResponse = {\r\n  contributions: Activity[]\r\n}\r\n\r\nexport const getCachedContributions = unstable_cache(\r\n  async (username: string) => {\r\n    const apiUrl = process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL\r\n    if (!apiUrl) {\r\n      throw new Error(\"NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL is not set\")\r\n    }\r\n\r\n    const res = await fetch(`${apiUrl}/${username}?y=last`)\r\n    if (!res.ok) {\r\n      return []\r\n    }\r\n    const data = (await res.json()) as GitHubContributionsResponse\r\n    return data.contributions ?? []\r\n  },\r\n  [\"github-contributions\"],\r\n  { revalidate: 86400 } // Cache for 1 day (86400 seconds)\r\n)\r\n",
+      "content": "import { unstable_cache } from \"next/cache\"\r\n\r\nimport type { Activity } from \"@/registry/components/contribution-graph\"\r\n\r\ntype GitHubContributionsResponse = {\r\n  contributions: Activity[]\r\n}\r\n\r\nexport const getCachedContributions = unstable_cache(\r\n  async (username: string, endpoint?: string) => {\r\n    const apiUrl =\r\n      endpoint?.trim() ||\r\n      process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL\r\n    if (!apiUrl) {\r\n      throw new Error(\"NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL is not set\")\r\n    }\r\n\r\n    const res = await fetch(`${apiUrl}/${username}?y=last`)\r\n    if (!res.ok) {\r\n      return []\r\n    }\r\n    const data = (await res.json()) as GitHubContributionsResponse\r\n    return data.contributions ?? []\r\n  },\r\n  [\"github-contributions\"],\r\n  { revalidate: 86400 } // Cache for 1 day (86400 seconds)\r\n)\r\n",
       "type": "registry:lib",
       "target": "@lib/get-cached-contributions.ts"
     }
@@ -31,7 +31,7 @@
       "@apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current": {}
     }
   },
-  "docs": "https://www.spacedo.org/components/github-contributions",
+  "docs": "https://dev.spacedo.org/components/github-contributions",
   "categories": [
     "data-display"
   ],

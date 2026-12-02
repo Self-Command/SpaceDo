@@ -24,6 +24,9 @@ export type AdminMetadataPage =
   | "settings"
   | "socialLinks"
   | "signIn"
+  | "resume"
+  | "analytics"
+  | "chat"
 
 export async function getAdminPageMetadata(
   locale: string,

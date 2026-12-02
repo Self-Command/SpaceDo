@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache"
 import { getDb, schema } from "@/db"
 import { asc, eq, inArray } from "drizzle-orm"
 
+import { mergeContentConfig } from "@/features/content/content-config"
 import { getMediaUrl } from "@/features/media/lib/constants"
 
 import type {
@@ -99,6 +100,11 @@ export const getSiteSettings = cached(
     }
   }
 )
+
+export const getContentConfig = cached("content-config", async () => {
+  const [row] = await getDb().select().from(schema.siteSettings).limit(1)
+  return mergeContentConfig(row?.contentConfig)
+})
 
 export const getSocialLinks = cached(
   "social-links",

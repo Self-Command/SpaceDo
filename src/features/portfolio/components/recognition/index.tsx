@@ -8,13 +8,17 @@ import {
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { RECOGNITION } from "@/features/portfolio/data/recognition"
+import type { RecognitionEntry } from "@/features/portfolio/types/recognition"
 
 import { RecognitionItem } from "./recognition-item"
 
 const ID = "recognition"
 
-export async function Recognition() {
+export async function Recognition({
+  entries,
+}: {
+  entries: RecognitionEntry[]
+}) {
   const nav = await getTranslations("nav")
   const common = await getTranslations("common")
 
@@ -23,13 +27,13 @@ export async function Recognition() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>{nav("recognition")}</a>
-          <PanelTitleSup>({RECOGNITION.length})</PanelTitleSup>
+          <PanelTitleSup>({entries.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
       <CollapsibleList
-        items={RECOGNITION}
+        items={entries}
         max={4}
         showMoreLabel={common("showMore")}
         showLessLabel={common("showLess")}

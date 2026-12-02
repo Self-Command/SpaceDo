@@ -1,4 +1,4 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider"
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import {
   convertToModelMessages,
   stepCountIs,
@@ -7,7 +7,7 @@ import {
 } from "ai"
 import { z } from "zod"
 
-import { CHAT_MODEL } from "@/features/chat/config"
+import { CHAT_ENDPOINT, CHAT_MODEL } from "@/features/chat/config"
 import { getCorpus } from "@/features/chat/corpus"
 import { loadSystemPrompt } from "@/features/chat/lib/prompt"
 import { createRateLimiter, getClientIp } from "@/features/chat/lib/rate-limit"
@@ -21,11 +21,31 @@ import {
   RATE_LIMIT,
 } from "@/features/chat/limits"
 import type { ChatLocale } from "@/features/chat/types"
+import {
+  DEFAULT_CONTENT_CONFIG,
+  type ChatSettings,
+} from "@/features/content/content-config"
+import { getContentConfig } from "@/features/portfolio/data/queries"
 
 export const dynamic = "force-dynamic"
 export const maxDuration = 60
 
-const limiter = createRateLimiter(RATE_LIMIT)
+const limiters = new Map<string, ReturnType<typeof createRateLimiter>>()
+
+function getLimiter(settings: ChatSettings) {
+  const key = `${settings.rateLimitRequests}:${settings.rateLimitWindowMs}`
+  let limiter = limiters.get(key)
+
+  if (!limiter) {
+    limiter = createRateLimiter({
+      requests: settings.rateLimitRequests || RATE_LIMIT.requests,
+      windowMs: settings.rateLimitWindowMs || RATE_LIMIT.windowMs,
+    })
+    limiters.set(key, limiter)
+  }
+
+  return limiter
+}
 
 const requestSchema = z.object({
   locale: z.enum(["zh", "en"]).optional(),
@@ -43,18 +63,28 @@ function textOf(message: UIMessage) {
     .join("")
 }
 
-function pruneHistory(messages: UIMessage[]) {
-  return messages.slice(-MAX_HISTORY_MESSAGES).map((message) => ({
+function pruneHistory(messages: UIMessage[], limit: number) {
+  return messages.slice(-limit).map((message) => ({
     ...message,
     parts: message.parts.filter((part) => part.type === "text"),
   }))
 }
 
 export async function POST(request: Request) {
-  if (!process.env.OPENROUTER_API_KEY) {
+  let settings = DEFAULT_CONTENT_CONFIG.chat
+  try {
+    settings = (await getContentConfig()).chat
+  } catch {
+    // The public fallback remains usable while the CMS database is unavailable.
+  }
+
+  const apiKey =
+    settings.apiKey.trim() || process.env.OPENROUTER_API_KEY?.trim()
+  if (!settings.enabled || !apiKey) {
     return problem("unavailable", 503)
   }
 
+  const limiter = getLimiter(settings)
   const limited = limiter.check(getClientIp(request))
   if (!limited.allowed) {
     return problem("rateLimited", 429, {
@@ -76,36 +106,58 @@ export async function POST(request: Request) {
 
   const messages = parsed.data.messages as UIMessage[]
   const latest = messages[messages.length - 1]
-  if (latest.role === "user" && textOf(latest).length > MAX_MESSAGE_LENGTH) {
+  const maxMessageLength =
+    settings.maxMessageLength > 0
+      ? settings.maxMessageLength
+      : MAX_MESSAGE_LENGTH
+  if (latest.role === "user" && textOf(latest).length > maxMessageLength) {
     return problem("error", 413)
   }
 
   const assistantTurns = messages.filter(
     (message) => message.role === "assistant"
   ).length
-  if (assistantTurns >= MAX_TURNS_PER_SESSION) {
+  if (
+    assistantTurns >=
+    (settings.maxTurnsPerSession > 0
+      ? settings.maxTurnsPerSession
+      : MAX_TURNS_PER_SESSION)
+  ) {
     return problem("sessionEnded", 429)
   }
 
   const locale: ChatLocale = parsed.data.locale === "en" ? "en" : "zh"
   const entries = getCorpus(locale)
-  const prompt = await loadSystemPrompt(locale, entries)
+  const prompt = await loadSystemPrompt(locale, entries, settings.systemPrompt)
   const retrieved: typeof entries = []
 
-  const model = createOpenRouter({
-    apiKey: process.env.OPENROUTER_API_KEY,
-  })(CHAT_MODEL)
+  const provider = createOpenAICompatible({
+    apiKey,
+    baseURL: settings.endpoint.trim() || CHAT_ENDPOINT,
+    name: "space-do-chat",
+  })
+  const modelId = settings.model.trim() || CHAT_MODEL
+  const model = provider(modelId)
+  const maxHistoryMessages =
+    settings.maxHistoryMessages > 0
+      ? settings.maxHistoryMessages
+      : MAX_HISTORY_MESSAGES
+  const maxOutputTokens =
+    settings.maxOutputTokens > 0 ? settings.maxOutputTokens : MAX_OUTPUT_TOKENS
+  const maxSteps = settings.maxSteps > 0 ? settings.maxSteps : MAX_STEPS
 
   const result = streamText({
     model,
     system: prompt.text,
-    messages: await convertToModelMessages(pruneHistory(messages)),
+    messages: await convertToModelMessages(
+      pruneHistory(messages, maxHistoryMessages)
+    ),
     tools: createChatTools(entries, (read) => retrieved.push(...read)),
-    stopWhen: stepCountIs(MAX_STEPS),
+    stopWhen: stepCountIs(maxSteps),
     temperature: 0.3,
-    maxOutputTokens: MAX_OUTPUT_TOKENS,
+    maxOutputTokens,
     prepareStep: ({ stepNumber }) =>
-      stepNumber === MAX_STEPS - 1 ? { activeTools: [] } : {},
+      stepNumber === maxSteps - 1 ? { activeTools: [] } : {},
     onError: () => "error",
   })
 

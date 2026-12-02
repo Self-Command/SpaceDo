@@ -15,7 +15,7 @@
       "target": "@components/shimmering-text.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/shimmering-text",
+  "docs": "https://dev.spacedo.org/components/shimmering-text",
   "categories": [
     "text-effects"
   ],

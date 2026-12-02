@@ -2,12 +2,18 @@ import { getTranslations } from "next-intl/server"
 
 import { LogosCarousel } from "@/registry/components/logos-carousel"
 import { SPONSORS } from "@/features/sponsor/data"
+import type { PublicSponsor } from "@/features/sponsor/types"
 
 import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
 import { Panel } from "./panel"
 
-export async function SponsorsCarousel() {
+export async function SponsorsCarousel({
+  sponsors,
+}: {
+  sponsors?: PublicSponsor[]
+} = {}) {
   const t = await getTranslations("home")
+  const items = sponsors?.length ? sponsors : SPONSORS
 
   return (
     <Panel className="@container screen-line-bottom-none screen-line-top-none">
@@ -28,7 +34,7 @@ export async function SponsorsCarousel() {
       <div className="screen-line-bottom h-px" />
 
       <ul className="sr-only">
-        {SPONSORS.map((sponsor) => (
+        {items.map((sponsor) => (
           <li key={sponsor.name}>{sponsor.name}</li>
         ))}
       </ul>
@@ -37,15 +43,15 @@ export async function SponsorsCarousel() {
         className="grid grid-cols-3 py-2 text-foreground/90 @2xl:hidden"
         aria-hidden
       >
-        {SPONSORS.map((sponsor) => (
-          <sponsor.logo key={sponsor.name} className="h-auto w-full" />
+        {items.map((sponsor) => (
+          <SponsorMark key={sponsor.name} sponsor={sponsor} />
         ))}
       </div>
 
       <div className="@max-2xl:hidden" aria-hidden>
         <LogosCarousel className="w-full py-4 text-foreground/90 [--column-count:4]">
-          {SPONSORS.map((sponsor) => (
-            <sponsor.logo key={sponsor.name} className="h-auto w-full" />
+          {items.map((sponsor) => (
+            <SponsorMark key={sponsor.name} sponsor={sponsor} />
           ))}
         </LogosCarousel>
       </div>
@@ -58,5 +64,31 @@ export async function SponsorsCarousel() {
         <HandwrittenArrow className="size-7 -scale-x-100 -rotate-6" />
       </HandwrittenNote>
     </Panel>
+  )
+}
+
+function SponsorMark({
+  sponsor,
+}: {
+  sponsor: PublicSponsor | (typeof SPONSORS)[number]
+}) {
+  if ("logo" in sponsor) {
+    return <sponsor.logo className="h-auto w-full" />
+  }
+
+  if (sponsor.logoUrl) {
+    return (
+      <img
+        src={sponsor.logoUrl}
+        alt={sponsor.name}
+        className="h-auto w-full object-contain"
+      />
+    )
+  }
+
+  return (
+    <span className="flex h-full items-center justify-center px-3 font-medium">
+      {sponsor.name}
+    </span>
   )
 }

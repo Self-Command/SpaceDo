@@ -31,6 +31,7 @@ import type {
 } from "@/registry/components/editor/use-chat"
 import { markdownJoinerTransform } from "@/registry/lib/markdown-joiner-transform"
 import { getAdminSession } from "@/features/admin/lib/session"
+import { getResolvedAIProviderConfig } from "@/features/site-config/ai-provider"
 
 import {
   buildEditTableMultiCellPrompt,
@@ -66,9 +67,9 @@ export async function POST(req: NextRequest) {
   const { ctx, apiKey, endpoint, model: modelId } = parsed.data
   const { children, selection, toolName: toolNameParam } = ctx
   const messagesRaw = parsed.data.messages as ChatMessage[]
+  const storedConfig = await getResolvedAIProviderConfig()
 
-  const resolvedApiKey =
-    apiKey?.trim() || process.env.OPENROUTER_API_KEY?.trim()
+  const resolvedApiKey = apiKey?.trim() || storedConfig.apiKey
   if (!resolvedApiKey) {
     return NextResponse.json(
       { error: "AI is not configured." },
@@ -77,10 +78,9 @@ export async function POST(req: NextRequest) {
   }
 
   const resolvedEndpoint = normalizeAIEndpoint(
-    endpoint || process.env.EDITOR_AI_BASE_URL || DEFAULT_AI_ENDPOINT
+    endpoint || storedConfig.endpoint || DEFAULT_AI_ENDPOINT
   )
-  const resolvedModelId =
-    modelId?.trim() || process.env.EDITOR_MODEL_OVERRIDE?.trim()
+  const resolvedModelId = modelId?.trim() || storedConfig.model
 
   if (!resolvedModelId) {
     return NextResponse.json(

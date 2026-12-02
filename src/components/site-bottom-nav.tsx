@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic"
 import { getTranslations } from "next-intl/server"
 
-import { MOBILE_NAV } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
 import blocks from "@/registry/__blocks__.json"
@@ -12,6 +11,7 @@ import {
   getPublicBookmarks,
   getPublicSocialLinks,
 } from "@/features/content/public-content"
+import { getPublicNavigation } from "@/features/content/site-config-content"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
 
@@ -20,10 +20,11 @@ const NavMobile = dynamic(() => import("@/components/nav-mobile"))
 
 export async function SiteBottomNav({ locale }: { locale: "zh" | "en" }) {
   const t = await getTranslations({ locale, namespace: "nav" })
-  const [blogDocs, bookmarkItems, socialLinks] = await Promise.all([
+  const [blogDocs, bookmarkItems, socialLinks, navigation] = await Promise.all([
     getPublicBlogPosts(locale),
     getPublicBookmarks(locale),
     getPublicSocialLinks(),
+    getPublicNavigation(),
   ])
   const docs = [
     ...getAllDocs(locale).filter(
@@ -31,8 +32,8 @@ export async function SiteBottomNav({ locale }: { locale: "zh" | "en" }) {
     ),
     ...blogDocs,
   ]
-  const mobileNav = MOBILE_NAV.map(({ key, href }) => ({
-    title: t(key),
+  const mobileNav = navigation.mobile.map(({ key, href, title }) => ({
+    title: title ?? t(key),
     href,
   }))
 

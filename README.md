@@ -12,6 +12,7 @@ SpaceDo 是 BY9700 的个人作品集、写作空间和内容管理系统。站�
 - 个人主页、项目、工作经历、教育经历、技术栈、收藏、时间线与社交链接
 - 中英双语路由和 UI，默认中文
 - PostgreSQL CMS，覆盖主页内容、博客、媒体、页面文案和站点设置
+- 完整运营后台：推荐语、时间线、赞助、Craft、Blocks/Components 元数据、简历、统计、问答和 Site Control
 - Plate 编辑器，支持 Markdown 快捷语法、斜杠命令、表格、媒体、评论和协作扩展
 - Plate 官方 AI 菜单，通过服务端 OpenRouter 路由提供改写、续写、翻译、摘要等能力
 - 博客双语版本、草稿/发布状态、封面、置顶、Slug 和描述
@@ -127,8 +128,9 @@ EDITOR_MODEL_OVERRIDE=
 
 编辑器右下角的 AI 设置支持管理员填写任意 OpenAI-compatible
 `API Endpoint / Base URL`、`API Key`，并通过接口的 `/models`
-自动加载模型列表。配置保存在当前管理员浏览器；服务端仍支持
-`OPENROUTER_API_KEY` 作为兜底。模型请求由服务端代发，Key 不会写入源码或公开页面。
+自动加载模型列表。管理员也可以到 `/console/ai-provider` 保存服务端默认
+Endpoint、加密 API Key 和模型；编辑器配置作为当前会话覆盖。服务端仍支持
+`OPENROUTER_API_KEY` 作为兜底。Key 不会写入源码或公开页面。
 
 ## 数据库
 

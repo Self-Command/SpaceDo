@@ -12,7 +12,7 @@
       "target": "@components/glow-card-grid.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/glow-card-grid",
+  "docs": "https://dev.spacedo.org/components/glow-card-grid",
   "categories": [
     "effects"
   ],

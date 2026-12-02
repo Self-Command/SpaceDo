@@ -5,8 +5,8 @@ import { getTranslations } from "next-intl/server"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { BlockItem } from "@/features/blocks/components/block-item"
-import { getBlocks } from "@/features/blocks/data/blocks"
 import { getBlockCopy } from "@/features/blocks/lib/block-copy"
+import { getPublicBlocks } from "@/features/content/registry-content"
 
 import { HandwrittenArrow, HandwrittenNote } from "../handwritten-note"
 import { Panel, PanelHeader, PanelTitle, PanelTitleSup } from "../panel"
@@ -16,7 +16,7 @@ const ID = "blocks"
 
 export async function Blocks({ locale }: { locale: "zh" | "en" }) {
   const t = await getTranslations({ locale, namespace: "blocks" })
-  const allBlocks = getBlocks()
+  const allBlocks = await getPublicBlocks(locale)
 
   return (
     <Panel id={ID}>

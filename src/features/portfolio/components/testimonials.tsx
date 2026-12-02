@@ -31,29 +31,28 @@ import { Panel, PanelContent } from "./panel"
 
 const ID = "testimonials"
 
-const TESTIMONIALS = [...TESTIMONIALS_1, ...TESTIMONIALS_2].sort(
+const STATIC_TESTIMONIALS = [...TESTIMONIALS_1, ...TESTIMONIALS_2].sort(
   (a, b) => Number(a.order ?? 999) - Number(b.order ?? 999)
 )
 
-const TESTIMONIALS_MOBILE = TESTIMONIALS.slice(0, 9)
-
-const TESTIMONIALS_FEATURED = TESTIMONIALS.filter((item) => item.isFeatured)
-
-const TESTIMONIALS_1_FILTERED = TESTIMONIALS_1.filter(
-  (item) => !item.isFeatured
-)
-
-const TESTIMONIALS_2_FILTERED = TESTIMONIALS_2.filter(
-  (item) => !item.isFeatured
-)
-
-export function Testimonials() {
+export function Testimonials({ items }: { items?: TestimonialType[] } = {}) {
   const t = useTranslations("home")
   const ref = useRef<HTMLDivElement>(null)
   const isPageInView = usePageInView()
   const isInView = useInView(ref)
   const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
   const play = isPageInView && isInView && isDesktop
+  const testimonials =
+    items && items.length > 0
+      ? items
+          .slice()
+          .sort((a, b) => Number(a.order ?? 999) - Number(b.order ?? 999))
+      : STATIC_TESTIMONIALS
+  const testimonialsMobile = testimonials.slice(0, 9)
+  const testimonialsFeatured = testimonials.filter((item) => item.isFeatured)
+  const nonFeatured = testimonials.filter((item) => !item.isFeatured)
+  const testimonialsRow1 = nonFeatured.filter((_, index) => index % 2 === 0)
+  const testimonialsRow2 = nonFeatured.filter((_, index) => index % 2 === 1)
 
   return (
     <Panel ref={ref} id={ID} className="screen-line-bottom-none">
@@ -70,7 +69,7 @@ export function Testimonials() {
       <div className="screen-line-bottom h-px" />
 
       <div className="grid gap-4 py-4 sm:hidden">
-        {TESTIMONIALS_MOBILE.map((item) => (
+        {testimonialsMobile.map((item) => (
           <TestimonialItem
             key={item.url}
             className="screen-line-top screen-line-bottom"
@@ -80,7 +79,7 @@ export function Testimonials() {
       </div>
 
       <PanelContent className="hidden gap-2 p-2 sm:grid sm:grid-cols-2">
-        {TESTIMONIALS_FEATURED.map((item) => (
+        {testimonialsFeatured.map((item) => (
           <TestimonialSpotlight
             key={item.url}
             className="rounded-none bg-background inset-ring-foreground/20 [--spotlight-size:50%]"
@@ -90,12 +89,12 @@ export function Testimonials() {
         ))}
 
         <div className="col-span-2 border border-foreground/20">
-          <TestimonialsMarquee data={TESTIMONIALS_1_FILTERED} play={play} />
+          <TestimonialsMarquee data={testimonialsRow1} play={play} />
 
           <div className="h-px bg-foreground/20" />
 
           <TestimonialsMarquee
-            data={TESTIMONIALS_2_FILTERED}
+            data={testimonialsRow2}
             side="right"
             play={play}
           />

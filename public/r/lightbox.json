@@ -19,7 +19,7 @@
       "target": "@components/lightbox.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/lightbox",
+  "docs": "https://dev.spacedo.org/components/lightbox",
   "categories": [
     "data-display"
   ],

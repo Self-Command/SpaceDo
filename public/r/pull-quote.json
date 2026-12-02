@@ -12,7 +12,7 @@
       "target": "@components/pull-quote.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/pull-quote",
+  "docs": "https://dev.spacedo.org/components/pull-quote",
   "categories": [
     "marketing"
   ],

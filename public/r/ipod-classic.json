@@ -190,7 +190,7 @@
       "target": "@components/ipod-classic/lib/wheel-scroll.ts"
     }
   ],
-  "docs": "https://www.spacedo.org/components/ipod-classic",
+  "docs": "https://dev.spacedo.org/components/ipod-classic",
   "categories": [
     "illustrations"
   ],

@@ -39,3 +39,11 @@ export type Sponsor = {
 export type IndividualSponsor = {
   githubUsername: string
 }
+
+export type PublicSponsor = {
+  name: string
+  url: string
+  tier: SponsorTier
+  logoUrl?: string | null
+  logoSlug?: string | null
+}

@@ -5,7 +5,7 @@ import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { SponsorItem } from "@/features/sponsor/components/sponsor-item"
 import { SPONSORS } from "@/features/sponsor/data"
-import type { SponsorTier } from "@/features/sponsor/types"
+import type { PublicSponsor, SponsorTier } from "@/features/sponsor/types"
 
 import { Panel, PanelDescription, PanelHeader, PanelTitle } from "./panel"
 
@@ -16,15 +16,18 @@ const FEATURED_TIERS = new Set<SponsorTier>([
   "silver",
 ])
 
-const FEATURED_SPONSORS = SPONSORS.filter((sponsor) =>
-  FEATURED_TIERS.has(sponsor.tier)
-)
-
 const ID = "sponsors"
 
-export async function Sponsors() {
+export async function Sponsors({
+  sponsors,
+}: {
+  sponsors?: PublicSponsor[]
+} = {}) {
   const t = await getTranslations("home")
   const a11y = await getTranslations("a11y")
+  const featured = (sponsors?.length ? sponsors : SPONSORS).filter((sponsor) =>
+    FEATURED_TIERS.has(sponsor.tier)
+  )
 
   return (
     <Panel id={ID} className="screen-line-bottom-none">
@@ -41,14 +44,24 @@ export async function Sponsors() {
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {FEATURED_SPONSORS.map((item) => (
+          {featured.map((item) => (
             <ListItem key={item.name}>
               <SponsorItem
                 className="min-h-22.5 [&_svg]:w-full [&_svg]:max-w-75 [&_svg]:shrink-0"
                 href={addQueryParams(item.url, UTM_PARAMS)}
                 aria-label={a11y("companyLogo", { company: item.name })}
               >
-                <item.logo aria-hidden />
+                {"logo" in item ? (
+                  <item.logo aria-hidden />
+                ) : item.logoUrl ? (
+                  <img
+                    src={item.logoUrl}
+                    alt={item.name}
+                    className="size-full max-h-20 object-contain"
+                  />
+                ) : (
+                  <span className="px-4 font-medium">{item.name}</span>
+                )}
               </SponsorItem>
             </ListItem>
           ))}

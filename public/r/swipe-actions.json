@@ -16,7 +16,7 @@
       "target": "@components/swipe-actions.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/swipe-actions",
+  "docs": "https://dev.spacedo.org/components/swipe-actions",
   "categories": [
     "controls"
   ],

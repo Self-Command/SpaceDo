@@ -3,12 +3,13 @@ import { z } from "zod"
 
 import { normalizeAIEndpoint } from "@/registry/components/editor/ai-provider"
 import { getAdminSession } from "@/features/admin/lib/session"
+import { getResolvedAIProviderConfig } from "@/features/site-config/ai-provider"
 
 export const runtime = "nodejs"
 
 const requestSchema = z.object({
-  endpoint: z.string().trim().min(1),
-  apiKey: z.string().trim().min(1),
+  endpoint: z.string().trim().optional(),
+  apiKey: z.string().trim().optional(),
 })
 
 type ModelPayload = {
@@ -52,13 +53,20 @@ export async function POST(request: Request) {
 
   const parsed = requestSchema.safeParse(await request.json())
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Endpoint and API key are required." },
-      { status: 400 }
-    )
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 })
   }
 
-  const endpoint = normalizeAIEndpoint(parsed.data.endpoint)
+  const storedConfig = await getResolvedAIProviderConfig()
+  const endpoint = normalizeAIEndpoint(
+    parsed.data.endpoint || storedConfig.endpoint
+  )
+  const apiKey = parsed.data.apiKey || storedConfig.apiKey
+  if (!endpoint || !apiKey) {
+    return NextResponse.json(
+      { error: "Configure the AI endpoint and API key first." },
+      { status: 503 }
+    )
+  }
   let url: URL
 
   try {
@@ -83,7 +91,7 @@ export async function POST(request: Request) {
   try {
     const response = await fetch(url, {
       headers: {
-        Authorization: `Bearer ${parsed.data.apiKey}`,
+        Authorization: `Bearer ${apiKey}`,
         Accept: "application/json",
       },
       signal: controller.signal,

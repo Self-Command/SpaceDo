@@ -148,17 +148,21 @@ export async function WakatimeDashboard({
 export async function WakatimeUnavailable({
   reason,
 }: {
-  reason: "not-configured" | "upstream-error"
+  reason: "disabled" | "not-configured" | "upstream-error"
 }) {
   const t = await getTranslations("wakatime")
   const title =
-    reason === "not-configured"
-      ? t("status.notConfiguredTitle")
-      : t("status.upstreamErrorTitle")
+    reason === "disabled"
+      ? t("status.disabledTitle")
+      : reason === "not-configured"
+        ? t("status.notConfiguredTitle")
+        : t("status.upstreamErrorTitle")
   const description =
-    reason === "not-configured"
-      ? t("status.notConfiguredDescription")
-      : t("status.upstreamErrorDescription")
+    reason === "disabled"
+      ? t("status.disabledDescription")
+      : reason === "not-configured"
+        ? t("status.notConfiguredDescription")
+        : t("status.upstreamErrorDescription")
 
   return (
     <Panel>

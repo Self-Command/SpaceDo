@@ -17,7 +17,7 @@
       "target": "@components/theme-switcher.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/theme-switcher",
+  "docs": "https://dev.spacedo.org/components/theme-switcher",
   "categories": [
     "controls"
   ],

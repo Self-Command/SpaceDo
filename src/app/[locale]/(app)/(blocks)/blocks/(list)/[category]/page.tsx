@@ -12,7 +12,8 @@ import { blockCategories } from "@/config/registry"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
-import { getBlocks } from "@/features/blocks/data/blocks"
+import type { Block } from "@/features/blocks/data/blocks"
+import { getPublicBlocks } from "@/features/content/registry-content"
 
 export const revalidate = false
 export const dynamic = "force-static"
@@ -48,7 +49,7 @@ export async function generateMetadata({
 
 function getCollectionPageJsonLd(
   category: { name: string; title: string; description: string },
-  blocks: ReturnType<typeof getBlocks>,
+  blocks: Block[],
   title: string,
   description: string,
   locale: "zh" | "en"
@@ -96,7 +97,7 @@ export default async function BlocksPage({
   const locale = requestedLocale
   setRequestLocale(locale)
 
-  const blocks = getBlocks(category)
+  const blocks = await getPublicBlocks(locale, category)
   const nav = await getTranslations("nav")
   const blockCopy = messages[locale].blocks
 

@@ -15,7 +15,7 @@
       "target": "@components/testimonial-spotlight.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/testimonial-spotlight",
+  "docs": "https://dev.spacedo.org/components/testimonial-spotlight",
   "categories": [
     "marketing"
   ],

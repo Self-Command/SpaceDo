@@ -10,7 +10,7 @@ import {
   ComponentItemDot,
   ComponentItemTitle,
 } from "@/app/[locale]/(app)/(pages)/components/component-item"
-import { getComponentDocs } from "@/features/doc/data/documents"
+import { getPublicComponentDocs } from "@/features/content/registry-content"
 
 import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
 import { Panel, PanelHeader, PanelTitle, PanelTitleSup } from "./panel"
@@ -22,7 +22,7 @@ export async function Components() {
   const locale = await getLocale()
   const nav = await getTranslations("nav")
   const home = await getTranslations("home")
-  const components = getComponentDocs(locale)
+  const components = await getPublicComponentDocs(locale)
 
   return (
     <Panel id={ID}>

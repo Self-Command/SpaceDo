@@ -12,7 +12,7 @@
       "target": "@components/testimonial.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/testimonial",
+  "docs": "https://dev.spacedo.org/components/testimonial",
   "categories": [
     "marketing"
   ],

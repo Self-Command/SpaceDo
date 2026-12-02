@@ -129,6 +129,27 @@ The admin supports:
 - media library
 - page text/SEO
 - home section settings
+- testimonials, timeline, sponsors, craft, and registry metadata
+- resume content and section visibility
+- OpenPanel, WakaTime, and GitHub contribution integration settings
+- chat/copilot model, prompt, feature and rate-limit configuration
+- navigation, footer, feature flags, numbers, recognition and advanced site configuration
+- server-side AI provider endpoint/model configuration with encrypted API keys
+
+## Content And Integration Settings
+
+The console also exposes system-level content controls:
+
+- `/console/resume`: resume copy, localized skills, section visibility, and
+  enablement; profile, experience, projects, and education still come from
+  their existing CRUD pages.
+- `/console/analytics`: OpenPanel credentials, WakaTime API key, analytics
+  visibility, and top-page display.
+- `/console/chat`: public Q&A enablement, OpenAI-compatible endpoint/key/model,
+  custom system instructions, history/output limits, and rate limits.
+
+These values are stored in `site_settings.content_config` and invalidate the
+portfolio cache when saved.
 
 ## Plate Editor And AI Writing
 

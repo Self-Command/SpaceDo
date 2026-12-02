@@ -14,8 +14,10 @@ import {
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { WorkbenchEmptyState } from "@/components/workbench-empty-state"
+import { getPublicMarketingContent } from "@/features/content/marketing-content"
 import { CraftItem } from "@/features/craft/components/craft-item"
 import { CRAFTS } from "@/features/craft/data"
+import type { Craft } from "@/features/craft/types"
 
 export async function generateMetadata({
   params,
@@ -36,6 +38,32 @@ export default async function CraftPage({
   if (!hasLocale(routing.locales, requestedLocale)) notFound()
   const t = await getTranslations("craft")
   const nav = await getTranslations("nav")
+  const marketing = await getPublicMarketingContent(requestedLocale)
+  const databaseCrafts: Craft[] =
+    marketing?.crafts.map((item) => ({
+      description: item.description,
+      createdAt: item.publishedAt || new Date(item.createdAt).toISOString(),
+      media:
+        item.mediaKind === "video"
+          ? ({
+              type: "video",
+              src: item.mediaUrl,
+              poster: item.posterUrl || undefined,
+              width: item.width || 1,
+              height: item.height || 1,
+            } as Craft["media"])
+          : ({
+              type: "image",
+              src: item.mediaUrl,
+              alt: item.alt || item.description,
+              width: item.width || 1,
+              height: item.height || 1,
+            } as Craft["media"]),
+      registryHref: item.registryHref as Craft["registryHref"],
+      xPostUrl: item.xPostUrl as Craft["xPostUrl"],
+      pickedByBestDesignsOnX: item.pickedByBestDesignsOnX,
+    })) ?? []
+  const crafts = databaseCrafts.length ? databaseCrafts : CRAFTS
 
   return (
     <>
@@ -60,7 +88,7 @@ export default async function CraftPage({
 
         <div className="h-4" />
 
-        {CRAFTS.length === 0 ? (
+        {crafts.length === 0 ? (
           <WorkbenchEmptyState
             section={t("tagline")}
             index="00"
@@ -106,7 +134,7 @@ export default async function CraftPage({
             )}
 
             <ul>
-              {CRAFTS.map((craft, index) => (
+              {crafts.map((craft, index) => (
                 <li key={craft.description} className="group/craft">
                   <div className="stripe-divider h-12 group-first/craft:hidden" />
                   <CraftItem

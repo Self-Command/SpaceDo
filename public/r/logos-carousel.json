@@ -15,7 +15,7 @@
       "target": "@components/logos-carousel.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/logos-carousel",
+  "docs": "https://dev.spacedo.org/components/logos-carousel",
   "categories": [
     "marketing"
   ],

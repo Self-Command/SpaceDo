@@ -2,14 +2,20 @@ import type { LucideIcon } from "lucide-react"
 import {
   AtSignIcon,
   BookmarkIcon,
+  BotIcon,
   BriefcaseBusinessIcon,
+  ChartSplineIcon,
   FileTextIcon,
+  FileUserIcon,
   FolderGit2Icon,
   GraduationCapIcon,
   ImageIcon,
   LayersIcon,
   LayoutDashboardIcon,
+  MessageCircleIcon,
   SettingsIcon,
+  SlidersHorizontalIcon,
+  SparklesIcon,
   TypeIcon,
   UserRoundIcon,
 } from "lucide-react"
@@ -30,6 +36,12 @@ export type AdminNavKey =
   | "nav.education"
   | "nav.projects"
   | "nav.techStack"
+  | "nav.marketing"
+  | "nav.resume"
+  | "nav.analytics"
+  | "nav.chat"
+  | "nav.siteConfig"
+  | "nav.aiProvider"
   | "nav.media"
   | "nav.pageText"
   | "nav.settings"
@@ -44,6 +56,12 @@ export type AdminNavDescriptionKey =
   | "nav.educationDescription"
   | "nav.projectsDescription"
   | "nav.techStackDescription"
+  | "nav.marketingDescription"
+  | "nav.resumeDescription"
+  | "nav.analyticsDescription"
+  | "nav.chatDescription"
+  | "nav.siteConfigDescription"
+  | "nav.aiProviderDescription"
   | "nav.mediaDescription"
   | "nav.pageTextDescription"
   | "nav.settingsDescription"
@@ -61,6 +79,7 @@ export type AdminNavGroup = {
     | "nav.groups.profile"
     | "nav.groups.career"
     | "nav.groups.library"
+    | "nav.groups.system"
   items: AdminNavItem[]
 }
 
@@ -89,6 +108,12 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         descriptionKey: "nav.bookmarksDescription",
         href: "/console/bookmarks",
         icon: BookmarkIcon,
+      },
+      {
+        titleKey: "nav.marketing",
+        descriptionKey: "nav.marketingDescription",
+        href: "/console/marketing",
+        icon: SparklesIcon,
       },
     ],
   },
@@ -146,6 +171,41 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         descriptionKey: "nav.mediaDescription",
         href: "/console/media",
         icon: ImageIcon,
+      },
+    ],
+  },
+  {
+    labelKey: "nav.groups.system",
+    items: [
+      {
+        titleKey: "nav.resume",
+        descriptionKey: "nav.resumeDescription",
+        href: "/console/resume",
+        icon: FileUserIcon,
+      },
+      {
+        titleKey: "nav.analytics",
+        descriptionKey: "nav.analyticsDescription",
+        href: "/console/analytics",
+        icon: ChartSplineIcon,
+      },
+      {
+        titleKey: "nav.chat",
+        descriptionKey: "nav.chatDescription",
+        href: "/console/chat",
+        icon: MessageCircleIcon,
+      },
+      {
+        titleKey: "nav.siteConfig",
+        descriptionKey: "nav.siteConfigDescription",
+        href: "/console/site-config",
+        icon: SlidersHorizontalIcon,
+      },
+      {
+        titleKey: "nav.aiProvider",
+        descriptionKey: "nav.aiProviderDescription",
+        href: "/console/ai-provider",
+        icon: BotIcon,
       },
     ],
   },

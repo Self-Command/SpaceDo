@@ -15,7 +15,7 @@
       "target": "@components/line-nav.tsx"
     }
   ],
-  "docs": "https://www.spacedo.org/components/line-nav",
+  "docs": "https://dev.spacedo.org/components/line-nav",
   "categories": [
     "navigation"
   ],

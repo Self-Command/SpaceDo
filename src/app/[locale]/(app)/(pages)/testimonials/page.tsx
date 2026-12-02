@@ -24,10 +24,12 @@ import {
   TestimonialQuote,
 } from "@/registry/components/testimonial"
 import { Twemoji } from "@/registry/components/twemoji/twemoji"
+import { getPublicMarketingContent } from "@/features/content/marketing-content"
 import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
 } from "@/features/portfolio/data/testimonials"
+import type { Testimonial as TestimonialType } from "@/features/portfolio/types/testimonials"
 
 export async function generateMetadata({
   params,
@@ -39,7 +41,7 @@ export async function generateMetadata({
   return getPageMetadata(locale, "/testimonials", "testimonials")
 }
 
-const TESTIMONIALS = [...TESTIMONIALS_1, ...TESTIMONIALS_2].sort(
+const STATIC_TESTIMONIALS = [...TESTIMONIALS_1, ...TESTIMONIALS_2].sort(
   (a, b) => Number(a.order ?? 999) - Number(b.order ?? 999)
 )
 
@@ -52,6 +54,21 @@ export default async function TestimonialsPage({
   if (!hasLocale(routing.locales, requestedLocale)) notFound()
   const t = await getTranslations("testimonials")
   const nav = await getTranslations("nav")
+  const marketing = await getPublicMarketingContent(requestedLocale)
+  const databaseTestimonials: TestimonialType[] =
+    marketing?.testimonials.map((item) => ({
+      authorAvatar: item.avatarUrl || "/brand/avatar.png",
+      authorName: item.authorName,
+      authorTagline: item.authorTagline,
+      url: item.authorUrl || "#",
+      quote: item.quote,
+      date: item.date,
+      isVerified: item.isVerified,
+      isFeatured: item.isFeatured,
+      order: item.sortOrder,
+    })) ?? []
+  const testimonials =
+    databaseTestimonials.length > 0 ? databaseTestimonials : STATIC_TESTIMONIALS
 
   return (
     <>
@@ -75,7 +92,7 @@ export default async function TestimonialsPage({
           <PageHeadingDescription>{t("description")}</PageHeadingDescription>
         </PageHeading>
 
-        {TESTIMONIALS.length === 0 ? (
+        {testimonials.length === 0 ? (
           <div className="screen-line-top screen-line-bottom mt-4 p-8 text-center">
             <p className="font-mono text-sm">{t("empty.title")}</p>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -90,9 +107,9 @@ export default async function TestimonialsPage({
             </div>
 
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {TESTIMONIALS.map((item) => (
+              {testimonials.map((item) => (
                 <li
-                  key={item.url}
+                  key={`${item.url}-${item.authorName}`}
                   className={cn(
                     "group/testimonial",
                     "max-sm:screen-line-top max-sm:screen-line-bottom",

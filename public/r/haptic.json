@@ -12,7 +12,7 @@
       "target": "@lib/haptic.ts"
     }
   ],
-  "docs": "https://www.spacedo.org/components/haptic",
+  "docs": "https://dev.spacedo.org/components/haptic",
   "categories": [
     "utilities"
   ],

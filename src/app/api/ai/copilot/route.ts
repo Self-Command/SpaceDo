@@ -1,9 +1,10 @@
 import type { NextRequest } from "next/server"
 import { NextResponse } from "next/server"
-import { createOpenRouter } from "@openrouter/ai-sdk-provider"
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import { generateText } from "ai"
 
 import { getAdminSession } from "@/features/admin/lib/session"
+import { getResolvedAIProviderConfig } from "@/features/site-config/ai-provider"
 
 export async function POST(req: NextRequest) {
   const session = await getAdminSession()
@@ -11,35 +12,41 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 })
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY
-  if (!apiKey) {
+  const config = await getResolvedAIProviderConfig()
+  if (!config.apiKey) {
     return NextResponse.json(
       { error: "AI is not configured." },
       { status: 503 }
     )
   }
 
-  const {
-    instructions,
-    model = "gpt-4o-mini",
-    prompt,
-    system,
-  } = (await req.json()) as {
+  const { instructions, model, prompt, system } = (await req.json()) as {
     instructions?: string
     model?: string
     prompt: string
     system?: string
   }
 
-  const modelId = model.includes("/") ? model : `openai/${model}`
-  const openRouter = createOpenRouter({ apiKey })
+  const modelId = model?.trim() || config.model
+  if (!modelId) {
+    return NextResponse.json(
+      { error: "Select an AI model in Settings." },
+      { status: 400 }
+    )
+  }
+
+  const provider = createOpenAICompatible({
+    apiKey: config.apiKey,
+    baseURL: config.endpoint,
+    name: "spacedo-ai",
+  })
 
   try {
     const result = await generateText({
       abortSignal: req.signal,
       instructions: instructions ?? system,
       maxOutputTokens: 50,
-      model: openRouter(modelId),
+      model: provider(modelId),
       prompt,
       temperature: 0.7,
     })

@@ -27,7 +27,7 @@ import {
 } from "@/components/page-heading"
 import { RegistryCommandAnimated } from "@/components/registry-command-animated"
 import { RegistryHealth } from "@/components/registry-health"
-import { getComponentDocs } from "@/features/doc/data/documents"
+import { getPublicComponentDocs } from "@/features/content/registry-content"
 import type { Doc } from "@/features/doc/types/document"
 
 import { ComponentBenefits } from "./component-benefits"
@@ -103,7 +103,7 @@ function getCollectionPageJsonLd(
 export default async function Page() {
   const locale = await getLocale()
   const t = await getTranslations("componentsUi")
-  const allComponents = getComponentDocs(locale)
+  const allComponents = (await getPublicComponentDocs(locale))
     .slice()
     .sort((a, b) =>
       a.metadata.title.localeCompare(b.metadata.title, "en", {

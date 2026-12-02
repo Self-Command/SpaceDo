@@ -20,10 +20,16 @@ import {
 } from "@/features/portfolio/data/timeline"
 
 export async function Timeline({
+  milestones: milestoneOverrides,
   className,
   ...props
-}: React.ComponentProps<typeof TimescaleRoot>) {
+}: React.ComponentProps<typeof TimescaleRoot> & {
+  milestones?: Array<{ year: number; content?: string }>
+}) {
   const t = await getTranslations("timeline")
+  const milestones = milestoneOverrides?.length
+    ? milestoneOverrides
+    : TIMELINE_MILESTONES
 
   return (
     <TimescaleRoot className={cn("w-full", className)} {...props}>
@@ -36,8 +42,8 @@ export async function Timeline({
         <TimescaleTrack>
           <TimescaleRail />
 
-          {TIMELINE_MILESTONES.map((milestone) => (
-            <TimescaleItem key={milestone.year}>
+          {milestones.map((milestone, index) => (
+            <TimescaleItem key={`${milestone.year}-${index}`}>
               <TimescaleTick />
               <TimescaleAge>
                 {milestone.year - TIMELINE_BIRTH_YEAR}

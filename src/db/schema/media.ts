@@ -9,42 +9,25 @@ import {
 } from "drizzle-orm/pg-core"
 
 /** An uploaded file. The file itself lives in `UPLOADS_DIR/<key>`. */
-export const media = pgTable(
-  "media",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    /** File name on disk and the last segment of its public URL (`/media/<key>`). */
-    key: text("key").notNull().unique(),
-    /** Name of the file as it was uploaded, shown in the admin. */
-    fileName: text("file_name").notNull(),
-    mimeType: text("mime_type").notNull(),
-    size: integer("size").notNull(),
-    width: integer("width"),
-    height: integer("height"),
-    alt: text("alt").notNull().default(""),
-    /** Binary storage provider. Legacy rows stay local until migrated. */
-    provider: text("provider").notNull().default("local"),
-    /** Strapi 5 documentId. Numeric ids are not stable across environments. */
-    externalId: text("external_id"),
-    /** Public Strapi asset URL; the site redirects `/media/<key>` to it. */
-    externalUrl: text("external_url"),
-    folderId: text("folder_id"),
-    folderPath: text("folder_path"),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow()
-      .$onUpdate(() => new Date()),
-  },
-  (table) => [
-    uniqueIndex("media_provider_external_id_idx").on(
-      table.provider,
-      table.externalId
-    ),
-  ]
-)
+export const media = pgTable("media", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  /** File name on disk and the last segment of its public URL (`/media/<key>`). */
+  key: text("key").notNull().unique(),
+  /** Name of the file as it was uploaded, shown in the admin. */
+  fileName: text("file_name").notNull(),
+  mimeType: text("mime_type").notNull(),
+  size: integer("size").notNull(),
+  width: integer("width"),
+  height: integer("height"),
+  alt: text("alt").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
 
 /**
  * Where a media file is referenced. Rows are rewritten every time the owning

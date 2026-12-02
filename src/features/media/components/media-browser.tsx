@@ -20,13 +20,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
@@ -35,25 +28,6 @@ import type { MediaItem } from "../types"
 import { MediaThumbnail } from "./media-thumbnail"
 
 export type MediaFilter = "all" | "image" | "document" | "unused"
-export type MediaFolder = { id: string; label: string }
-
-export function filterMediaByFolder(
-  items: MediaItem[],
-  folderId: string | null
-) {
-  return folderId ? items.filter((item) => item.folderId === folderId) : items
-}
-
-export function getMediaFolders(items: MediaItem[]): MediaFolder[] {
-  const byId = new Map<string, string>()
-  for (const item of items) {
-    if (!item.folderId) continue
-    byId.set(item.folderId, item.folderPath || item.folderId)
-  }
-  return [...byId]
-    .map(([id, label]) => ({ id, label }))
-    .sort((a, b) => a.label.localeCompare(b.label))
-}
 
 export function filterMedia(
   items: MediaItem[],
@@ -82,9 +56,6 @@ export function MediaToolbar({
   filter,
   onFilterChange,
   filters,
-  folders,
-  folderId,
-  onFolderChange,
   children,
 }: {
   query: string
@@ -92,9 +63,6 @@ export function MediaToolbar({
   filter: MediaFilter
   onFilterChange: (value: MediaFilter) => void
   filters: MediaFilter[]
-  folders: MediaFolder[]
-  folderId: string | null
-  onFolderChange: (value: string | null) => void
   children?: React.ReactNode
 }) {
   const t = useTranslations("admin")
@@ -116,33 +84,6 @@ export function MediaToolbar({
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-      )}
-
-      {folders.length > 0 && (
-        <Select
-          items={{
-            __all__: t("media.allFolders"),
-            ...Object.fromEntries(
-              folders.map((folder) => [folder.id, folder.label])
-            ),
-          }}
-          value={folderId ?? "__all__"}
-          onValueChange={(value) =>
-            onFolderChange(value === "__all__" ? null : String(value))
-          }
-        >
-          <SelectTrigger size="sm" className="w-full sm:w-44">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="__all__">{t("media.allFolders")}</SelectItem>
-            {folders.map((folder) => (
-              <SelectItem key={folder.id} value={folder.id}>
-                {folder.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
       )}
 
       <InputGroup className="h-8 w-full sm:ml-auto sm:w-56">
@@ -348,23 +289,11 @@ export function MediaGrid({
 export function useMediaFilters(items: MediaItem[], initial: MediaFilter) {
   const [filter, setFilter] = useState<MediaFilter>(initial)
   const [query, setQuery] = useState("")
-  const [folderId, setFolderId] = useState<string | null>(null)
-
-  const folders = useMemo(() => getMediaFolders(items), [items])
 
   const visible = useMemo(
-    () => filterMedia(filterMediaByFolder(items, folderId), filter, query),
-    [items, folderId, filter, query]
+    () => filterMedia(items, filter, query),
+    [items, filter, query]
   )
 
-  return {
-    filter,
-    setFilter,
-    query,
-    setQuery,
-    folders,
-    folderId,
-    setFolderId,
-    visible,
-  }
+  return { filter, setFilter, query, setQuery, visible }
 }

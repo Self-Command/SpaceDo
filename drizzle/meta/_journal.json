@@ -92,13 +92,6 @@
       "when": 1796500000000,
       "tag": "0012_spotty_nightcrawler",
       "breakpoints": true
-    },
-    {
-      "idx": 13,
-      "version": "7",
-      "when": 1796600000000,
-      "tag": "0013_strapi_media",
-      "breakpoints": true
     }
   ]
 }

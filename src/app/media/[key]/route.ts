@@ -1,10 +1,8 @@
-import { NextResponse } from "next/server"
 import { getDb, schema } from "@/db"
 import { eq } from "drizzle-orm"
 
 import { isValidMediaKey } from "@/features/media/lib/references"
 import { readMediaFile } from "@/features/media/lib/storage"
-import { assertAllowedStrapiUrl } from "@/features/media/lib/strapi"
 
 /**
  * Serves uploaded files. Keys never change once created, so responses can be
@@ -24,8 +22,6 @@ export async function GET(
     .select({
       mimeType: schema.media.mimeType,
       fileName: schema.media.fileName,
-      provider: schema.media.provider,
-      externalUrl: schema.media.externalUrl,
     })
     .from(schema.media)
     .where(eq(schema.media.key, key))
@@ -33,19 +29,6 @@ export async function GET(
 
   if (!row) {
     return new Response("Not found", { status: 404 })
-  }
-
-  if (row.provider === "strapi") {
-    if (row.externalUrl) {
-      try {
-        return NextResponse.redirect(
-          assertAllowedStrapiUrl(row.externalUrl),
-          302
-        )
-      } catch {
-        // A migrated asset keeps its original local file for rollback.
-      }
-    }
   }
 
   let data: Buffer

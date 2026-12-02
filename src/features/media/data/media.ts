@@ -9,18 +9,8 @@ import {
   isAllowedMimeType,
   MEDIA_MAX_SIZE,
 } from "../lib/constants"
-import { resolveMediaProvider } from "../lib/provider"
 import { extractMediaKeys } from "../lib/references"
 import { createMediaKey, deleteMediaFile, writeMediaFile } from "../lib/storage"
-import {
-  deleteStrapiFile,
-  fetchStrapiFileSnapshot,
-  isStrapiMediaConfigured,
-  resolveStrapiAssetUrl,
-  updateStrapiAlt,
-  uploadStrapiFile,
-  type StrapiFile,
-} from "../lib/strapi"
 import type { MediaItem, MediaUsageItem } from "../types"
 
 const { media, mediaUsage } = schema
@@ -41,11 +31,6 @@ function toMediaItem(
     width: row.width,
     height: row.height,
     alt: row.alt,
-    provider: resolveMediaProvider(row.provider),
-    externalId: row.externalId,
-    externalUrl: row.externalUrl,
-    folderId: row.folderId,
-    folderPath: row.folderPath,
     createdAt: row.createdAt.toISOString(),
     usageCount,
   }
@@ -123,23 +108,6 @@ export async function createMedia(file: File): Promise<MediaItem> {
     throw new MediaError(`${file.name}: file is larger than 10 MB.`)
   }
 
-  if (isStrapiMediaConfigured()) {
-    try {
-      const uploaded = await uploadStrapiFile(file)
-      try {
-        return await upsertStrapiMedia(uploaded)
-      } catch (error) {
-        await deleteStrapiFile(uploaded.documentId).catch(() => undefined)
-        throw error
-      }
-    } catch (error) {
-      console.warn(
-        "[media] Strapi upload failed; falling back to local storage.",
-        error
-      )
-    }
-  }
-
   const data = Buffer.from(await file.arrayBuffer())
   const key = createMediaKey(file.name, file.type)
   const { width, height } = await readImageSize(data, file.type)
@@ -167,31 +135,11 @@ export async function createMedia(file: File): Promise<MediaItem> {
 }
 
 export async function updateMediaAlt(id: string, alt: string) {
-  const [row] = await getDb()
-    .select()
-    .from(media)
-    .where(eq(media.id, id))
-    .limit(1)
-
-  if (!row) throw new MediaError("Media file not found.")
-
-  const trimmed = alt.trim()
-  if (resolveMediaProvider(row.provider) === "strapi" && row.externalId) {
-    try {
-      await updateStrapiAlt(row.externalId, trimmed)
-    } catch {
-      throw new MediaError("Could not update alt text in Strapi.")
-    }
-  }
-
-  await getDb().update(media).set({ alt: trimmed }).where(eq(media.id, id))
+  await getDb().update(media).set({ alt: alt.trim() }).where(eq(media.id, id))
 }
 
 export async function deleteMedia(id: string) {
   const db = getDb()
-
-  const [row] = await db.select().from(media).where(eq(media.id, id)).limit(1)
-  if (!row) return
 
   const [usage] = await db
     .select({ value: count() })
@@ -204,224 +152,11 @@ export async function deleteMedia(id: string) {
     )
   }
 
-  if (resolveMediaProvider(row.provider) === "strapi" && row.externalId) {
-    try {
-      await deleteStrapiFile(row.externalId)
-    } catch {
-      throw new MediaError("Could not delete this file from Strapi.")
-    }
-  }
+  const [row] = await db.delete(media).where(eq(media.id, id)).returning()
 
-  const [deleted] = await db.delete(media).where(eq(media.id, id)).returning()
-
-  if (deleted && resolveMediaProvider(row.provider) === "local") {
+  if (row) {
     await deleteMediaFile(row.key)
   }
-}
-
-/* -------------------------------------------------------------------------- */
-/* Strapi mirror                                                              */
-/* -------------------------------------------------------------------------- */
-
-function strapiKey(file: StrapiFile) {
-  const ext =
-    file.ext?.replace(/^\./, "") ||
-    file.name.match(/\.([A-Za-z0-9]+)$/)?.[1] ||
-    "bin"
-  return `strapi-${file.documentId}.${ext}`
-}
-
-export function resolveStrapiMirrorKey(
-  file: StrapiFile,
-  existingKey?: string | null
-) {
-  return existingKey || strapiKey(file)
-}
-
-export async function upsertStrapiMedia(
-  file: StrapiFile,
-  existingMediaId?: string
-): Promise<MediaItem> {
-  const db = getDb()
-  const externalUrl = resolveStrapiAssetUrl(file)
-
-  return db.transaction(async (tx) => {
-    const [existingTarget] = existingMediaId
-      ? await tx
-          .select()
-          .from(media)
-          .where(eq(media.id, existingMediaId))
-          .limit(1)
-      : []
-    if (existingMediaId && !existingTarget) {
-      throw new MediaError("Media file not found.")
-    }
-
-    const [byExternalId] = await tx
-      .select()
-      .from(media)
-      .where(
-        and(eq(media.provider, "strapi"), eq(media.externalId, file.documentId))
-      )
-      .limit(1)
-
-    let targetId = byExternalId?.id ?? existingMediaId
-
-    if (
-      byExternalId &&
-      existingMediaId &&
-      byExternalId.id !== existingMediaId
-    ) {
-      const [duplicateUsage] = await tx
-        .select({ value: count() })
-        .from(mediaUsage)
-        .where(eq(mediaUsage.mediaId, byExternalId.id))
-
-      if (duplicateUsage.value > 0) {
-        throw new MediaError(
-          "This Strapi file is already referenced by another media row."
-        )
-      }
-      await tx.delete(media).where(eq(media.id, byExternalId.id))
-      targetId = existingMediaId
-    }
-
-    const key = resolveStrapiMirrorKey(
-      file,
-      existingTarget?.key ?? byExternalId?.key
-    )
-    const values = {
-      key,
-      fileName: file.name,
-      mimeType: file.mime,
-      size: file.size,
-      width: file.width,
-      height: file.height,
-      alt: file.alternativeText,
-      provider: "strapi" as const,
-      externalId: file.documentId,
-      externalUrl,
-      folderId: file.folderId,
-      folderPath: file.folderPath,
-      updatedAt: new Date(),
-    }
-
-    const [row] = targetId
-      ? await tx
-          .update(media)
-          .set(values)
-          .where(eq(media.id, targetId))
-          .returning()
-      : await tx
-          .insert(media)
-          .values(values)
-          .onConflictDoUpdate({
-            target: [media.provider, media.externalId],
-            set: values,
-          })
-          .returning()
-
-    if (!row) throw new MediaError("Could not mirror the Strapi file.")
-
-    const [usage] = await tx
-      .select({ value: count() })
-      .from(mediaUsage)
-      .where(eq(mediaUsage.mediaId, row.id))
-
-    return toMediaItem(row, usage.value)
-  })
-}
-
-export async function deleteStrapiMirror(documentId: string) {
-  const db = getDb()
-  const [row] = await db
-    .select()
-    .from(media)
-    .where(and(eq(media.provider, "strapi"), eq(media.externalId, documentId)))
-    .limit(1)
-
-  if (!row) return
-
-  const [usage] = await db
-    .select({ value: count() })
-    .from(mediaUsage)
-    .where(eq(mediaUsage.mediaId, row.id))
-
-  if (usage.value > 0) {
-    throw new MediaError("This file is still referenced by site content.")
-  }
-
-  await db.delete(media).where(eq(media.id, row.id))
-}
-
-export async function getStrapiMirrorUsage(documentId: string) {
-  const db = getDb()
-  const [row] = await db
-    .select({ mediaId: media.id })
-    .from(media)
-    .where(and(eq(media.provider, "strapi"), eq(media.externalId, documentId)))
-    .limit(1)
-
-  if (!row) return { exists: false, usageCount: 0 }
-
-  const [usage] = await db
-    .select({ value: count() })
-    .from(mediaUsage)
-    .where(eq(mediaUsage.mediaId, row.mediaId))
-
-  return { exists: true, usageCount: usage.value }
-}
-
-let lastStrapiSync = 0
-let strapiSyncPromise: Promise<void> | null = null
-
-export async function reconcileStrapiMedia(force = false) {
-  if (!isStrapiMediaConfigured()) return
-  if (!force && Date.now() - lastStrapiSync < 60_000) return
-  if (strapiSyncPromise) return strapiSyncPromise
-
-  strapiSyncPromise = (async () => {
-    const startedAt = new Date()
-    const { files, authoritative } = await fetchStrapiFileSnapshot()
-    for (const file of files) {
-      await upsertStrapiMedia(file)
-    }
-
-    if (!authoritative) {
-      lastStrapiSync = Date.now()
-      return
-    }
-
-    const remoteIds = new Set(files.map((file) => file.documentId))
-    const localRows = await getDb()
-      .select({
-        id: media.id,
-        externalId: media.externalId,
-        updatedAt: media.updatedAt,
-        usageCount: count(mediaUsage.id),
-      })
-      .from(media)
-      .leftJoin(mediaUsage, eq(mediaUsage.mediaId, media.id))
-      .where(eq(media.provider, "strapi"))
-      .groupBy(media.id)
-
-    for (const row of localRows) {
-      if (
-        row.externalId &&
-        !remoteIds.has(row.externalId) &&
-        row.usageCount === 0 &&
-        row.updatedAt.getTime() < startedAt.getTime()
-      ) {
-        await getDb().delete(media).where(eq(media.id, row.id))
-      }
-    }
-
-    lastStrapiSync = Date.now()
-  })().finally(() => {
-    strapiSyncPromise = null
-  })
-
-  return strapiSyncPromise
 }
 
 /* -------------------------------------------------------------------------- */

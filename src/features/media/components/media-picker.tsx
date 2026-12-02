@@ -104,16 +104,10 @@ function MediaPickerBody({
   )
 
   const filters: MediaFilter[] = kind ? ["all"] : ["all", "image", "document"]
-  const {
-    filter,
-    setFilter,
-    query,
-    setQuery,
-    folders,
-    folderId,
-    setFolderId,
-    visible,
-  } = useMediaFilters(allowed, "all")
+  const { filter, setFilter, query, setQuery, visible } = useMediaFilters(
+    allowed,
+    "all"
+  )
 
   const onUploaded = useCallback((uploaded: MediaItem[]) => {
     setItems((current) => [...uploaded, ...(current ?? [])])
@@ -142,9 +136,6 @@ function MediaPickerBody({
           filter={filter}
           onFilterChange={setFilter}
           filters={filters}
-          folders={folders}
-          folderId={folderId}
-          onFolderChange={setFolderId}
         >
           <MediaUploadButton
             onFiles={upload}

@@ -10,7 +10,6 @@ import {
   getMediaUsages,
   listMedia,
   MediaError,
-  reconcileStrapiMedia,
   updateMediaAlt,
 } from "./data/media"
 import type { MediaItem, MediaUsageItem } from "./types"
@@ -21,13 +20,6 @@ const idSchema = z.uuid()
 
 export async function listMediaAction(): Promise<MediaItem[]> {
   await requireAdmin()
-  await reconcileStrapiMedia().catch(() => undefined)
-  return listMedia()
-}
-
-export async function syncMediaAction(): Promise<MediaItem[]> {
-  await requireAdmin()
-  await reconcileStrapiMedia(true)
   return listMedia()
 }
 
@@ -52,15 +44,7 @@ export async function updateMediaAltAction(
     return { ok: false, error: "Alt text must be 500 characters or fewer." }
   }
 
-  try {
-    await updateMediaAlt(parsed.data.id, parsed.data.alt)
-  } catch (error) {
-    if (error instanceof MediaError) {
-      return { ok: false, error: error.message }
-    }
-    throw error
-  }
-
+  await updateMediaAlt(parsed.data.id, parsed.data.alt)
   revalidatePath("/console/media")
 
   return { ok: true }

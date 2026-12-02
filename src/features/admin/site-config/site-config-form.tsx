@@ -4,9 +4,20 @@ import * as React from "react"
 import {
   ArrowDownIcon,
   ArrowUpIcon,
+  AwardIcon,
+  ChevronRightIcon,
+  HashIcon,
+  Loader2Icon,
+  MenuIcon,
+  PaletteIcon,
+  PanelBottomIcon,
+  PlugZapIcon,
   PlusIcon,
+  RotateCcwIcon,
   SaveIcon,
+  SlidersHorizontalIcon,
   Trash2Icon,
+  type LucideIcon,
 } from "lucide-react"
 import { useTranslations } from "next-intl"
 
@@ -27,6 +38,7 @@ import {
   MOBILE_NAV,
   MORE_NAV,
 } from "@/config/site"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -42,7 +54,6 @@ import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { NUMBERS } from "@/features/portfolio/data/numbers"
 
-import { FormSection } from "../components/form/form-layout"
 import { SortableList } from "../components/form/sortable-list"
 import { saveSiteConfigAction } from "./config-actions"
 
@@ -210,6 +221,55 @@ const SECTIONS: Section[] = [
   },
 ]
 
+const SECTION_META: Record<
+  SectionKey,
+  { description: string; icon: LucideIcon }
+> = {
+  appearance: {
+    description: "字体、封面与图片展示策略",
+    icon: PaletteIcon,
+  },
+  navigation: {
+    description: "页头动作、桌面与移动端菜单",
+    icon: MenuIcon,
+  },
+  footer: {
+    description: "页脚字段、链接和分栏",
+    icon: PanelBottomIcon,
+  },
+  features: {
+    description: "站点能力的统一启停",
+    icon: SlidersHorizontalIcon,
+  },
+  numbers: {
+    description: "公开数字与展示顺序",
+    icon: HashIcon,
+  },
+  recognition: {
+    description: "奖项、认证和凭证",
+    icon: AwardIcon,
+  },
+  integrations: {
+    description: "第三方数据连接",
+    icon: PlugZapIcon,
+  },
+}
+
+const SECTION_GROUPS: Array<{ keys: SectionKey[]; label: string }> = [
+  {
+    label: "站点体验",
+    keys: ["appearance", "navigation", "footer"],
+  },
+  {
+    label: "内容数据",
+    keys: ["numbers", "recognition"],
+  },
+  {
+    label: "系统能力",
+    keys: ["features", "integrations"],
+  },
+]
+
 const FIELD_LABELS: Record<string, string> = {
   actions: "页头动作",
   award: "奖项详情",
@@ -232,6 +292,7 @@ const FIELD_LABELS: Record<string, string> = {
   enabled: "启用",
   endpoint: "接口地址",
   grade: "级别",
+  githubContributions: "GitHub 贡献",
   grayscaleCovers: "封面默认黑白（悬浮恢复颜色）",
   href: "链接",
   imageFit: "图片展示模式",
@@ -243,8 +304,11 @@ const FIELD_LABELS: Record<string, string> = {
   labelZh: "中文标签",
   links: "链接",
   logo: "页面文字 Logo",
+  main: "主导航",
   mediaThumbnail: "媒体库缩略图",
+  mobile: "移动端菜单",
   mono: "代码字体",
+  more: "More 菜单",
   moreLabelEn: "More 英文标题",
   moreLabelZh: "More 中文标题",
   name: "名称",
@@ -255,6 +319,7 @@ const FIELD_LABELS: Record<string, string> = {
   sans: "全局正文字体",
   signature: "动态签名字体",
   source: "来源",
+  insights: "Insights",
   title: "标题",
   titleEn: "英文标题",
   titleZh: "中文标题",
@@ -264,6 +329,7 @@ const FIELD_LABELS: Record<string, string> = {
   valueZh: "中文内容",
   value: "数值",
   visible: "显示",
+  wakatime: "WakaTime",
 }
 
 const MULTILINE_KEYS = new Set([
@@ -729,6 +795,44 @@ function ConfigArrayEditor({
   )
 }
 
+function SettingsDisclosure({
+  children,
+  count,
+  defaultOpen,
+  label,
+}: {
+  children: React.ReactNode
+  count?: string
+  defaultOpen?: boolean
+  label: string
+}) {
+  const [open, setOpen] = React.useState(Boolean(defaultOpen))
+
+  return (
+    <details
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      className="group rounded-xl border border-line bg-muted/10"
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+        <ChevronRightIcon
+          className={cn(
+            "size-4 shrink-0 text-muted-foreground transition-transform",
+            open && "rotate-90"
+          )}
+        />
+        <span className="min-w-0 flex-1 text-sm font-medium">{label}</span>
+        {count && (
+          <span className="shrink-0 font-mono text-[0.6875rem] text-muted-foreground">
+            {count}
+          </span>
+        )}
+      </summary>
+      <div className="border-t border-line p-4">{children}</div>
+    </details>
+  )
+}
+
 function ConfigValueEditor({
   fieldKey,
   onChange,
@@ -757,20 +861,42 @@ function ConfigValueEditor({
   if (isRecord(value)) {
     return (
       <div className="grid gap-4 md:grid-cols-2">
-        {Object.entries(value).map(([key, item]) => (
-          <div
-            key={key}
-            className={MULTILINE_KEYS.has(key) ? "md:col-span-2" : undefined}
-          >
-            <ConfigValueEditor
-              fieldKey={key}
-              onChange={onChange}
-              path={[...path, key]}
-              sectionKey={sectionKey}
-              value={item}
-            />
-          </div>
-        ))}
+        {Object.entries(value).map(([key, item]) => {
+          const nested = Array.isArray(item) || isRecord(item)
+          const fullWidth =
+            MULTILINE_KEYS.has(key) || Array.isArray(item) || isRecord(item)
+
+          return (
+            <div
+              key={key}
+              className={cn("min-w-0", fullWidth ? "md:col-span-2" : undefined)}
+            >
+              {nested ? (
+                <SettingsDisclosure
+                  label={fieldLabel(key)}
+                  count={Array.isArray(item) ? `${item.length} 项` : undefined}
+                  defaultOpen={isRecord(item)}
+                >
+                  <ConfigValueEditor
+                    fieldKey={key}
+                    onChange={onChange}
+                    path={[...path, key]}
+                    sectionKey={sectionKey}
+                    value={item}
+                  />
+                </SettingsDisclosure>
+              ) : (
+                <ConfigValueEditor
+                  fieldKey={key}
+                  onChange={onChange}
+                  path={[...path, key]}
+                  sectionKey={sectionKey}
+                  value={item}
+                />
+              )}
+            </div>
+          )
+        })}
       </div>
     )
   }
@@ -785,6 +911,138 @@ function ConfigValueEditor({
   )
 }
 
+function SectionNavigation({
+  activeKey,
+  dirtySections,
+  onChange,
+}: {
+  activeKey: SectionKey
+  dirtySections: Set<SectionKey>
+  onChange: (key: SectionKey) => void
+}) {
+  const sectionByKey = React.useMemo(
+    () => new Map(SECTIONS.map((section) => [section.key, section])),
+    []
+  )
+
+  const renderItem = (key: SectionKey, compact = false) => {
+    const section = sectionByKey.get(key)
+    const meta = SECTION_META[key]
+    if (!section) return null
+
+    const Icon = meta.icon
+    const active = key === activeKey
+    const dirty = dirtySections.has(key)
+
+    return (
+      <button
+        key={key}
+        type="button"
+        aria-pressed={active}
+        onClick={() => onChange(key)}
+        className={cn(
+          "group flex shrink-0 items-center gap-3 rounded-xl border text-left transition-[background-color,border-color,color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+          compact ? "min-w-40 px-3 py-2.5" : "w-full px-3 py-2.5",
+          active
+            ? "border-foreground/15 bg-accent text-foreground shadow-xs"
+            : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+        )}
+      >
+        <span
+          className={cn(
+            "flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
+            active
+              ? "border-foreground/10 bg-background text-foreground"
+              : "border-line bg-background/60 text-muted-foreground group-hover:text-foreground"
+          )}
+        >
+          <Icon className="size-4" aria-hidden />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="flex items-center gap-2 text-sm font-medium">
+            {section.title}
+            {dirty && (
+              <span
+                className="size-1.5 shrink-0 rounded-full bg-info"
+                title="有未保存修改"
+              />
+            )}
+          </span>
+          {!compact && (
+            <span className="truncate text-xs text-muted-foreground">
+              {meta.description}
+            </span>
+          )}
+        </span>
+        {!compact && (
+          <ChevronRightIcon
+            className={cn(
+              "size-3.5 shrink-0 text-muted-foreground/60 transition-transform",
+              active && "translate-x-0.5 text-foreground"
+            )}
+            aria-hidden
+          />
+        )}
+      </button>
+    )
+  }
+
+  return (
+    <>
+      <div className="-mx-4 overflow-x-auto px-4 pb-1 lg:hidden">
+        <div className="flex w-max gap-2">
+          {SECTION_GROUPS.flatMap((group) => group.keys).map((key) =>
+            renderItem(key, true)
+          )}
+        </div>
+      </div>
+
+      <aside className="hidden lg:block">
+        <div className="sticky top-[calc(var(--header-height)+1.5rem)] flex flex-col gap-5 rounded-2xl border border-line bg-muted/10 p-3">
+          <div className="flex items-center justify-between gap-3 px-1 pt-1">
+            <div>
+              <p className="text-sm font-medium">配置分区</p>
+              <p className="text-xs text-muted-foreground">
+                {SECTIONS.length} 个分区
+                {dirtySections.size > 0
+                  ? ` · ${dirtySections.size} 个未保存`
+                  : " · 已同步"}
+              </p>
+            </div>
+            <span
+              className={cn(
+                "size-2 rounded-full",
+                dirtySections.size > 0 ? "bg-info" : "bg-success"
+              )}
+              aria-hidden
+            />
+          </div>
+
+          <nav className="flex flex-col gap-4" aria-label="站点配置分区">
+            {SECTION_GROUPS.map((group) => (
+              <div key={group.label} className="flex flex-col gap-1">
+                <p className="px-2 font-mono text-[0.625rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                  {group.label}
+                </p>
+                {group.keys.map((key) => renderItem(key))}
+              </div>
+            ))}
+          </nav>
+        </div>
+      </aside>
+    </>
+  )
+}
+
+function createSectionValues(initial: Record<string, unknown>) {
+  return Object.fromEntries(
+    SECTIONS.map((section) => [
+      section.key,
+      mergeDefaults(section.defaultValue, initial[section.key]),
+    ])
+  ) as Record<SectionKey, ConfigValue>
+}
+
 export function SiteConfigForm({
   initial,
 }: {
@@ -792,15 +1050,30 @@ export function SiteConfigForm({
 }) {
   const t = useTranslations("admin")
   const [values, setValues] = React.useState<Record<SectionKey, ConfigValue>>(
-    () =>
-      Object.fromEntries(
-        SECTIONS.map((section) => [
-          section.key,
-          mergeDefaults(section.defaultValue, initial[section.key]),
-        ])
-      ) as Record<SectionKey, ConfigValue>
+    () => createSectionValues(initial)
+  )
+  const [savedValues, setSavedValues] = React.useState<
+    Record<SectionKey, ConfigValue>
+  >(() => createSectionValues(initial))
+  const [activeKey, setActiveKey] = React.useState<SectionKey>(
+    SECTIONS[0]?.key ?? "appearance"
   )
   const [isPending, startTransition] = React.useTransition()
+  const activeSection =
+    SECTIONS.find((section) => section.key === activeKey) ?? SECTIONS[0]!
+  const activeMeta = SECTION_META[activeKey]
+  const dirtySections = React.useMemo(
+    () =>
+      new Set(
+        SECTIONS.filter(
+          (section) =>
+            JSON.stringify(values[section.key]) !==
+            JSON.stringify(savedValues[section.key])
+        ).map((section) => section.key)
+      ),
+    [savedValues, values]
+  )
+  const activeDirty = dirtySections.has(activeKey)
 
   const update = React.useCallback(
     (
@@ -823,6 +1096,10 @@ export function SiteConfigForm({
         JSON.stringify(values[section.key])
       )
       if (result.ok) {
+        setSavedValues((current) => ({
+          ...current,
+          [section.key]: clone(values[section.key]),
+        }))
         toast.add({ type: "success", title: t("common.saved") })
       } else {
         toast.add({ type: "error", title: result.error })
@@ -830,33 +1107,88 @@ export function SiteConfigForm({
     })
   }
 
+  const resetActive = () => {
+    setValues((current) => ({
+      ...current,
+      [activeKey]: clone(savedValues[activeKey]),
+    }))
+  }
+
+  const ActiveIcon = activeMeta.icon
+
   return (
-    <div className="flex flex-col gap-5">
-      {SECTIONS.map((section) => (
-        <FormSection
-          key={section.key}
-          title={section.title}
-          description={section.description}
-        >
-          <ConfigValueEditor
-            fieldKey={section.key}
-            onChange={(path, value) => update(section.key, path, value)}
-            path={[]}
-            sectionKey={section.key}
-            value={values[section.key]}
-          />
-          <div className="flex justify-end">
+    <div className="grid gap-5 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
+      <SectionNavigation
+        activeKey={activeKey}
+        dirtySections={dirtySections}
+        onChange={setActiveKey}
+      />
+
+      <section className="min-w-0 rounded-2xl border border-line bg-background">
+        <header className="sticky top-[calc(var(--header-height)+0.5rem)] z-20 flex flex-col gap-4 rounded-t-2xl border-b border-line bg-background/95 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between md:p-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-muted/30">
+              <ActiveIcon className="size-5" aria-hidden />
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-heading text-lg font-medium tracking-tight">
+                  {activeSection.title}
+                </h2>
+                <span
+                  className={cn(
+                    "rounded-full border px-2 py-0.5 font-mono text-[0.625rem] font-medium tracking-wider uppercase",
+                    activeDirty
+                      ? "border-info/30 bg-info/10 text-info"
+                      : "border-line bg-muted/40 text-muted-foreground"
+                  )}
+                >
+                  {activeDirty ? "未保存" : "已同步"}
+                </span>
+              </div>
+              <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
+                {activeSection.description}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
             <Button
               type="button"
-              disabled={isPending}
-              onClick={() => save(section)}
+              size="sm"
+              variant="outline"
+              disabled={!activeDirty || isPending}
+              onClick={resetActive}
             >
-              <SaveIcon />
-              {t("common.save")}
+              <RotateCcwIcon />
+              <span className="hidden sm:inline">重置</span>
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              disabled={!activeDirty || isPending}
+              onClick={() => save(activeSection)}
+            >
+              {isPending ? (
+                <Loader2Icon className="animate-spin" />
+              ) : (
+                <SaveIcon />
+              )}
+              保存
             </Button>
           </div>
-        </FormSection>
-      ))}
+        </header>
+
+        <div className="p-4 md:p-5">
+          <ConfigValueEditor
+            fieldKey={activeSection.key}
+            onChange={(path, value) => update(activeSection.key, path, value)}
+            path={[]}
+            sectionKey={activeSection.key}
+            value={values[activeSection.key]}
+          />
+        </div>
+      </section>
     </div>
   )
 }

@@ -27,7 +27,7 @@ export default async function SiteConfigPage() {
   )
 
   return (
-    <AdminPage>
+    <AdminPage className="max-w-6xl">
       <AdminPageHeader
         title="Site Control"
         description="全站外观与字体、导航、页脚、功能开关、数字、认可记录和集成配置。"

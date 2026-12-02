@@ -15,13 +15,12 @@ Environment=NODE_OPTIONS=--max-old-space-size=1536
 ExecStart=/usr/bin/node /var/www/strapi/current/node_modules/@strapi/strapi/bin/strapi.js start
 Restart=always
 RestartSec=5
-TimeoutStartSec=60
+TimeoutStartSec=180
 TimeoutStopSec=30
 KillSignal=SIGTERM
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
-ReadWritePaths=/var/www/strapi/current /var/www/strapi/shared/uploads
 
 [Install]
 WantedBy=multi-user.target

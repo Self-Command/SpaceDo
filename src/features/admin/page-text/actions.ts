@@ -122,9 +122,14 @@ export async function saveSiteSeoAction(
   if (!parsed.success) return { ok: false, error: "Invalid input" }
 
   const fieldErrors: Record<string, string> = {}
-  const stored: Partial<Record<SiteSeoKey, string>> = {}
+  const [row] = await getDb()
+    .select({ siteSeo: schema.siteSettings.siteSeo })
+    .from(schema.siteSettings)
+    .limit(1)
+  const stored: Partial<Record<SiteSeoKey, string>> = { ...row?.siteSeo }
   for (const field of SITE_SEO_FIELDS) {
-    const value = parsed.data[field.key] ?? ""
+    const value = parsed.data[field.key]
+    if (value === undefined) continue
     const unknown = findUnknownVariables(value, SITE_SEO_VARIABLES)
     if (unknown.length > 0) fieldErrors[field.key] = unknown.join(", ")
     stored[field.key] = value

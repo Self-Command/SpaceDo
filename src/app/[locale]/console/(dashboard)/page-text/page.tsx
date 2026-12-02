@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import type { Locale } from "@/i18n/config"
-import { getTranslations } from "next-intl/server"
+import { isLocale, type Locale } from "@/i18n/config"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { SITE_INFO } from "@/config/site"
 import {
@@ -17,6 +17,7 @@ import {
   effectiveTemplate,
   formatPostDate,
   getSeoOverrides,
+  getSiteSeo,
   profileVariables,
 } from "@/features/page-text/data/queries"
 import {
@@ -25,8 +26,7 @@ import {
   type SeoPageId,
   type SeoVariables,
 } from "@/features/page-text/lib/pages"
-import { SITE_SEO_FIELDS, type SiteSeoKey } from "@/features/page-text/lib/site"
-import { getProfile, getSiteSettings } from "@/features/portfolio/data/queries"
+import { getProfile } from "@/features/portfolio/data/queries"
 
 export async function generateMetadata({
   params,
@@ -57,11 +57,14 @@ function pathFor(page: SeoPageId, locale: Locale, slug?: string) {
 
 export default async function AdminPageTextPage() {
   await requireAdmin()
+  const requestedLocale = await getLocale()
+  const locale: Locale = isLocale(requestedLocale) ? requestedLocale : "zh"
   const t = await getTranslations("admin")
   const payload = await Promise.all([
     getSeoOverrides(),
     getProfile(),
-    getSiteSettings(),
+    getSiteSeo("zh"),
+    getSiteSeo("en"),
   ]).catch(() => null)
 
   if (!payload) {
@@ -78,7 +81,7 @@ export default async function AdminPageTextPage() {
     )
   }
 
-  const [overrides, profile, settings] = payload
+  const [overrides, profile, siteSeoZh, siteSeoEn] = payload
   const latestPosts = Object.fromEntries(
     await Promise.all(
       (["zh", "en"] as const).map(
@@ -140,14 +143,15 @@ export default async function AdminPageTextPage() {
       />
 
       <SiteSeoManager
-        initial={
-          Object.fromEntries(
-            SITE_SEO_FIELDS.map((field) => [
-              field.key,
-              settings.siteSeo[field.key] ?? "",
-            ])
-          ) as Record<SiteSeoKey, string>
-        }
+        initial={{
+          ...(locale === "en" ? siteSeoEn : siteSeoZh),
+          siteTitleZh: siteSeoZh.siteTitleZh,
+          siteTitleEn: siteSeoEn.siteTitleEn,
+          siteDescriptionZh: siteSeoZh.siteDescriptionZh,
+          siteDescriptionEn: siteSeoEn.siteDescriptionEn,
+          siteKeywordsZh: siteSeoZh.siteKeywordsZh,
+          siteKeywordsEn: siteSeoEn.siteKeywordsEn,
+        }}
       />
     </AdminPage>
   )

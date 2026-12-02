@@ -465,7 +465,7 @@
     "pagePreview": "页面预览",
     "emptyPreview": "（空）",
     "siteSeo": "站点级文案",
-    "siteSeoHint": "应用安装信息、llms.txt 和 Markdown 页面的总说明。",
+    "siteSeoHint": "统一管理站点标题、图标、应用安装、社交分享、llms.txt 和 Markdown 页面说明。输入框显示当前生效值，图片可从媒体库选择。",
     "fields": {
       "title": "标题",
       "description": "描述",
@@ -491,6 +491,36 @@
     }
   },
   "siteSeo": {
+    "groups": {
+      "site": {
+        "title": "站点标识",
+        "description": "站点标题、搜索摘要、关键词和搜索引擎索引设置。"
+      },
+      "icons": {
+        "title": "站点图标",
+        "description": "浏览器图标、PWA 图标、Apple Touch 图标和社交分享图。"
+      },
+      "app": {
+        "title": "应用安装",
+        "description": "站点安装为应用后显示的 Web App Manifest 信息。"
+      },
+      "manifest": {
+        "title": "应用外观",
+        "description": "安装应用的配色、背景色和语言。"
+      },
+      "llms": {
+        "title": "llms.txt",
+        "description": "AI 工具读取的总介绍和各栏目链接说明。"
+      },
+      "markdown": {
+        "title": "Markdown 页面",
+        "description": "blog.md 和 bookmarks.md 的页面说明。"
+      }
+    },
+    "openMedia": "从媒体库选择",
+    "mediaUrlHint": "支持相对路径或完整 URL，也可以从媒体库选择图片。",
+    "chooseMedia": "选择图片",
+    "chooseMediaHint": "从媒体库选择图片，或上传新文件。",
     "fields": {
       "manifestName": "应用名称",
       "manifestShortName": "应用简称",

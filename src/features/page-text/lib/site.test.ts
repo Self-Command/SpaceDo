@@ -33,4 +33,44 @@ describe("site-wide page text defaults", () => {
       expect(getSiteSeoDefault(item, "zh")).not.toBe(item.default)
     }
   })
+
+  it("provides non-empty defaults for site identity and icons", () => {
+    for (const key of [
+      "siteTitleZh",
+      "siteTitleEn",
+      "siteDescriptionZh",
+      "siteDescriptionEn",
+      "siteKeywordsZh",
+      "siteKeywordsEn",
+      "faviconUrl",
+      "icon192Url",
+      "icon512Url",
+      "maskableUrl",
+      "appleTouchUrl",
+      "ogImageUrl",
+      "ogFallbackUrl",
+      "manifestThemeColor",
+      "manifestBackgroundColor",
+      "manifestLang",
+      "robotsNoindex",
+    ]) {
+      expect(getSiteSeoDefault(field(key), "zh")).not.toBe("")
+    }
+  })
+
+  it("marks every image URL field for the media library picker", () => {
+    expect(
+      SITE_SEO_FIELDS.filter(
+        (item) => "control" in item && item.control === "media"
+      ).map((item) => item.key)
+    ).toEqual([
+      "faviconUrl",
+      "icon192Url",
+      "icon512Url",
+      "maskableUrl",
+      "appleTouchUrl",
+      "ogImageUrl",
+      "ogFallbackUrl",
+    ])
+  })
 })

@@ -1,4 +1,6 @@
 import type { Locale } from "@/i18n/config"
+import enMetadata from "@/i18n/messages/en/metadata.json"
+import zhMetadata from "@/i18n/messages/zh/metadata.json"
 
 import type { SeoPageId, SeoVariable } from "./pages"
 
@@ -9,41 +11,19 @@ export const SITE_SEO_VARIABLES = [
 ] as const satisfies readonly SeoVariable[]
 
 export const SITE_SEO_GROUPS = [
-  {
-    id: "app",
-    label: "Installed app",
-    description: "The web app manifest, used when the site is installed.",
-  },
-  {
-    id: "llms",
-    label: "llms.txt",
-    description: "The summary AI tools read first at /llms.txt.",
-  },
-  {
-    id: "markdown",
-    label: "Markdown pages",
-    description: "Introductions of /blog.md and /bookmarks.md.",
-  },
-  {
-    id: "site",
-    label: "Site identity",
-    description: "Search title, description and keywords for the whole site.",
-  },
-  {
-    id: "icons",
-    label: "Site icons",
-    description: "Favicon, app icons and social sharing images.",
-  },
-  {
-    id: "manifest",
-    label: "Manifest appearance",
-    description: "Installed app colors and language.",
-  },
+  { id: "site" },
+  { id: "icons" },
+  { id: "app" },
+  { id: "manifest" },
+  { id: "llms" },
+  { id: "markdown" },
 ] as const
+
+export type SiteSeoGroup = (typeof SITE_SEO_GROUPS)[number]["id"]
 
 type SiteSeoField = {
   key: string
-  group: (typeof SITE_SEO_GROUPS)[number]["id"]
+  group: SiteSeoGroup
   label: string
   description: string
   default: string
@@ -54,6 +34,7 @@ type SiteSeoField = {
   limit: number
   multiline: boolean
   keepParagraphs: boolean
+  control?: "media"
 }
 
 function line(
@@ -86,7 +67,7 @@ export const SITE_SEO_FIELDS = [
     group: "site",
     label: "站点中文标题",
     description: "首页和默认页面使用的站点标题；留空使用静态默认值。",
-    default: "",
+    default: zhMetadata.site.title,
     limit: 80,
     multiline: false,
     keepParagraphs: false,
@@ -96,7 +77,7 @@ export const SITE_SEO_FIELDS = [
     group: "site",
     label: "Site title (English)",
     description: "Default site title for English pages.",
-    default: "",
+    default: enMetadata.site.title,
     limit: 80,
     multiline: false,
     keepParagraphs: false,
@@ -106,7 +87,7 @@ export const SITE_SEO_FIELDS = [
     group: "site",
     label: "站点中文描述",
     description: "默认搜索和分享描述；留空使用静态默认值。",
-    default: "",
+    default: zhMetadata.site.description,
     limit: 300,
     multiline: true,
     keepParagraphs: false,
@@ -116,7 +97,7 @@ export const SITE_SEO_FIELDS = [
     group: "site",
     label: "Site description (English)",
     description: "Default English search and sharing description.",
-    default: "",
+    default: enMetadata.site.description,
     limit: 300,
     multiline: true,
     keepParagraphs: false,
@@ -126,7 +107,7 @@ export const SITE_SEO_FIELDS = [
     group: "site",
     label: "站点中文关键词",
     description: "逗号分隔，留空使用静态默认值。",
-    default: "",
+    default: zhMetadata.site.keywords,
     limit: 500,
     multiline: false,
     keepParagraphs: false,
@@ -136,7 +117,7 @@ export const SITE_SEO_FIELDS = [
     group: "site",
     label: "Site keywords (English)",
     description: "Comma-separated keywords.",
-    default: "",
+    default: enMetadata.site.keywords,
     limit: 500,
     multiline: false,
     keepParagraphs: false,
@@ -146,70 +127,77 @@ export const SITE_SEO_FIELDS = [
     group: "icons",
     label: "Favicon URL",
     description: "例如 /brand/favicon.ico 或媒体库 URL；留空使用默认 SVG。",
-    default: "",
+    default: "/favicon.ico",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "icon192Url",
     group: "icons",
     label: "192px icon URL",
     description: "PWA 和 Apple touch icon 使用。",
-    default: "",
+    default: "/brand/icon-192.png",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "icon512Url",
     group: "icons",
     label: "512px icon URL",
     description: "PWA 高分辨率图标。",
-    default: "",
+    default: "/brand/icon-512.png",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "maskableUrl",
     group: "icons",
     label: "Maskable icon URL",
     description: "Android maskable 图标。",
-    default: "",
+    default: "/brand/maskable-512.png",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "appleTouchUrl",
     group: "icons",
     label: "Apple touch icon URL",
     description: "建议 180×180 PNG。",
-    default: "",
+    default: "/brand/apple-touch-icon.png",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "ogImageUrl",
     group: "icons",
     label: "默认 OG 图片 URL",
     description: "社交分享默认图；留空使用动态 OG 路由。",
-    default: "",
+    default: "/brand/og.png",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "ogFallbackUrl",
     group: "icons",
     label: "OG 静态备用图 URL",
     description: "动态 OG 失败时的备用图。",
-    default: "",
+    default: "/brand/og.png",
     limit: 500,
     multiline: false,
     keepParagraphs: false,
+    control: "media",
   },
   {
     key: "manifestThemeColor",
@@ -245,8 +233,8 @@ export const SITE_SEO_FIELDS = [
     key: "robotsNoindex",
     group: "site",
     label: "Robots noindex",
-    description: "true 时全站 noindex；留空使用部署环境配置。",
-    default: "",
+    description: "true 时全站 noindex；false 时允许搜索引擎收录。",
+    default: "false",
     limit: 16,
     multiline: false,
     keepParagraphs: false,

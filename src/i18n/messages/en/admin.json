@@ -465,7 +465,7 @@
     "pagePreview": "Page preview",
     "emptyPreview": "(empty)",
     "siteSeo": "Site-wide text",
-    "siteSeoHint": "Install metadata, llms.txt, and Markdown page introductions.",
+    "siteSeoHint": "Manage the site title, icons, app installation, social sharing, llms.txt, and Markdown page descriptions. Fields show the current effective value, and images can be picked from the media library.",
     "fields": {
       "title": "Title",
       "description": "Description",
@@ -491,6 +491,36 @@
     }
   },
   "siteSeo": {
+    "groups": {
+      "site": {
+        "title": "Site identity",
+        "description": "Site title, search summary, keywords, and indexing."
+      },
+      "icons": {
+        "title": "Site icons",
+        "description": "Browser, PWA, Apple touch, and social sharing images."
+      },
+      "app": {
+        "title": "App installation",
+        "description": "Web App Manifest details shown after installing the site."
+      },
+      "manifest": {
+        "title": "App appearance",
+        "description": "Installed app colors, background, and language."
+      },
+      "llms": {
+        "title": "llms.txt",
+        "description": "The overview and section descriptions read by AI tools."
+      },
+      "markdown": {
+        "title": "Markdown pages",
+        "description": "Descriptions for blog.md and bookmarks.md."
+      }
+    },
+    "openMedia": "Choose from media",
+    "mediaUrlHint": "Enter a relative path or full URL, or choose an image from the media library.",
+    "chooseMedia": "Choose an image",
+    "chooseMediaHint": "Pick an image from the media library or upload a new one.",
     "fields": {
       "manifestName": "App name",
       "manifestShortName": "Short app name",

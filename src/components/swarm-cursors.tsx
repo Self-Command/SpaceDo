@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import Script from "next/script"
+import { stripLocalePrefix } from "@/i18n/path"
 import {
   GaugeIcon,
   PlayIcon,
@@ -161,7 +162,9 @@ export function SwarmCursors() {
   const [quote, setQuote] = useState<Quote | null>(null)
   const [typedQuote, setTypedQuote] = useState("")
   const snapshotRef = useRef(snapshot)
-  const adminPath = /^\/(?:zh|en)?\/?admin(?:\/|$)/.test(pathname)
+  const consolePathname = stripLocalePrefix(pathname).pathname
+  const consolePath =
+    consolePathname === "/console" || consolePathname.startsWith("/console/")
 
   const updateSnapshot = useCallback((next: SwarmSnapshot) => {
     const previous = snapshotRef.current
@@ -266,7 +269,7 @@ export function SwarmCursors() {
   }, [isRunning, updateSnapshot])
 
   useEffect(() => {
-    if (!isReady || isRunning || isUnavailable || adminPath) return
+    if (!isReady || isRunning || isUnavailable || consolePath) return
 
     let cancelled = false
     let typeTimer = 0
@@ -322,7 +325,7 @@ export function SwarmCursors() {
       window.clearTimeout(typeTimer)
       window.clearTimeout(cycleTimer)
     }
-  }, [isReady, isRunning, isUnavailable, locale, adminPath])
+  }, [isReady, isRunning, isUnavailable, locale, consolePath])
 
   const start = () => {
     if (!isReady || isUnavailable) return
@@ -365,7 +368,7 @@ export function SwarmCursors() {
           : t("swarm.building")
         : t("swarm.ready")
 
-  if (adminPath) return null
+  if (consolePath) return null
 
   return (
     <>

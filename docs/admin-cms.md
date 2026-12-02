@@ -157,6 +157,11 @@ EDITOR_MODEL_OVERRIDE=
 
 Get a key at <https://openrouter.ai/keys>.
 
+The editor's Settings dialog accepts a custom OpenAI-compatible
+`Endpoint / Base URL` and API key. Saving the settings loads the provider's
+`/models` response into the model picker; the selected model is passed to the
+server-side command route.
+
 Available AI actions include continue, rewrite, polish, shorten, expand, tone,
 grammar, Chinese/English translation, custom instructions, blog title, slug,
 summary and SEO description. Results stream into a preview and are only applied

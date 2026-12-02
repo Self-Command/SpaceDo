@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server"
 import { NextResponse } from "next/server"
-import { createOpenRouter } from "@openrouter/ai-sdk-provider"
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import {
   createUIMessageStream,
   createUIMessageStreamResponse,
@@ -20,6 +20,10 @@ import {
 } from "platejs"
 import { z } from "zod"
 
+import {
+  DEFAULT_AI_ENDPOINT,
+  normalizeAIEndpoint,
+} from "@/registry/components/editor/ai-provider"
 import { BaseEditorKit } from "@/registry/components/editor/editor-base-kit"
 import type {
   ChatMessage,
@@ -43,6 +47,8 @@ const requestSchema = z.object({
     toolName: z.enum(["comment", "edit", "generate"]).optional(),
   }),
   messages: z.array(z.unknown()),
+  endpoint: z.string().trim().optional(),
+  apiKey: z.string().trim().optional(),
   model: z.string().trim().min(1).optional(),
 })
 
@@ -52,22 +58,36 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 })
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY
-  if (!apiKey) {
+  const parsed = requestSchema.safeParse(await req.json())
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 })
+  }
+
+  const { ctx, apiKey, endpoint, model: modelId } = parsed.data
+  const { children, selection, toolName: toolNameParam } = ctx
+  const messagesRaw = parsed.data.messages as ChatMessage[]
+
+  const resolvedApiKey =
+    apiKey?.trim() || process.env.OPENROUTER_API_KEY?.trim()
+  if (!resolvedApiKey) {
     return NextResponse.json(
       { error: "AI is not configured." },
       { status: 503 }
     )
   }
 
-  const parsed = requestSchema.safeParse(await req.json())
-  if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 })
-  }
+  const resolvedEndpoint = normalizeAIEndpoint(
+    endpoint || process.env.EDITOR_AI_BASE_URL || DEFAULT_AI_ENDPOINT
+  )
+  const resolvedModelId =
+    modelId?.trim() || process.env.EDITOR_MODEL_OVERRIDE?.trim()
 
-  const { ctx, model } = parsed.data
-  const { children, selection, toolName: toolNameParam } = ctx
-  const messagesRaw = parsed.data.messages as ChatMessage[]
+  if (!resolvedModelId) {
+    return NextResponse.json(
+      { error: "Select an AI model in Settings." },
+      { status: 400 }
+    )
+  }
 
   const editor = createSlateEditor({
     plugins: BaseEditorKit,
@@ -77,11 +97,12 @@ export async function POST(req: NextRequest) {
 
   const isSelecting = editor.api.isExpanded()
 
-  const openRouter = createOpenRouter({
-    apiKey,
+  const provider = createOpenAICompatible({
+    apiKey: resolvedApiKey,
+    baseURL: resolvedEndpoint,
+    name: "spacedo-ai",
   })
-  const getModel = (modelId?: string) =>
-    openRouter(modelId || "openai/gpt-4o-mini")
+  const languageModel = provider(resolvedModelId)
 
   try {
     const stream = createUIMessageStream<ChatMessage>({
@@ -97,10 +118,9 @@ export async function POST(req: NextRequest) {
           const enumOptions = isSelecting
             ? ["generate", "edit", "comment"]
             : ["generate", "comment"]
-          const modelId = model || "google/gemini-2.5-flash"
 
           const { output: AIToolName } = await generateText({
-            model: getModel(modelId),
+            model: languageModel,
             output: Output.choice({ options: enumOptions }),
             prompt,
           })
@@ -116,19 +136,19 @@ export async function POST(req: NextRequest) {
         const tools = {
           comment: getCommentTool(editor, {
             messagesRaw,
-            model: getModel(model || "google/gemini-2.5-flash"),
+            model: languageModel,
             writer,
           }),
           table: getTableTool(editor, {
             messagesRaw,
-            model: getModel(model || "google/gemini-2.5-flash"),
+            model: languageModel,
             writer,
           }),
         }
 
         const result = streamText({
           experimental_transform: markdownJoinerTransform(),
-          model: getModel(model || "openai/gpt-4o-mini"),
+          model: languageModel,
           // Not used
           prompt: "",
           tools,
@@ -157,11 +177,7 @@ export async function POST(req: NextRequest) {
               return {
                 ...step,
                 activeTools: [],
-                model:
-                  editType === "selection"
-                    ? //The selection task is more challenging, so we chose to use Gemini 2.5 Flash.
-                      getModel(model || "google/gemini-2.5-flash")
-                    : getModel(model || "openai/gpt-4o-mini"),
+                model: languageModel,
                 messages: [
                   {
                     content: editPrompt,
@@ -186,7 +202,7 @@ export async function POST(req: NextRequest) {
                     role: "user",
                   },
                 ],
-                model: getModel(model || "openai/gpt-4o-mini"),
+                model: languageModel,
               }
             }
           },

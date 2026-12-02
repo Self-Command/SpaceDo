@@ -125,7 +125,10 @@ OPENROUTER_API_KEY=
 EDITOR_MODEL_OVERRIDE=
 ```
 
-OpenRouter Key 只保存在服务端。浏览器不会接收服务端 Key。
+编辑器右下角的 AI 设置支持管理员填写任意 OpenAI-compatible
+`API Endpoint / Base URL`、`API Key`，并通过接口的 `/models`
+自动加载模型列表。配置保存在当前管理员浏览器；服务端仍支持
+`OPENROUTER_API_KEY` 作为兜底。模型请求由服务端代发，Key 不会写入源码或公开页面。
 
 ## 数据库
 

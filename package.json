@@ -53,6 +53,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.97",
     "@ai-sdk/react": "^4.0.190",
     "@ariakit/react": "^0.4.44",
     "@base-ui/react": "^1.9.0",

@@ -1,8 +1,12 @@
 /**
- * Optional home page sections, in display order. Each can be hidden in the
- * admin settings; sections without content are hidden automatically.
+ * Home page sections in their default display order. The admin can reorder
+ * and hide every section; sections without content are hidden automatically.
  */
 export const HOME_SECTIONS = [
+  { id: "profileHeader", label: "Profile header" },
+  { id: "overview", label: "Overview" },
+  { id: "socialLinks", label: "Social links" },
+  { id: "githubContributions", label: "GitHub contributions" },
   { id: "hello", label: "About" },
   { id: "sponsorsCarousel", label: "Sponsors carousel" },
   { id: "testimonials", label: "Testimonials" },
@@ -34,6 +38,52 @@ const HOME_SECTION_IDS = new Set<string>(
   HOME_SECTIONS.map((section) => section.id)
 )
 
+const JOINED_HOME_SECTIONS = new Set<HomeSectionId>([
+  "overview",
+  "socialLinks",
+  "githubContributions",
+])
+
+/** Intro blocks stay visually joined only while they are next to each other. */
+export function areHomeSectionsJoined(
+  current: HomeSectionId,
+  next: HomeSectionId
+) {
+  return JOINED_HOME_SECTIONS.has(current) && JOINED_HOME_SECTIONS.has(next)
+}
+
+function mergeMissingSections(storedOrder: HomeSectionId[]): HomeSectionId[] {
+  const defaults = HOME_SECTIONS.map((section) => section.id)
+  const result = [...new Set(storedOrder)]
+
+  for (const id of defaults) {
+    if (result.includes(id)) continue
+
+    const defaultIndex = defaults.indexOf(id)
+    const nextExisting = defaults
+      .slice(defaultIndex + 1)
+      .find((candidate) => result.includes(candidate))
+
+    if (nextExisting) {
+      result.splice(result.indexOf(nextExisting), 0, id)
+      continue
+    }
+
+    const previousExisting = defaults
+      .slice(0, defaultIndex)
+      .reverse()
+      .find((candidate) => result.includes(candidate))
+
+    if (previousExisting) {
+      result.splice(result.indexOf(previousExisting) + 1, 0, id)
+    } else {
+      result.push(id)
+    }
+  }
+
+  return result
+}
+
 export function resolveHomeSectionLayout(
   settings: HomeSectionsSettings | null | undefined,
   includeHidden = false
@@ -44,14 +94,12 @@ export function resolveHomeSectionLayout(
           typeof id === "string" && HOME_SECTION_IDS.has(id)
       )
     : []
-  const ids = [
-    ...new Set<HomeSectionId>([
-      ...storedOrder,
-      ...HOME_SECTIONS.map((section) => section.id),
-    ]),
-  ]
+  const ids = mergeMissingSections(storedOrder)
 
   return ids
-    .map((id) => ({ id, visible: settings?.[id] !== false }))
+    .map((id) => ({
+      id,
+      visible: settings?.[id] !== false,
+    }))
     .filter((section) => includeHidden || section.visible)
 }

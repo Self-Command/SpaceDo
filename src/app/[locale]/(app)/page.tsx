@@ -52,6 +52,7 @@ import {
   TESTIMONIALS_2,
 } from "@/features/portfolio/data/testimonials"
 import {
+  areHomeSectionsJoined,
   resolveHomeSectionLayout,
   type HomeSectionId,
 } from "@/features/portfolio/lib/home-sections"
@@ -127,8 +128,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const hasRecognition = recognition.length > 0
   const hasBlogPosts = blogPosts.length > 0
   const homeSectionLayout = resolveHomeSectionLayout(content.homeSections)
-  const renderHomeSection = (id: HomeSectionId) => {
+  const renderHomeSection = (id: HomeSectionId): React.ReactNode => {
     switch (id) {
+      case "profileHeader":
+        return <ProfileHeader profile={content.profile} />
+      case "overview":
+        return <Overview profile={content.profile} />
+      case "socialLinks":
+        return <SocialLinks links={content.socialLinks} />
+      case "githubContributions":
+        return <GitHubContributions />
       case "hello":
         return <Hello about={content.profile.about} />
       case "sponsorsCarousel":
@@ -171,6 +180,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         ) : null
     }
   }
+  const renderedHomeSections = homeSectionLayout.flatMap((section) => {
+    const sectionContent = renderHomeSection(section.id)
+    return sectionContent === null
+      ? []
+      : [
+          {
+            ...section,
+            content: sectionContent,
+          },
+        ]
+  })
 
   return (
     <>
@@ -180,24 +200,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="[--separator-height:--spacing(8)] **:data-[slot=panel]:scroll-mt-[calc(var(--header-height)+var(--separator-height))]">
         <div className="mx-auto md:max-w-3xl">
           <FrameWidthDimension />
-          <ProfileHeader profile={content.profile} />
-          <Separator>
-            <SeparatorHeightDimension className="hidden lg:block" height={32} />
-          </Separator>
-
-          <Overview profile={content.profile} />
-          <SocialLinks links={content.socialLinks} />
-          <GitHubContributions />
-          <Separator />
-
-          {homeSectionLayout.map((section, index) => {
-            const sectionContent = renderHomeSection(section.id)
-            if (!sectionContent) return null
+          {renderedHomeSections.map((section, index) => {
+            const next = renderedHomeSections[index + 1]
 
             return (
               <Fragment key={section.id}>
-                {sectionContent}
-                {index < homeSectionLayout.length - 1 && <Separator />}
+                {section.content}
+                {next && !areHomeSectionsJoined(section.id, next.id) && (
+                  <Separator>
+                    {section.id === "profileHeader" && (
+                      <SeparatorHeightDimension
+                        className="hidden lg:block"
+                        height={32}
+                      />
+                    )}
+                  </Separator>
+                )}
               </Fragment>
             )
           })}

@@ -9,7 +9,11 @@ import {
 import { getAdminPageMetadata } from "@/features/admin/lib/metadata"
 import { requireAdmin } from "@/features/admin/lib/session"
 import { MediaLibrary } from "@/features/media/components/media-library"
-import { listMedia } from "@/features/media/data/media"
+import {
+  listMedia,
+  listMediaFolders,
+  listMediaTags,
+} from "@/features/media/data/media"
 
 export async function generateMetadata({
   params,
@@ -22,7 +26,11 @@ export async function generateMetadata({
 export default async function AdminMediaPage() {
   await requireAdmin()
   const t = await getTranslations("admin")
-  const items = await listMedia()
+  const [items, folders, tags] = await Promise.all([
+    listMedia(),
+    listMediaFolders(),
+    listMediaTags(),
+  ])
   const totalSize = items.reduce((sum, item) => sum + item.size, 0)
 
   return (
@@ -38,7 +46,7 @@ export default async function AdminMediaPage() {
             : t("media.description")
         }
       />
-      <MediaLibrary items={items} />
+      <MediaLibrary items={items} initialFolders={folders} initialTags={tags} />
     </AdminPage>
   )
 }

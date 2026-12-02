@@ -12,10 +12,12 @@ import type { MediaItem, UploadMediaResponse } from "../types"
 /** Uploads files to the media library and reports problems as toasts. */
 export function useMediaUpload(options?: {
   onUploaded?: (items: MediaItem[]) => void
+  folderId?: string | null
 }) {
   const t = useTranslations("admin")
   const [isUploading, setIsUploading] = useState(false)
   const onUploaded = options?.onUploaded
+  const folderId = options?.folderId ?? null
 
   const upload = useCallback(
     async (fileList: FileList | File[]) => {
@@ -43,6 +45,7 @@ export function useMediaUpload(options?: {
         try {
           const body = new FormData()
           accepted.forEach((file) => body.append("files", file))
+          if (folderId) body.append("folderId", folderId)
 
           const response = await fetch(CONSOLE_MEDIA_API_PATH, {
             method: "POST",
@@ -87,7 +90,7 @@ export function useMediaUpload(options?: {
 
       return items
     },
-    [onUploaded, t]
+    [folderId, onUploaded, t]
   )
 
   return { upload, isUploading }

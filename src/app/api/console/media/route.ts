@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { z } from "zod"
 
 import { getAdminSession } from "@/features/admin/lib/session"
 import { createMedia, MediaError } from "@/features/media/data/media"
@@ -14,6 +15,17 @@ export async function POST(request: Request) {
   const files = formData
     .getAll("files")
     .filter((value): value is File => value instanceof File)
+  const rawFolderId = formData.get("folderId")
+  const parsedFolderId = z
+    .uuid()
+    .nullable()
+    .safeParse(
+      typeof rawFolderId === "string" && rawFolderId ? rawFolderId : null
+    )
+
+  if (!parsedFolderId.success) {
+    return NextResponse.json({ error: "Invalid folder." }, { status: 400 })
+  }
 
   if (files.length === 0) {
     return NextResponse.json({ error: "No files received." }, { status: 400 })
@@ -23,7 +35,7 @@ export async function POST(request: Request) {
 
   for (const file of files) {
     try {
-      result.items.push(await createMedia(file))
+      result.items.push(await createMedia(file, parsedFolderId.data))
     } catch (error) {
       if (!(error instanceof MediaError)) throw error
       result.errors.push(error.message)

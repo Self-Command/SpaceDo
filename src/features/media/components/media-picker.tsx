@@ -14,10 +14,15 @@ import {
 } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 
-import { listMediaAction } from "../actions"
+import {
+  listMediaAction,
+  listMediaFoldersAction,
+  listMediaTagsAction,
+} from "../actions"
 import { useMediaUpload } from "../hooks/use-media-upload"
 import { MEDIA_ACCEPT, type MediaKind } from "../lib/constants"
-import type { MediaItem } from "../types"
+import { ALL_MEDIA, UNFILED_MEDIA } from "../lib/view"
+import type { MediaFolderItem, MediaItem, MediaTagItem } from "../types"
 import {
   MediaDropzone,
   MediaGrid,
@@ -86,12 +91,21 @@ function MediaPickerBody({
 }) {
   const t = useTranslations("admin")
   const [items, setItems] = useState<MediaItem[] | null>(null)
+  const [folders, setFolders] = useState<MediaFolderItem[]>([])
+  const [tags, setTags] = useState<MediaTagItem[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
   useEffect(() => {
     let active = true
-    listMediaAction().then((result) => {
-      if (active) setItems(result)
+    Promise.all([
+      listMediaAction(),
+      listMediaFoldersAction(),
+      listMediaTagsAction(),
+    ]).then(([nextItems, nextFolders, nextTags]) => {
+      if (!active) return
+      setItems(nextItems)
+      setFolders(nextFolders)
+      setTags(nextTags)
     })
     return () => {
       active = false
@@ -104,16 +118,27 @@ function MediaPickerBody({
   )
 
   const filters: MediaFilter[] = kind ? ["all"] : ["all", "image", "document"]
-  const { filter, setFilter, query, setQuery, visible } = useMediaFilters(
-    allowed,
-    "all"
-  )
+  const {
+    filter,
+    setFilter,
+    query,
+    setQuery,
+    folderId,
+    setFolderId,
+    tagId,
+    setTagId,
+    visible,
+  } = useMediaFilters(allowed, "all", folders)
 
   const onUploaded = useCallback((uploaded: MediaItem[]) => {
     setItems((current) => [...uploaded, ...(current ?? [])])
     setSelectedId(uploaded[0]?.id ?? null)
   }, [])
-  const { upload, isUploading } = useMediaUpload({ onUploaded })
+  const { upload, isUploading } = useMediaUpload({
+    onUploaded,
+    folderId:
+      folderId === ALL_MEDIA || folderId === UNFILED_MEDIA ? null : folderId,
+  })
 
   const accept =
     kind === "image"
@@ -136,6 +161,12 @@ function MediaPickerBody({
           filter={filter}
           onFilterChange={setFilter}
           filters={filters}
+          folders={folders}
+          folderId={folderId}
+          onFolderChange={setFolderId}
+          tags={tags}
+          tagId={tagId}
+          onTagChange={setTagId}
         >
           <MediaUploadButton
             onFiles={upload}

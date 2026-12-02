@@ -2,12 +2,13 @@ import "server-only"
 
 import { messages } from "@/i18n/messages"
 
-import { FEATURES } from "@/config/features"
+import { FEATURES, type FeatureFlags } from "@/config/features"
 import { BOOKMARKS } from "@/features/bookmark/data"
 import { getAllDocs } from "@/features/doc/data/documents"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { USER } from "@/features/portfolio/data/user"
+import type { User } from "@/features/portfolio/types/user"
 
 import type { ChatLocale, CorpusEntry } from "./types"
 
@@ -178,11 +179,45 @@ function buildCorpus(locale: ChatLocale) {
   return entries
 }
 
-export function getCorpus(locale: ChatLocale) {
+export function getCorpus(
+  locale: ChatLocale,
+  context?: { features?: FeatureFlags; profile?: User }
+) {
   const cached = corpusCache.get(locale)
-  if (cached) return cached
+  const entries = cached ?? buildCorpus(locale)
+  if (!cached) corpusCache.set(locale, entries)
+  if (!context) return entries
 
-  const entries = buildCorpus(locale)
-  corpusCache.set(locale, entries)
+  const features = context.features ?? FEATURES
   return entries
+    .filter((entry) => {
+      if (entry.kind === "bookmark") return features.bookmarks
+      if (entry.kind === "component") return features.components
+      if (entry.kind === "writing") return features.blog
+      return true
+    })
+    .map((entry) =>
+      entry.kind === "profile" && context.profile
+        ? {
+            ...entry,
+            title: context.profile.displayName,
+            keywords: [
+              "about",
+              "bio",
+              "background",
+              "关于",
+              "介绍",
+              ...context.profile.keywords,
+            ],
+            text: [
+              `Name: ${context.profile.displayName}`,
+              `Role: ${context.profile.jobTitle}`,
+              `Location: ${context.profile.address}`,
+              `Bio: ${context.profile.bio}`,
+              `About: ${context.profile.about}`,
+              `Taglines: ${context.profile.taglines.join(" ")}`,
+            ].join("\n"),
+          }
+        : entry
+    )
 }

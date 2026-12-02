@@ -13,6 +13,7 @@ import {
 } from "@/features/site-config/values"
 
 const keySchema = z.enum([
+  "appearance",
   "features",
   "footer",
   "integrations",

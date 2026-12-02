@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getPageMetadata, localizedPath } from "@/i18n/metadata"
+import { getCustomPageMetadata, localizedPath } from "@/i18n/metadata"
 import { routing } from "@/i18n/routing"
 import { hasLocale } from "next-intl"
 import { getTranslations } from "next-intl/server"
@@ -14,6 +14,7 @@ import {
 } from "@/components/page-heading"
 import { TimescaleIntroScroll } from "@/registry/components/timescale"
 import { getPublicMarketingContent } from "@/features/content/marketing-content"
+import { getPageSeo } from "@/features/page-text/data/queries"
 import { Timeline } from "@/features/portfolio/components/timeline"
 import { TIMELINE_MILESTONES } from "@/features/portfolio/data/timeline"
 
@@ -24,7 +25,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  return getPageMetadata(locale, "/timeline", "timeline")
+  const copy = await getPageSeo("timeline", locale)
+  return getCustomPageMetadata(locale, "/timeline", copy)
 }
 
 export default async function TimelinePage({
@@ -37,7 +39,7 @@ export default async function TimelinePage({
   const t = await getTranslations("timeline")
   const nav = await getTranslations("nav")
   const marketing = await getPublicMarketingContent(requestedLocale)
-  const milestones = marketing?.timeline.length
+  const milestones = marketing
     ? marketing.timeline.map((item) => ({
         year: item.year,
         content: item.content,

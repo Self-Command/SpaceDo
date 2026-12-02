@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
+import { getCustomPageMetadata } from "@/i18n/metadata"
 import { localizedPath } from "@/i18n/path"
 import { addQueryParams } from "@/utils/url"
 import { ArrowUpRightIcon } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 
-import { SPONSORSHIP_URL, UTM_PARAMS, X_HANDLE } from "@/config/site"
+import { SPONSORSHIP_URL, UTM_PARAMS } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -15,6 +16,7 @@ import {
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { getPublicMarketingContent } from "@/features/content/marketing-content"
+import { getPageSeo } from "@/features/page-text/data/queries"
 import { SponsorItem } from "@/features/sponsor/components/sponsor-item"
 import { INDIVIDUAL_SPONSORS, SPONSORS } from "@/features/sponsor/data"
 import type {
@@ -26,38 +28,8 @@ import { SPONSOR_TIERS } from "@/features/sponsor/types"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
-  const t = await getTranslations("componentsUi.sponsors")
-  const title = t("title")
-  const description = t("description")
-  const path = localizedPath(locale, "/sponsors")
-  const ogImage = localizedPath(
-    locale,
-    `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-  )
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: path,
-    },
-    openGraph: {
-      url: path,
-      type: "website",
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: X_HANDLE,
-      creator: X_HANDLE,
-      images: [ogImage],
-    },
-  }
+  const copy = await getPageSeo("sponsors", locale)
+  return getCustomPageMetadata(locale, "/sponsors", copy)
 }
 
 type SponsorView = {
@@ -97,10 +69,10 @@ export default async function Page() {
   const databaseIndividuals = databaseSponsors
     .filter((item) => item.kind === "individual")
     .map((item) => ({ githubUsername: item.githubUsername }))
-  const sponsors = databaseOrganizations.length
+  const sponsors = marketing
     ? databaseOrganizations
     : (SPONSORS as SponsorView[])
-  const individualSponsors = databaseIndividuals.length
+  const individualSponsors = marketing
     ? databaseIndividuals
     : INDIVIDUAL_SPONSORS
   const sponsorsByTier = groupSponsors(sponsors)

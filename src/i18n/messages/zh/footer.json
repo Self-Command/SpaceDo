@@ -19,5 +19,6 @@
   "unavailable": "不可用",
   "local": "本地",
   "production": "生产环境",
-  "preview": "预览"
+  "preview": "预览",
+  "custom": "自定义"
 }

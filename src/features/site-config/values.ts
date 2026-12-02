@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm"
 
 export const SITE_CONFIG_KEYS = {
   aiProvider: "ai_provider",
+  appearance: "appearance",
   features: "features",
   footer: "footer",
   integrations: "integrations",

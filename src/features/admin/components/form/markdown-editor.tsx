@@ -11,9 +11,9 @@ import {
   type MyEditor,
 } from "@/registry/blocks/editor-ai/components/editor/editor-kit"
 import { BaseEditorKit } from "@/registry/components/editor/editor-base-kit"
-import { SettingsDialog } from "@/registry/components/editor/settings-dialog"
 import { TooltipProvider } from "@/registry/plate-ui/tooltip"
 import { Editor, EditorContainer } from "@/registry/ui/editor"
+import { AIEditorAssistantProvider } from "@/features/admin/editor-ai/ai-assistant-provider"
 
 export type EditorLayout = "compact" | "full"
 
@@ -107,22 +107,23 @@ export function MarkdownEditor({
           : undefined
       }
     >
-      <TooltipProvider>
-        <Plate editor={editor} onChange={handleChange}>
-          <EditorContainer
-            className="min-h-0 flex-1 overflow-y-auto"
-            onMouseDown={handleContainerMouseDown}
-          >
-            <Editor
-              id={id}
-              className="min-h-full px-4 pt-3 pb-16 text-base"
-              placeholder={placeholder}
-              variant="none"
-            />
-          </EditorContainer>
-          <SettingsDialog />
-        </Plate>
-      </TooltipProvider>
+      <AIEditorAssistantProvider editor={editor}>
+        <TooltipProvider>
+          <Plate editor={editor} onChange={handleChange}>
+            <EditorContainer
+              className="min-h-0 flex-1 overflow-y-auto"
+              onMouseDown={handleContainerMouseDown}
+            >
+              <Editor
+                id={id}
+                className="min-h-full px-4 pt-3 pb-16 text-base"
+                placeholder={placeholder}
+                variant="none"
+              />
+            </EditorContainer>
+          </Plate>
+        </TooltipProvider>
+      </AIEditorAssistantProvider>
     </div>
   )
 }

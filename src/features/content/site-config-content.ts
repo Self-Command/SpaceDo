@@ -1,7 +1,20 @@
 import "server-only"
 
+import type { AppLocale } from "@/i18n/routing"
+
 import { FEATURES } from "@/config/features"
-import { MAIN_NAV, MOBILE_NAV, MORE_NAV, type SiteNavItem } from "@/config/site"
+import { resolveFontChoice, type TypographySettings } from "@/config/fonts"
+import {
+  FOOTER_ITEMS,
+  HEADER_ACTIONS,
+  MAIN_NAV,
+  MOBILE_NAV,
+  MORE_NAV,
+  type SiteFooterItemKey,
+  type SiteHeaderAction,
+  type SiteHeaderActionKey,
+  type SiteNavItem,
+} from "@/config/site"
 import { NUMBERS } from "@/features/portfolio/data/numbers"
 import { RECOGNITION } from "@/features/portfolio/data/recognition"
 import type { RecognitionEntry } from "@/features/portfolio/types/recognition"
@@ -29,16 +42,46 @@ const RECOGNITION_KINDS = new Set<RecognitionEntry["kind"]>([
   "copyright",
 ])
 
+const HEADER_ACTION_KEYS = new Set<SiteHeaderActionKey>([
+  "command",
+  "github",
+  "language",
+  "sound",
+  "theme",
+])
+
+const FOOTER_ITEM_KEYS = new Set<SiteFooterItemKey>([
+  "craftedBy",
+  "build",
+  "date",
+  "registry",
+  "deployedOn",
+  "sourceCode",
+  "license",
+  "typeface",
+  "stack",
+  "analytics",
+  "forAgents",
+  "inspiredBy",
+  "links",
+  "approvedBy",
+  "custom",
+])
+
 export type PublicNavItem = SiteNavItem & {
   title?: string
 }
 
 export type NavigationOverride = {
-  footer?: unknown[]
+  actions?: unknown[]
   main?: unknown[]
   mobile?: unknown[]
+  moreLabelEn?: string
+  moreLabelZh?: string
   more?: unknown[]
 }
+
+export type PublicHeaderAction = SiteHeaderAction
 
 export type NumberOverride = {
   key: string
@@ -72,14 +115,23 @@ export type FooterOverride = {
   columns?: unknown[]
   copyright?: string
   description?: string
+  items?: unknown[]
   links?: unknown[]
   title?: string
+}
+
+export type PublicFooterItem = {
+  href?: string
+  key: SiteFooterItemKey
+  label?: string
+  value?: string
 }
 
 export type PublicFooter = {
   columns: FooterColumn[]
   copyright?: string
   description?: string
+  items: PublicFooterItem[]
   links?: FooterLink[]
   title?: string
 }
@@ -96,8 +148,12 @@ export type IntegrationOverride = {
   }
   wakatime?: {
     enabled?: boolean
-    username?: string
   }
+}
+
+export type PublicAppearance = {
+  grayscaleCovers: boolean
+  typography: TypographySettings
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -115,7 +171,10 @@ function isSafeHref(href: string) {
   )
 }
 
-function normalizeNavItem(value: unknown): PublicNavItem | null {
+function normalizeNavItem(
+  value: unknown,
+  locale: AppLocale
+): PublicNavItem | null {
   if (!isRecord(value) || value.enabled === false) return null
 
   const key = textValue(value.key)
@@ -129,7 +188,16 @@ function normalizeNavItem(value: unknown): PublicNavItem | null {
     return null
   }
 
-  const title = textValue(value.title) ?? textValue(value.label)
+  const title =
+    locale === "en"
+      ? (textValue(value.titleEn) ??
+        textValue(value.labelEn) ??
+        textValue(value.title) ??
+        textValue(value.label))
+      : (textValue(value.titleZh) ??
+        textValue(value.labelZh) ??
+        textValue(value.title) ??
+        textValue(value.label))
 
   return {
     key: key as SiteNavItem["key"],
@@ -140,20 +208,38 @@ function normalizeNavItem(value: unknown): PublicNavItem | null {
 
 function resolveNavigation(
   value: unknown,
-  fallback: SiteNavItem[]
+  fallback: SiteNavItem[],
+  locale: AppLocale
 ): PublicNavItem[] {
   if (!Array.isArray(value)) return fallback.map((item) => ({ ...item }))
 
   return value
-    .map(normalizeNavItem)
+    .map((item) => normalizeNavItem(item, locale))
     .filter((item): item is PublicNavItem => item !== null)
 }
 
-function normalizeFooterLink(value: unknown): FooterLink | null {
+function resolveHeaderActions(value: unknown): PublicHeaderAction[] {
+  if (!Array.isArray(value)) return HEADER_ACTIONS.map((item) => ({ ...item }))
+
+  return value.flatMap((item) => {
+    if (!isRecord(item) || item.enabled === false) return []
+
+    const key = textValue(item.key) as SiteHeaderActionKey | undefined
+    return key && HEADER_ACTION_KEYS.has(key) ? [{ key }] : []
+  })
+}
+
+function normalizeFooterLink(
+  value: unknown,
+  locale: AppLocale
+): FooterLink | null {
   if (!isRecord(value) || value.enabled === false) return null
 
   const href = textValue(value.href) ?? textValue(value.url)
   const label =
+    (locale === "en"
+      ? (textValue(value.labelEn) ?? textValue(value.titleEn))
+      : (textValue(value.labelZh) ?? textValue(value.titleZh))) ??
     textValue(value.label) ??
     textValue(value.title) ??
     textValue(value.name) ??
@@ -164,21 +250,71 @@ function normalizeFooterLink(value: unknown): FooterLink | null {
   return { href, label }
 }
 
-function normalizeFooterLinks(value: unknown) {
+function normalizeFooterLinks(value: unknown, locale: AppLocale) {
   if (!Array.isArray(value)) return undefined
 
   return value
-    .map(normalizeFooterLink)
+    .map((link) => normalizeFooterLink(link, locale))
     .filter((link): link is FooterLink => link !== null)
 }
 
-function normalizeFooterColumn(value: unknown): FooterColumn | null {
-  if (!isRecord(value)) return null
+function normalizeFooterItem(
+  value: unknown,
+  locale: AppLocale
+): PublicFooterItem | null {
+  if (!isRecord(value) || value.enabled === false) return null
+
+  const key = textValue(value.key) as SiteFooterItemKey | undefined
+  if (!key || !FOOTER_ITEM_KEYS.has(key)) return null
+
+  const label =
+    (locale === "en"
+      ? (textValue(value.labelEn) ?? textValue(value.titleEn))
+      : (textValue(value.labelZh) ?? textValue(value.titleZh))) ??
+    textValue(value.label) ??
+    textValue(value.title)
+  const itemValue =
+    (locale === "en"
+      ? (textValue(value.valueEn) ?? textValue(value.descriptionEn))
+      : (textValue(value.valueZh) ?? textValue(value.descriptionZh))) ??
+    textValue(value.value) ??
+    textValue(value.description)
+  const href = textValue(value.href) ?? textValue(value.url)
+
+  return {
+    key,
+    ...(label ? { label } : {}),
+    ...(itemValue ? { value: itemValue } : {}),
+    ...(href && isSafeHref(href) ? { href } : {}),
+  }
+}
+
+function resolveFooterItems(value: unknown, locale: AppLocale) {
+  if (!Array.isArray(value)) return FOOTER_ITEMS.map((item) => ({ ...item }))
+
+  return value
+    .map((item) => normalizeFooterItem(item, locale))
+    .filter((item): item is PublicFooterItem => item !== null)
+}
+
+function normalizeFooterColumn(
+  value: unknown,
+  locale: AppLocale
+): FooterColumn | null {
+  if (!isRecord(value) || value.enabled === false) return null
 
   const title =
-    textValue(value.title) ?? textValue(value.label) ?? textValue(value.name)
-  const body = textValue(value.body) ?? textValue(value.text)
-  const links = normalizeFooterLinks(value.links) ?? []
+    (locale === "en"
+      ? (textValue(value.titleEn) ?? textValue(value.labelEn))
+      : (textValue(value.titleZh) ?? textValue(value.labelZh))) ??
+    textValue(value.title) ??
+    textValue(value.label) ??
+    textValue(value.name)
+  const body =
+    (locale === "en" ? textValue(value.bodyEn) : textValue(value.bodyZh)) ??
+    textValue(value.body) ??
+    textValue(value.text)
+  const links = normalizeFooterLinks(value.links, locale) ?? []
 
   if (!title && !body && links.length === 0) return null
 
@@ -238,7 +374,7 @@ export async function getPublicFeatureFlags() {
   return { ...FEATURES, ...validOverrides }
 }
 
-export async function getPublicNavigation() {
+export async function getPublicNavigation(locale: AppLocale) {
   const overrides = await getSiteConfigValue<unknown>(
     SITE_CONFIG_KEYS.navigation
   ).catch(() => null)
@@ -247,14 +383,18 @@ export async function getPublicNavigation() {
     : undefined
 
   return {
-    main: resolveNavigation(config?.main, MAIN_NAV),
-    more: resolveNavigation(config?.more, MORE_NAV),
-    mobile: resolveNavigation(config?.mobile, MOBILE_NAV),
-    footer: normalizeFooterLinks(config?.footer) ?? [],
+    actions: resolveHeaderActions(config?.actions),
+    main: resolveNavigation(config?.main, MAIN_NAV, locale),
+    moreLabel:
+      locale === "en"
+        ? (textValue(config?.moreLabelEn) ?? textValue(config?.moreLabelZh))
+        : (textValue(config?.moreLabelZh) ?? textValue(config?.moreLabelEn)),
+    more: resolveNavigation(config?.more, MORE_NAV, locale),
+    mobile: resolveNavigation(config?.mobile, MOBILE_NAV, locale),
   }
 }
 
-export async function getPublicFooter() {
+export async function getPublicFooter(locale: AppLocale) {
   const value = await getSiteConfigValue<unknown>(
     SITE_CONFIG_KEYS.footer
   ).catch(() => null)
@@ -263,20 +403,24 @@ export async function getPublicFooter() {
 
   const columns = Array.isArray(value.columns)
     ? value.columns
-        .map(normalizeFooterColumn)
+        .map((column) => normalizeFooterColumn(column, locale))
         .filter((column): column is FooterColumn => column !== null)
     : []
-  const links = normalizeFooterLinks(value.links)
-  const title = textValue(value.title)
-  const description = textValue(value.description)
+  const links = normalizeFooterLinks(value.links, locale)
+  const items = resolveFooterItems(value.items, locale)
+  const title =
+    locale === "en"
+      ? (textValue(value.titleEn) ?? textValue(value.title))
+      : (textValue(value.titleZh) ?? textValue(value.title))
+  const description =
+    locale === "en"
+      ? (textValue(value.descriptionEn) ?? textValue(value.description))
+      : (textValue(value.descriptionZh) ?? textValue(value.description))
   const copyright = textValue(value.copyright)
-
-  if (!title && !description && !copyright && !links && columns.length === 0) {
-    return null
-  }
 
   return {
     columns,
+    items,
     ...(copyright ? { copyright } : {}),
     ...(description ? { description } : {}),
     ...(links ? { links } : {}),
@@ -289,12 +433,14 @@ export async function getPublicNumbers() {
     SITE_CONFIG_KEYS.numbers
   ).catch(() => null)
 
-  if (!Array.isArray(overrides) || overrides.length === 0) {
+  if (!Array.isArray(overrides)) {
     return defaultNumbers()
   }
 
-  const configured = new Map<string, PublicNumber>()
-  const hidden = new Set<string>()
+  if (overrides.length === 0) return []
+
+  const defaults = new Map(defaultNumbers().map((entry) => [entry.key, entry]))
+  const configured: PublicNumber[] = []
 
   for (const entry of overrides) {
     if (!isRecord(entry)) continue
@@ -302,39 +448,24 @@ export async function getPublicNumbers() {
     const key = textValue(entry.key)
     if (!key) continue
 
-    if (entry.visible === false) {
-      hidden.add(key)
-      continue
-    }
+    if (entry.visible === false) continue
 
     const value = numberValue(entry.value)
     if (value === null) continue
 
-    const label = textValue(entry.label)
-    const source = textValue(entry.source)
-    const order =
-      typeof entry.order === "number" && Number.isFinite(entry.order)
-        ? entry.order
-        : configured.size
-
-    configured.set(key, {
+    const fallback = defaults.get(key)
+    const label = textValue(entry.label) ?? fallback?.label
+    const source = textValue(entry.source) ?? fallback?.source
+    configured.push({
       key,
       value,
-      order,
+      order: configured.length,
       ...(label ? { label } : {}),
       ...(source ? { source } : {}),
     })
   }
 
-  const defaults = defaultNumbers().filter((entry) => !hidden.has(entry.key))
-  const defaultKeys = new Set(defaults.map((entry) => entry.key))
-  const extras = [...configured.values()].filter(
-    (entry) => !defaultKeys.has(entry.key)
-  )
-
-  return [...defaults, ...extras]
-    .map((entry) => configured.get(entry.key) ?? entry)
-    .sort((a, b) => a.order - b.order)
+  return configured
 }
 
 export async function getPublicRecognition() {
@@ -353,4 +484,24 @@ export async function getPublicIntegrations() {
       SITE_CONFIG_KEYS.integrations
     ).catch(() => null)) ?? {}
   )
+}
+
+export async function getPublicAppearance(): Promise<PublicAppearance> {
+  const value = await getSiteConfigValue<unknown>(
+    SITE_CONFIG_KEYS.appearance
+  ).catch(() => null)
+  const config = isRecord(value) ? value : {}
+  const typography = isRecord(config.typography) ? config.typography : {}
+
+  return {
+    grayscaleCovers: config.grayscaleCovers === true,
+    typography: {
+      display: resolveFontChoice("display", textValue(typography.display)).id,
+      logo: resolveFontChoice("logo", textValue(typography.logo)).id,
+      mono: resolveFontChoice("mono", textValue(typography.mono)).id,
+      sans: resolveFontChoice("sans", textValue(typography.sans)).id,
+      signature: resolveFontChoice("signature", textValue(typography.signature))
+        .id,
+    },
+  }
 }

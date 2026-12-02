@@ -1,4 +1,5 @@
 import type { Metadata, Route } from "next"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getLanguageAlternates, localizedPath } from "@/i18n/metadata"
 import { Link } from "@/i18n/navigation"
@@ -80,6 +81,8 @@ export async function generateMetadata({
 
   const postPath = `/blog/${doc.slug}`
   const postUrl = localizedPath(locale, postPath)
+  const coverWidth = doc.metadata.coverWidth || 1200
+  const coverHeight = doc.metadata.coverHeight || 630
   const ogImage =
     image ||
     localizedPath(
@@ -103,8 +106,8 @@ export async function generateMetadata({
       modifiedTime: new Date(updatedAt).toISOString(),
       images: {
         url: ogImage,
-        width: 1200,
-        height: 630,
+        width: coverWidth,
+        height: coverHeight,
         alt: seoTitle,
       },
     },
@@ -174,6 +177,8 @@ export default async function Page({
 
   const allDocs = await getPublicBlogPosts(locale)
   const { previous, next } = findNeighbour(allDocs, slug)
+  const coverWidth = doc.metadata.coverWidth || 1200
+  const coverHeight = doc.metadata.coverHeight || 630
 
   return (
     <>
@@ -313,6 +318,24 @@ export default async function Page({
               <p className="text-muted-foreground">
                 {doc.metadata.description}
               </p>
+
+              {doc.metadata.image && (
+                <div
+                  className="not-prose relative my-[1.5em] max-h-[70svh] w-full overflow-hidden rounded-xl bg-muted"
+                  style={{ aspectRatio: `${coverWidth} / ${coverHeight}` }}
+                >
+                  <Image
+                    className="size-full object-cover"
+                    src={doc.metadata.image}
+                    alt={doc.metadata.title}
+                    width={coverWidth}
+                    height={coverHeight}
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    loading="eager"
+                    unoptimized
+                  />
+                </div>
+              )}
 
               {doc.metadata.ads !== false && (
                 <CarbonAds className="not-prose my-[1.25em] flex justify-center" />

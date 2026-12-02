@@ -35,3 +35,32 @@ export const personJsonLd: Person = {
   // Public profiles opt in via their `sameAs` flag (Knowledge Graph).
   sameAs: SOCIAL_LINKS.filter((link) => link.sameAs).map((link) => link.href),
 }
+
+export function getPersonJsonLd(
+  profile: {
+    avatar: string
+    bio: string
+    displayName: string
+    firstName: string
+    jobTitle: string
+    lastName: string
+    username: string
+    website: string
+  },
+  socialLinks: Array<{ sameAs: boolean; url: string }>
+): Person {
+  return {
+    "@type": "Person",
+    "@id": JSON_LD_ID.person,
+    name: profile.displayName || profile.username || SITE_INFO.name,
+    givenName: profile.firstName,
+    familyName: profile.lastName,
+    alternateName: profile.username ? [profile.username] : [],
+    identifier: profile.username,
+    description: profile.bio || SITE_INFO.description,
+    jobTitle: profile.jobTitle,
+    image: profile.avatar || SITE_INFO.ogImage,
+    url: profile.website || SITE_INFO.url,
+    sameAs: socialLinks.filter((link) => link.sameAs).map((link) => link.url),
+  }
+}

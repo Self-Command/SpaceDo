@@ -2,10 +2,14 @@ export type DocMetadata = {
   title: string
   description: string
   /**
-   * Social/OG image URL for the post.
+   * Social/OG image and article cover URL for the post.
    * Use an absolute URL or a path under /public. Recommended size: 1200x630.
    */
   image?: string
+  /** Intrinsic width of the cover image, when known. */
+  coverWidth?: number
+  /** Intrinsic height of the cover image, when known. */
+  coverHeight?: number
   /**
    * Category identifier, derived from the doc's content subfolder
    * (e.g. `content/components/*` → "components"). Not declared in frontmatter;

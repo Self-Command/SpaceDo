@@ -60,7 +60,18 @@ export const registryOverrideSchema = z.object({
   title: z.string().trim().max(180).default(""),
   description: z.string().trim().max(2000).default(""),
   category: z.string().trim().max(120).default(""),
-  href: z.string().trim().default(""),
+  href: z
+    .string()
+    .trim()
+    .max(2_048)
+    .default("")
+    .refine(
+      (value) =>
+        value === "" ||
+        (value.startsWith("/") && !value.startsWith("//")) ||
+        /^https?:\/\//i.test(value),
+      "Use a relative path or an http(s) URL"
+    ),
   previewMediaId: mediaId,
   enabled: z.boolean().default(true),
 })

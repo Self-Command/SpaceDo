@@ -25,6 +25,8 @@ import {
   DEFAULT_CONTENT_CONFIG,
   type ChatSettings,
 } from "@/features/content/content-config"
+import { getPublicProfile } from "@/features/content/public-content"
+import { getPublicFeatureFlags } from "@/features/content/site-config-content"
 import { getContentConfig } from "@/features/portfolio/data/queries"
 
 export const dynamic = "force-dynamic"
@@ -127,7 +129,11 @@ export async function POST(request: Request) {
   }
 
   const locale: ChatLocale = parsed.data.locale === "en" ? "en" : "zh"
-  const entries = getCorpus(locale)
+  const [profile, features] = await Promise.all([
+    getPublicProfile(locale),
+    getPublicFeatureFlags(),
+  ])
+  const entries = getCorpus(locale, { features, profile })
   const prompt = await loadSystemPrompt(locale, entries, settings.systemPrompt)
   const retrieved: typeof entries = []
 

@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
+import { SITE_INFO } from "@/config/site"
 import { BrandMark } from "@/components/brand-mark"
+import { getSiteSeo } from "@/features/page-text/data/queries"
 
 import { clampParam } from "../params"
 
@@ -19,6 +21,9 @@ export async function GET(request: Request) {
 
   const title = clampParam(searchParams.get("title"), 160, "SpaceDo")
   const description = clampParam(searchParams.get("description"), 320)
+  const site = await getSiteSeo("zh").catch(() => null)
+  const host = new URL(request.url).host
+  const brand = (site?.manifestShortName || SITE_INFO.name).toUpperCase()
 
   return new ImageResponse(
     <div
@@ -96,7 +101,7 @@ export async function GET(request: Request) {
               fontSize: 14,
             }}
           >
-            dev.spacedo.org
+            {host}
           </div>
         </div>
 
@@ -133,7 +138,7 @@ export async function GET(request: Request) {
                 color: "#a1a1aa",
               }}
             >
-              SPACEDO
+              {brand}
             </div>
           </div>
 
@@ -183,8 +188,8 @@ export async function GET(request: Request) {
               color: "#71717a",
             }}
           >
-            <span>SPACEDO · 30°</span>
-            <span>dev.spacedo.org</span>
+            <span>{brand} · 30°</span>
+            <span>{host}</span>
           </div>
         </div>
       </div>

@@ -15,6 +15,7 @@ import {
 import { Chat } from "@/features/chat/components/chat"
 import { CONTACT_EMAIL } from "@/features/chat/config"
 import { DEFAULT_CONTENT_CONFIG } from "@/features/content/content-config"
+import { getPageSeo } from "@/features/page-text/data/queries"
 import { getContentConfig } from "@/features/portfolio/data/queries"
 
 export const dynamic = "force-dynamic"
@@ -27,11 +28,8 @@ export async function generateMetadata({
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
 
-  const t = await getTranslations("chat")
-  return getCustomPageMetadata(locale, "/chat", {
-    title: t("meta.title"),
-    description: t("meta.description"),
-  })
+  const copy = await getPageSeo("chat", locale)
+  return getCustomPageMetadata(locale, "/chat", copy)
 }
 
 export default async function ChatPage({

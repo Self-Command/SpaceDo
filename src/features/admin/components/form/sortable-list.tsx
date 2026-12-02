@@ -10,7 +10,7 @@ type SortableListProps<T> = {
   getId: (item: T) => string
   onReorder: (items: T[]) => void
   onCommit?: () => void
-  renderItem: (item: T) => React.ReactNode
+  renderItem: (item: T, index: number) => React.ReactNode
   className?: string
   itemClassName?: string
   dragLabel: string
@@ -37,7 +37,7 @@ export function SortableList<T>({
         className
       )}
     >
-      {items.map((item) => (
+      {items.map((item, index) => (
         <SortableRow
           key={getId(item)}
           item={item}
@@ -45,7 +45,7 @@ export function SortableList<T>({
           className={itemClassName}
           dragLabel={dragLabel}
         >
-          {renderItem(item)}
+          {renderItem(item, index)}
         </SortableRow>
       ))}
     </Reorder.Group>

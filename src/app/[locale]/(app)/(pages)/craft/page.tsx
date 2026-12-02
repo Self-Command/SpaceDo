@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getPageMetadata, localizedPath } from "@/i18n/metadata"
+import { getCustomPageMetadata, localizedPath } from "@/i18n/metadata"
 import { routing } from "@/i18n/routing"
 import { hasLocale } from "next-intl"
 import { getTranslations } from "next-intl/server"
@@ -18,6 +18,7 @@ import { getPublicMarketingContent } from "@/features/content/marketing-content"
 import { CraftItem } from "@/features/craft/components/craft-item"
 import { CRAFTS } from "@/features/craft/data"
 import type { Craft } from "@/features/craft/types"
+import { getPageSeo } from "@/features/page-text/data/queries"
 
 export async function generateMetadata({
   params,
@@ -26,7 +27,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  return getPageMetadata(locale, "/craft", "craft")
+  const copy = await getPageSeo("craft", locale)
+  return getCustomPageMetadata(locale, "/craft", copy)
 }
 
 export default async function CraftPage({
@@ -39,31 +41,32 @@ export default async function CraftPage({
   const t = await getTranslations("craft")
   const nav = await getTranslations("nav")
   const marketing = await getPublicMarketingContent(requestedLocale)
-  const databaseCrafts: Craft[] =
-    marketing?.crafts.map((item) => ({
-      description: item.description,
-      createdAt: item.publishedAt || new Date(item.createdAt).toISOString(),
-      media:
-        item.mediaKind === "video"
-          ? ({
-              type: "video",
-              src: item.mediaUrl,
-              poster: item.posterUrl || undefined,
-              width: item.width || 1,
-              height: item.height || 1,
-            } as Craft["media"])
-          : ({
-              type: "image",
-              src: item.mediaUrl,
-              alt: item.alt || item.description,
-              width: item.width || 1,
-              height: item.height || 1,
-            } as Craft["media"]),
-      registryHref: item.registryHref as Craft["registryHref"],
-      xPostUrl: item.xPostUrl as Craft["xPostUrl"],
-      pickedByBestDesignsOnX: item.pickedByBestDesignsOnX,
-    })) ?? []
-  const crafts = databaseCrafts.length ? databaseCrafts : CRAFTS
+  const databaseCrafts: Craft[] = marketing
+    ? marketing.crafts.map((item) => ({
+        description: item.description,
+        createdAt: item.publishedAt || new Date(item.createdAt).toISOString(),
+        media:
+          item.mediaKind === "video"
+            ? ({
+                type: "video",
+                src: item.mediaUrl,
+                poster: item.posterUrl || undefined,
+                width: item.width || 1,
+                height: item.height || 1,
+              } as Craft["media"])
+            : ({
+                type: "image",
+                src: item.mediaUrl,
+                alt: item.alt || item.description,
+                width: item.width || 1,
+                height: item.height || 1,
+              } as Craft["media"]),
+        registryHref: item.registryHref as Craft["registryHref"],
+        xPostUrl: item.xPostUrl as Craft["xPostUrl"],
+        pickedByBestDesignsOnX: item.pickedByBestDesignsOnX,
+      }))
+    : []
+  const crafts = marketing ? databaseCrafts : CRAFTS
 
   return (
     <>

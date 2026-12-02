@@ -68,6 +68,9 @@ export async function generateMetadata({
   const itemCopy = copy.items[item.name as keyof typeof copy.items] ?? item
   const publicBlocks = await getPublicBlocks(locale)
   const override = publicBlocks.find((block) => block.name === item.name)
+  if (!override) {
+    return {}
+  }
   const title = override?.title ?? itemCopy.title
   const description = override?.description ?? itemCopy.description
 
@@ -151,6 +154,9 @@ export default async function BlockViewPage({
   const blockCopy = copy.items[name as keyof typeof copy.items]
   const publicBlocks = item ? await getPublicBlocks(locale) : []
   const override = publicBlocks.find((block) => block.name === name)
+  if (!item || !override) {
+    notFound()
+  }
   const blockTitle = override?.title ?? blockCopy?.title ?? item?.name ?? name
   const blockDescription =
     override?.description ?? blockCopy?.description ?? item?.description ?? ""

@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server"
 import { CARBON_ADS } from "@/config/ads"
 import { cn } from "@/lib/utils"
 import { CarbonAds } from "@/components/carbon-ads"
-import type { Block } from "@/features/blocks/data/blocks"
 import { getBlockCopy } from "@/features/blocks/lib/block-copy"
+import type { PublicBlock } from "@/features/content/registry-content"
 
 import { BlockItem } from "./block-item"
 
@@ -21,14 +21,14 @@ export async function BlockList({
   locale,
   showAds = false,
 }: {
-  blocks: Block[]
+  blocks: PublicBlock[]
   locale: "zh" | "en"
   showAds?: boolean
 }) {
   const t = await getTranslations({ locale, namespace: "blocks" })
   const showAd = showAds && CARBON_ADS && blocks.length > 0
 
-  const renderBlock = (block: Block) => {
+  const renderBlock = (block: PublicBlock) => {
     const item = getBlockCopy(t, block.name)
 
     return (
@@ -36,8 +36,14 @@ export async function BlockList({
         <BlockItem
           block={block}
           locale={locale}
-          title={item?.title ?? block.title}
-          description={item?.description ?? block.description}
+          title={
+            block.hasTitleOverride ? block.title : (item?.title ?? block.title)
+          }
+          description={
+            block.hasDescriptionOverride
+              ? block.description
+              : (item?.description ?? block.description)
+          }
         />
       </li>
     )

@@ -62,7 +62,9 @@ export async function Components() {
                 "md:nth-[3n+1]:screen-line-bottom"
               )}
             >
-              <ComponentItem href={`/components/${c.slug}` as Route}>
+              <ComponentItem
+                href={(c.overrideHref ?? `/components/${c.slug}`) as Route}
+              >
                 <ComponentItemTitle as="h3">
                   {c.metadata.title}
                 </ComponentItemTitle>

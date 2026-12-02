@@ -13,7 +13,7 @@ export async function SponsorsCarousel({
   sponsors?: PublicSponsor[]
 } = {}) {
   const t = await getTranslations("home")
-  const items = sponsors?.length ? sponsors : SPONSORS
+  const items = sponsors ?? SPONSORS
 
   return (
     <Panel className="@container screen-line-bottom-none screen-line-top-none">

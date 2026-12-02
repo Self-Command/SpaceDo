@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import {
@@ -21,7 +22,6 @@ import {
   getPublicBlogPosts,
   getPublicContentSnapshot,
   getPublicPageText,
-  isHomeSectionVisible,
 } from "@/features/content/public-content"
 import {
   getPublicFeatureFlags,
@@ -51,6 +51,10 @@ import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
 } from "@/features/portfolio/data/testimonials"
+import {
+  resolveHomeSectionLayout,
+  type HomeSectionId,
+} from "@/features/portfolio/lib/home-sections"
 import type { User } from "@/features/portfolio/types/user"
 import { INDIVIDUAL_SPONSORS, SPONSORS } from "@/features/sponsor/data"
 import type { PublicSponsor } from "@/features/sponsor/types"
@@ -104,11 +108,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     isFeatured: item.isFeatured,
     order: item.sortOrder,
   }))
-  const hasTestimonials =
-    (homeTestimonials?.length ?? 0) +
-      TESTIMONIALS_1.length +
-      TESTIMONIALS_2.length >
-    0
+  const hasTestimonials = marketing
+    ? (homeTestimonials?.length ?? 0) > 0
+    : TESTIMONIALS_1.length + TESTIMONIALS_2.length > 0
   const hasSponsors = SPONSORS.length + INDIVIDUAL_SPONSORS.length > 0
   const homeSponsors: PublicSponsor[] =
     marketing?.sponsors
@@ -120,11 +122,55 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         logoUrl: sponsor.logoUrl || null,
         logoSlug: sponsor.logoSlug,
       })) ?? []
-  const hasHomeSponsors = homeSponsors.length > 0 || hasSponsors
+  const hasHomeSponsors = marketing ? homeSponsors.length > 0 : hasSponsors
   const hasNumbers = numbers.some((item) => item.value > 0)
   const hasRecognition = recognition.length > 0
   const hasBlogPosts = blogPosts.length > 0
-  const sections = content.homeSections
+  const homeSectionLayout = resolveHomeSectionLayout(content.homeSections)
+  const renderHomeSection = (id: HomeSectionId) => {
+    switch (id) {
+      case "hello":
+        return <Hello about={content.profile.about} />
+      case "sponsorsCarousel":
+        return features.sponsors && hasHomeSponsors ? (
+          <SponsorsCarousel sponsors={marketing ? homeSponsors : undefined} />
+        ) : null
+      case "testimonials":
+        return hasTestimonials ? (
+          <Testimonials items={marketing ? homeTestimonials : undefined} />
+        ) : null
+      case "numbers":
+        return hasNumbers ? <Numbers items={numbers} /> : null
+      case "components":
+        return features.components ? <Components /> : null
+      case "blocks":
+        return features.blocks ? <Blocks locale={locale} /> : null
+      case "blog":
+        return features.blog && hasBlogPosts ? <Blog posts={blogPosts} /> : null
+      case "stack":
+        return content.techStack.length > 0 ? (
+          <TechStack items={content.techStack} />
+        ) : null
+      case "experience":
+        return content.experiences.length > 0 ? (
+          <Experiences experiences={content.experiences} />
+        ) : null
+      case "education":
+        return content.education.length > 0 ? (
+          <Education items={content.education} />
+        ) : null
+      case "projects":
+        return content.projects.length > 0 ? (
+          <Projects projects={content.projects} />
+        ) : null
+      case "recognition":
+        return hasRecognition ? <Recognition entries={recognition} /> : null
+      case "sponsors":
+        return features.sponsors && hasHomeSponsors ? (
+          <Sponsors sponsors={marketing ? homeSponsors : undefined} />
+        ) : null
+    }
+  }
 
   return (
     <>
@@ -144,83 +190,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <GitHubContributions />
           <Separator />
 
-          {isHomeSectionVisible(sections, "hello") && <Hello />}
-          {features.sponsors && hasHomeSponsors && (
-            <SponsorsCarousel
-              sponsors={homeSponsors.length ? homeSponsors : undefined}
-            />
-          )}
-          {hasTestimonials && <Testimonials items={homeTestimonials} />}
-          {hasNumbers && <Numbers items={numbers} />}
-          <Separator />
+          {homeSectionLayout.map((section, index) => {
+            const sectionContent = renderHomeSection(section.id)
+            if (!sectionContent) return null
 
-          {features.components && (
-            <>
-              <Components />
-              <Separator />
-            </>
-          )}
-
-          {features.blocks && (
-            <>
-              <Blocks locale={locale} />
-              <Separator />
-            </>
-          )}
-
-          {features.blog &&
-            hasBlogPosts &&
-            isHomeSectionVisible(sections, "blog") && (
-              <>
-                <Blog posts={blogPosts} />
-                <Separator />
-              </>
-            )}
-
-          {content.techStack.length > 0 &&
-            isHomeSectionVisible(sections, "stack") && (
-              <>
-                <TechStack items={content.techStack} />
-                <Separator />
-              </>
-            )}
-
-          {content.experiences.length > 0 &&
-            isHomeSectionVisible(sections, "experience") && (
-              <>
-                <Experiences experiences={content.experiences} />
-                <Separator />
-              </>
-            )}
-
-          {content.education.length > 0 &&
-            isHomeSectionVisible(sections, "education") && (
-              <>
-                <Education items={content.education} />
-                <Separator />
-              </>
-            )}
-
-          {content.projects.length > 0 &&
-            isHomeSectionVisible(sections, "projects") && (
-              <>
-                <Projects projects={content.projects} />
-                <Separator />
-              </>
-            )}
-
-          {hasRecognition && (
-            <>
-              <Recognition entries={recognition} />
-              <Separator />
-            </>
-          )}
-
-          {features.sponsors && hasHomeSponsors && (
-            <Sponsors
-              sponsors={homeSponsors.length ? homeSponsors : undefined}
-            />
-          )}
+            return (
+              <Fragment key={section.id}>
+                {sectionContent}
+                {index < homeSectionLayout.length - 1 && <Separator />}
+              </Fragment>
+            )
+          })}
         </div>
       </div>
     </>

@@ -27,6 +27,7 @@ export async function ExperienceItem({
     <div
       id={`experience-${experience.id}`}
       className="group/experience screen-line-bottom scroll-mt-14 space-y-4 py-4"
+      data-cover-interactive
     >
       <div className="flex items-start gap-3 sm:items-center">
         <div className="flex size-6 shrink-0 items-center justify-center select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5">
@@ -39,7 +40,7 @@ export async function ExperienceItem({
               width={24}
               height={24}
               quality={100}
-              className="rounded-full grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] group-hover/experience:grayscale-0"
+              className="cover-media rounded-full"
               unoptimized
               aria-hidden
             />

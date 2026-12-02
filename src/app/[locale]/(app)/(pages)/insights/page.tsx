@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getPageMetadata, localizedPath } from "@/i18n/metadata"
+import { getCustomPageMetadata, localizedPath } from "@/i18n/metadata"
 import { routing } from "@/i18n/routing"
 import { formatDate, toFormatLocale } from "@/utils/format"
 import { format } from "date-fns"
@@ -17,6 +17,7 @@ import {
   PageHeadingTagline,
   PageHeadingTitle,
 } from "@/components/page-heading"
+import { getPageSeo } from "@/features/page-text/data/queries"
 import {
   InsightsChart,
   InsightsChartSkeleton,
@@ -39,7 +40,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  return getPageMetadata(locale, "/insights", "insights")
+  const copy = await getPageSeo("insights", locale)
+  return getCustomPageMetadata(locale, "/insights", copy)
 }
 
 export default async function InsightsPage({

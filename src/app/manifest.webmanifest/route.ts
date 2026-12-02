@@ -12,25 +12,25 @@ export async function GET() {
     description: site?.manifestDescription || SITE_INFO.description,
     icons: [
       {
-        src: "/brand/icon.svg",
-        type: "image/svg+xml",
-        sizes: "any",
+        src: site?.icon192Url || "/brand/icon.svg",
+        type: site?.icon192Url ? "image/png" : "image/svg+xml",
+        sizes: site?.icon192Url ? "192x192" : "any",
         purpose: "any",
       },
       {
-        src: "/brand/icon-192.png",
+        src: site?.icon192Url || "/brand/icon-192.png",
         type: "image/png",
         sizes: "192x192",
         purpose: "any",
       },
       {
-        src: "/brand/icon-512.png",
+        src: site?.icon512Url || "/brand/icon-512.png",
         type: "image/png",
         sizes: "512x512",
         purpose: "any",
       },
       {
-        src: "/brand/maskable-512.png",
+        src: site?.maskableUrl || "/brand/maskable-512.png",
         type: "image/png",
         sizes: "512x512",
         purpose: "maskable",
@@ -40,6 +40,9 @@ export async function GET() {
     start_url: "/?utm_source=pwa",
     display: "standalone",
     scope: "/",
+    theme_color: site?.manifestThemeColor || "#ffffff",
+    background_color: site?.manifestBackgroundColor || "#09090b",
+    lang: site?.manifestLang || "zh-CN",
   }
 
   return Response.json(manifest, {

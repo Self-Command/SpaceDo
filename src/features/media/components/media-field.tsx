@@ -21,6 +21,8 @@ type MediaFieldProps = {
   className?: string
   /** Shape of the preview, e.g. round for avatars. */
   previewClassName?: string
+  /** Preview frame orientation. Defaults to a square thumbnail. */
+  previewLayout?: "square" | "landscape"
 }
 
 /** Form control that holds one file from the media library. */
@@ -31,6 +33,7 @@ export function MediaField({
   id,
   className,
   previewClassName,
+  previewLayout = "square",
 }: MediaFieldProps) {
   const t = useTranslations("admin")
   const [open, setOpen] = useState(false)
@@ -47,7 +50,8 @@ export function MediaField({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "size-16 shrink-0 overflow-hidden rounded-lg border border-line outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          "shrink-0 overflow-hidden rounded-lg border border-line outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          previewLayout === "landscape" ? "aspect-1200/630 w-40" : "size-16",
           previewClassName
         )}
         aria-label={value ? t("media.change") : t("media.choose")}

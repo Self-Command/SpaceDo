@@ -62,8 +62,16 @@ export async function Blocks({ locale }: { locale: "zh" | "en" }) {
                   block={block}
                   headingAs="h3"
                   locale={locale}
-                  title={item?.title ?? block.title}
-                  description={item?.description ?? block.description}
+                  title={
+                    block.hasTitleOverride
+                      ? block.title
+                      : (item?.title ?? block.title)
+                  }
+                  description={
+                    block.hasDescriptionOverride
+                      ? block.description
+                      : (item?.description ?? block.description)
+                  }
                 />
               </li>
             )

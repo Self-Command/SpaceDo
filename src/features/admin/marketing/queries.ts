@@ -8,8 +8,11 @@ import {
   testimonial,
   timelineMilestone,
 } from "@/db/schema/marketing"
+import type { AppLocale } from "@/i18n/routing"
 import { asc } from "drizzle-orm"
 
+import { getBlocks } from "@/features/blocks/data/blocks"
+import { getComponentDocs } from "@/features/doc/data/documents"
 import { getMediaItemsByIds } from "@/features/media/data/media"
 import type { MediaItem } from "@/features/media/types"
 
@@ -31,12 +34,31 @@ export type RegistryOverrideAdminRow = typeof registryOverride.$inferSelect & {
   preview: MediaItem | null
 }
 
+export type RegistryCatalogAdminRow = {
+  category: string
+  description: string
+  enabled: boolean
+  href: string
+  id: string | null
+  kind: "block" | "component"
+  locale: AppLocale
+  name: string
+  preview: MediaItem | null
+  previewMediaId: string | null
+  sortOrder: number
+  sourceCategory: string
+  sourceDescription: string
+  sourceTitle: string
+  title: string
+}
+
 export async function getMarketingForAdmin(): Promise<{
   testimonials: TestimonialAdminRow[]
   timeline: TimelineAdminRow[]
   sponsors: SponsorAdminRow[]
   crafts: CraftAdminRow[]
   registry: RegistryOverrideAdminRow[]
+  registryCatalog: RegistryCatalogAdminRow[]
 }> {
   const db = getDb()
   const [testimonials, timeline, sponsors, crafts, registry] =
@@ -61,6 +83,52 @@ export async function getMarketingForAdmin(): Promise<{
     ...registry.map((row) => row.previewMediaId),
   ])
 
+  const overrideMap = new Map(
+    registry.map((row) => [`${row.kind}:${row.name}:${row.locale}`, row])
+  )
+  const sourceRows = (["zh", "en"] as const).flatMap((locale) => [
+    ...getBlocks().map((block) => ({
+      category: block.categories?.[0] ?? "",
+      description: block.description ?? "",
+      kind: "block" as const,
+      locale,
+      name: block.name,
+      title: block.title ?? block.name,
+    })),
+    ...getComponentDocs(locale).map((doc) => ({
+      category: doc.metadata.category ?? "",
+      description: doc.metadata.description ?? "",
+      kind: "component" as const,
+      locale,
+      name: doc.slug,
+      title: doc.metadata.title,
+    })),
+  ])
+  const registryCatalog = sourceRows.map((source, index) => {
+    const override = overrideMap.get(
+      `${source.kind}:${source.name}:${source.locale}`
+    )
+    const preview = override?.previewMediaId
+      ? (media.get(override.previewMediaId) ?? null)
+      : null
+
+    return {
+      ...source,
+      category: override?.category || source.category,
+      description: override?.description || source.description,
+      enabled: override?.enabled ?? true,
+      href: override?.href ?? "",
+      id: override?.id ?? null,
+      preview,
+      previewMediaId: override?.previewMediaId ?? null,
+      sortOrder: override?.sortOrder ?? index,
+      sourceCategory: source.category,
+      sourceDescription: source.description,
+      sourceTitle: source.title,
+      title: override?.title || source.title,
+    } satisfies RegistryCatalogAdminRow
+  })
+
   return {
     testimonials: testimonials.map((row) => ({
       ...row,
@@ -81,5 +149,6 @@ export async function getMarketingForAdmin(): Promise<{
         ? (media.get(row.previewMediaId) ?? null)
         : null,
     })),
+    registryCatalog,
   }
 }

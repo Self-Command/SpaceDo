@@ -5,7 +5,7 @@ export { BRAND_NAME }
 // A system stack, not the site webfont: the exported SVG string is pasted
 // outside the site, where the webfont is not available.
 export const WORDMARK_FONT_FAMILY =
-  "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+  "var(--font-logo, ui-sans-serif), system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 const VIEWBOX_WIDTH = 2048
 const VIEWBOX_HEIGHT = 256
@@ -25,7 +25,7 @@ export function BrandWordmark(props: React.ComponentProps<"svg">) {
         x={VIEWBOX_WIDTH / 2}
         y={VIEWBOX_HEIGHT / 2}
         fill="currentColor"
-        fontFamily={WORDMARK_FONT_FAMILY}
+        style={{ fontFamily: WORDMARK_FONT_FAMILY }}
         fontSize={FONT_SIZE}
         fontWeight={600}
         textAnchor="middle"

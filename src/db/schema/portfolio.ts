@@ -69,7 +69,10 @@ export const profile = pgTable("profile", {
   ...timestamps,
 })
 
-export type HomeSectionsSettings = Record<string, boolean>
+export type HomeSectionsSettings = Record<
+  string,
+  boolean | string[] | undefined
+>
 
 /** Site-wide texts edited in the admin SEO section; empty means default. */
 export type SiteSeoSettings = {
@@ -77,6 +80,23 @@ export type SiteSeoSettings = {
   manifestShortName?: string
   manifestDescription?: string
   llmsIntro?: string
+  siteTitleZh?: string
+  siteTitleEn?: string
+  siteDescriptionZh?: string
+  siteDescriptionEn?: string
+  siteKeywordsZh?: string
+  siteKeywordsEn?: string
+  faviconUrl?: string
+  icon192Url?: string
+  icon512Url?: string
+  maskableUrl?: string
+  appleTouchUrl?: string
+  ogImageUrl?: string
+  ogFallbackUrl?: string
+  manifestThemeColor?: string
+  manifestBackgroundColor?: string
+  manifestLang?: string
+  robotsNoindex?: string
 }
 
 export const siteSettings = pgTable("site_settings", {

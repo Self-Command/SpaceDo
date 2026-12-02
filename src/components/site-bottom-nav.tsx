@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic"
 import { getTranslations } from "next-intl/server"
 
+import { isNavEnabled } from "@/config/features"
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
 import blocks from "@/registry/__blocks__.json"
@@ -11,7 +12,10 @@ import {
   getPublicBookmarks,
   getPublicSocialLinks,
 } from "@/features/content/public-content"
-import { getPublicNavigation } from "@/features/content/site-config-content"
+import {
+  getPublicFeatureFlags,
+  getPublicNavigation,
+} from "@/features/content/site-config-content"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
 
@@ -20,22 +24,26 @@ const NavMobile = dynamic(() => import("@/components/nav-mobile"))
 
 export async function SiteBottomNav({ locale }: { locale: "zh" | "en" }) {
   const t = await getTranslations({ locale, namespace: "nav" })
-  const [blogDocs, bookmarkItems, socialLinks, navigation] = await Promise.all([
-    getPublicBlogPosts(locale),
-    getPublicBookmarks(locale),
-    getPublicSocialLinks(),
-    getPublicNavigation(),
-  ])
+  const [blogDocs, bookmarkItems, socialLinks, navigation, features] =
+    await Promise.all([
+      getPublicBlogPosts(locale),
+      getPublicBookmarks(locale),
+      getPublicSocialLinks(),
+      getPublicNavigation(locale),
+      getPublicFeatureFlags(),
+    ])
   const docs = [
     ...getAllDocs(locale).filter(
       (doc) => doc.metadata.category === "components"
     ),
     ...blogDocs,
   ]
-  const mobileNav = navigation.mobile.map(({ key, href, title }) => ({
-    title: title ?? t(key),
-    href,
-  }))
+  const mobileNav = navigation.mobile
+    .filter(({ key }) => isNavEnabled(key, features))
+    .map(({ key, href, title }) => ({
+      title: title ?? t(key),
+      href,
+    }))
 
   // Minimize data serialized to client component - only send necessary fields
   const docPreviews: DocPreview[] = docs.map((doc) => ({
@@ -63,6 +71,7 @@ export async function SiteBottomNav({ locale }: { locale: "zh" | "en" }) {
         blocks={blocks}
         bookmarks={bookmarkPreviews}
         socialLinks={socialLinks}
+        features={features}
       />
       <Separator
         orientation="vertical"

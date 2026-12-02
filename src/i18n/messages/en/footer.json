@@ -19,5 +19,6 @@
   "unavailable": "unavailable",
   "local": "Local",
   "production": "Production",
-  "preview": "Preview"
+  "preview": "Preview",
+  "custom": "Custom"
 }

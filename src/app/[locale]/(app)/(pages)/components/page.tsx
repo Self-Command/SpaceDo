@@ -1,5 +1,6 @@
 import type { Metadata, Route } from "next"
 import Link from "next/link"
+import { getCustomPageMetadata } from "@/i18n/metadata"
 import { localizedPath } from "@/i18n/path"
 import { addQueryParams } from "@/utils/url"
 import { Grip, LayoutDashboard } from "lucide-react"
@@ -9,7 +10,7 @@ import type { CollectionPage, WithContext } from "schema-dts"
 import { AD_PLACEMENTS, CARBON_ADS } from "@/config/ads"
 import { getWebsiteJsonLdId } from "@/config/json-ld"
 import { registryConfig } from "@/config/registry"
-import { UTM_PARAMS, X_HANDLE } from "@/config/site"
+import { UTM_PARAMS } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -27,8 +28,11 @@ import {
 } from "@/components/page-heading"
 import { RegistryCommandAnimated } from "@/components/registry-command-animated"
 import { RegistryHealth } from "@/components/registry-health"
-import { getPublicComponentDocs } from "@/features/content/registry-content"
-import type { Doc } from "@/features/doc/types/document"
+import {
+  getPublicComponentDocs,
+  type PublicComponentDoc,
+} from "@/features/content/registry-content"
+import { getPageSeo } from "@/features/page-text/data/queries"
 
 import { ComponentBenefits } from "./component-benefits"
 import {
@@ -39,38 +43,8 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
-  const t = await getTranslations("componentsUi.page")
-  const title = t("title")
-  const description = t("description")
-  const path = localizedPath(locale, "/components")
-  const ogImage = localizedPath(
-    locale,
-    `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-  )
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: path,
-    },
-    openGraph: {
-      url: path,
-      type: "website",
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: X_HANDLE,
-      creator: X_HANDLE,
-      images: [ogImage],
-    },
-  }
+  const copy = await getPageSeo("components", locale)
+  return getCustomPageMetadata(locale, "/components", copy)
 }
 
 function getCollectionPageJsonLd(
@@ -103,13 +77,7 @@ function getCollectionPageJsonLd(
 export default async function Page() {
   const locale = await getLocale()
   const t = await getTranslations("componentsUi")
-  const allComponents = (await getPublicComponentDocs(locale))
-    .slice()
-    .sort((a, b) =>
-      a.metadata.title.localeCompare(b.metadata.title, "en", {
-        sensitivity: "base",
-      })
-    )
+  const allComponents = await getPublicComponentDocs(locale)
 
   const trustedRegistryUrl = addQueryParams(
     "https://ui.shadcn.com/docs/directory",
@@ -248,7 +216,7 @@ function ComponentList({
   showNew = true,
   showAds = false,
 }: {
-  items: Doc[]
+  items: PublicComponentDoc[]
   showNew?: boolean
   showAds?: boolean
 }) {
@@ -268,7 +236,9 @@ function ComponentList({
 
         {items.map((c) => (
           <li key={c.slug} className="screen-line-bottom">
-            <ComponentItem href={`/components/${c.slug}` as Route}>
+            <ComponentItem
+              href={(c.overrideHref ?? `/components/${c.slug}`) as Route}
+            >
               <ComponentItemTitle as="h3">
                 {c.metadata.title}
               </ComponentItemTitle>

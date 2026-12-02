@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next"
 import { getLanguageAlternates, localizedPath } from "@/i18n/metadata"
 
-import { FEATURES } from "@/config/features"
 import { blockCategories } from "@/config/registry"
 import { SITE_INFO } from "@/config/site"
-import { getAllBlockStaticParams } from "@/lib/blocks"
 import { getPublicBlogPosts } from "@/features/content/public-content"
-import { getComponentDocs } from "@/features/doc/data/documents"
+import {
+  getPublicBlocks,
+  getPublicComponentDocs,
+} from "@/features/content/registry-content"
+import { getPublicFeatureFlags } from "@/features/content/site-config-content"
 
 export const revalidate = 300
 export const dynamic = "force-dynamic"
@@ -14,8 +16,9 @@ export const dynamic = "force-dynamic"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString()
   const locales = ["zh", "en"] as const
+  const features = await getPublicFeatureFlags()
 
-  const posts = FEATURES.blog
+  const posts = features.blog
     ? mergeLocalizedDocs(
         (
           await Promise.all(
@@ -31,46 +34,63 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
     : []
 
-  const components = FEATURES.components
+  const components = features.components
     ? mergeLocalizedDocs(
-        locales.flatMap((locale) =>
-          getComponentDocs(locale).map((post) => ({
-            slug: post.slug,
-            lastModified: post.metadata.updatedAt,
-          }))
-        ),
+        (
+          await Promise.all(
+            locales.map(async (locale) =>
+              (await getPublicComponentDocs(locale)).map((post) => ({
+                slug: post.slug,
+                lastModified: post.metadata.updatedAt,
+              }))
+            )
+          )
+        ).flat(),
         "/components"
       )
     : []
 
-  const blockCategoryPages = FEATURES.blocks
+  const blockCategoryPages = features.blocks
     ? blockCategories.map((category) => ({
         path: `/blocks/${category.name}`,
         lastModified: now,
       }))
     : []
 
-  const blocks = FEATURES.blocks
-    ? (await getAllBlockStaticParams()).map(({ category, name }) => ({
-        path: `/blocks/${category}/${name}`,
-        lastModified: now,
-      }))
+  const blocks = features.blocks
+    ? [
+        ...new Map(
+          (
+            await Promise.all(
+              locales.map(async (locale) => getPublicBlocks(locale))
+            )
+          )
+            .flat()
+            .map((block) => [
+              `${block.categories?.[0] ?? "marketing"}/${block.name}`,
+              {
+                path: `/blocks/${block.categories?.[0] ?? "marketing"}/${block.name}`,
+                lastModified: now,
+              },
+            ])
+        ).values(),
+      ]
     : []
 
   const routes = [
     "",
-    ...(FEATURES.blog ? ["/blog"] : []),
-    ...(FEATURES.components ? ["/components", "/components/showcase"] : []),
-    ...(FEATURES.blocks ? ["/blocks"] : []),
-    ...(FEATURES.craft ? ["/craft"] : []),
-    ...(FEATURES.wakatime ? ["/stats"] : []),
-    ...(FEATURES.resume ? ["/resume"] : []),
-    ...(FEATURES.chat ? ["/chat"] : []),
-    ...(FEATURES.bookmarks ? ["/bookmarks"] : []),
-    ...(FEATURES.insights ? ["/insights"] : []),
-    ...(FEATURES.sponsors ? ["/sponsors"] : []),
-    ...(FEATURES.testimonials ? ["/testimonials"] : []),
-    ...(FEATURES.timeline ? ["/timeline"] : []),
+    ...(features.blog ? ["/blog"] : []),
+    ...(features.components ? ["/components", "/components/showcase"] : []),
+    ...(features.blocks ? ["/blocks"] : []),
+    ...(features.craft ? ["/craft"] : []),
+    ...(features.wakatime ? ["/stats"] : []),
+    ...(features.resume ? ["/resume"] : []),
+    ...(features.chat ? ["/chat"] : []),
+    ...(features.bookmarks ? ["/bookmarks"] : []),
+    ...(features.insights ? ["/insights"] : []),
+    ...(features.sponsors ? ["/sponsors"] : []),
+    ...(features.testimonials ? ["/testimonials"] : []),
+    ...(features.timeline ? ["/timeline"] : []),
   ].map((route) => ({
     path: route,
     lastModified: now,
@@ -85,7 +105,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   return paths.flatMap(({ path, lastModified }) => {
-    const languages = getLanguageAlternates(path || "/")
+    const languages = Object.fromEntries(
+      Object.entries(getLanguageAlternates(path || "/")).map(
+        ([locale, href]) => [locale, `${SITE_INFO.url}${href}`]
+      )
+    )
 
     return locales.map((locale) => ({
       url: `${SITE_INFO.url}${localizedPath(locale, path || "/")}`,

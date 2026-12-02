@@ -50,6 +50,8 @@ function pathFor(page: SeoPageId, locale: Locale, slug?: string) {
       return "/bookmarks"
     case "notFound":
       return "/a-missing-page"
+    default:
+      return `/${page}`
   }
 }
 

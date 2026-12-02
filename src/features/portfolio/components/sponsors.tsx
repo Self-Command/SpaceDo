@@ -25,7 +25,7 @@ export async function Sponsors({
 } = {}) {
   const t = await getTranslations("home")
   const a11y = await getTranslations("a11y")
-  const featured = (sponsors?.length ? sponsors : SPONSORS).filter((sponsor) =>
+  const featured = (sponsors ?? SPONSORS).filter((sponsor) =>
     FEATURED_TIERS.has(sponsor.tier)
   )
 

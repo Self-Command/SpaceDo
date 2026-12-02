@@ -4,13 +4,19 @@ import { ProgressProvider } from "@bprogress/next/app"
 import { Provider as JotaiProvider } from "jotai"
 import { ThemeProvider } from "next-themes"
 
-import { FEATURES } from "@/config/features"
+import { FEATURES, type FeatureFlags } from "@/config/features"
 import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
 import { LinkClickSound } from "@/components/link-click-sound"
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  features = FEATURES,
+}: {
+  children: React.ReactNode
+  features?: FeatureFlags
+}) {
   return (
     <JotaiProvider>
       <ThemeProvider
@@ -30,7 +36,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <TooltipProvider>{children}</TooltipProvider>
 
           <KeyboardShortcuts />
-          {FEATURES.sound && <LinkClickSound />}
+          {features.sound && <LinkClickSound />}
         </ProgressProvider>
 
         <Toaster />

@@ -94,6 +94,63 @@ export const MOBILE_NAV: SiteNavItem[] = [
   ...MORE_NAV,
 ]
 
+export type SiteHeaderActionKey =
+  | "command"
+  | "github"
+  | "language"
+  | "sound"
+  | "theme"
+
+export type SiteHeaderAction = {
+  key: SiteHeaderActionKey
+}
+
+export const HEADER_ACTIONS: SiteHeaderAction[] = [
+  { key: "command" },
+  { key: "github" },
+  { key: "language" },
+  { key: "sound" },
+  { key: "theme" },
+]
+
+export type SiteFooterItemKey =
+  | "craftedBy"
+  | "build"
+  | "date"
+  | "registry"
+  | "deployedOn"
+  | "sourceCode"
+  | "license"
+  | "typeface"
+  | "stack"
+  | "analytics"
+  | "forAgents"
+  | "inspiredBy"
+  | "links"
+  | "approvedBy"
+  | "custom"
+
+export type SiteFooterItem = {
+  key: SiteFooterItemKey
+}
+
+export const FOOTER_ITEMS: SiteFooterItem[] = [
+  { key: "craftedBy" },
+  { key: "build" },
+  { key: "date" },
+  { key: "registry" },
+  { key: "deployedOn" },
+  { key: "sourceCode" },
+  { key: "license" },
+  { key: "typeface" },
+  { key: "stack" },
+  { key: "analytics" },
+  { key: "forAgents" },
+  { key: "inspiredBy" },
+  { key: "links" },
+  { key: "approvedBy" },
+]
+
 export const X_HANDLE = SOCIAL.x.handle
 export const GITHUB_USERNAME = SOCIAL.github.handle
 export const SOURCE_CODE_GITHUB_REPO = "Self-Command/SpaceDo"

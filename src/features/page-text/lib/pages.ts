@@ -88,6 +88,48 @@ function bookmarksDefaults(locale: Locale): SeoTemplate {
   })
 }
 
+function metadataDefaults(
+  locale: Locale,
+  key:
+    | "blocks"
+    | "components"
+    | "craft"
+    | "insights"
+    | "testimonials"
+    | "timeline"
+): SeoTemplate {
+  const messages = getMessages(locale)
+  const copy = messages.metadata[key]
+  return texts({
+    title: copy.title,
+    description: copy.description,
+  })
+}
+
+function sponsorsDefaults(locale: Locale): SeoTemplate {
+  const messages = getMessages(locale)
+  return texts({
+    title: messages.componentsUi.sponsors.title,
+    description: messages.componentsUi.sponsors.description,
+  })
+}
+
+function statsDefaults(locale: Locale): SeoTemplate {
+  const messages = getMessages(locale)
+  return texts({
+    title: messages.wakatime.meta.title,
+    description: messages.wakatime.meta.description,
+  })
+}
+
+function chatDefaults(locale: Locale): SeoTemplate {
+  const messages = getMessages(locale)
+  return texts({
+    title: messages.chat.meta.title,
+    description: messages.chat.meta.description,
+  })
+}
+
 /**
  * Pages whose texts can be edited in the admin, in the order they are
  * listed there. The defaults reproduce the original texts.
@@ -142,6 +184,114 @@ export const SEO_PAGES = [
     defaults: {
       zh: texts({ title: "页面不存在 – {name}" }),
       en: texts({ title: "Page Not Found – {name}" }),
+    },
+  },
+  {
+    id: "craft",
+    label: "Craft",
+    path: "/craft",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: metadataDefaults("zh", "craft"),
+      en: metadataDefaults("en", "craft"),
+    },
+  },
+  {
+    id: "insights",
+    label: "Insights",
+    path: "/insights",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: metadataDefaults("zh", "insights"),
+      en: metadataDefaults("en", "insights"),
+    },
+  },
+  {
+    id: "testimonials",
+    label: "Testimonials",
+    path: "/testimonials",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: metadataDefaults("zh", "testimonials"),
+      en: metadataDefaults("en", "testimonials"),
+    },
+  },
+  {
+    id: "timeline",
+    label: "Timeline",
+    path: "/timeline",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: metadataDefaults("zh", "timeline"),
+      en: metadataDefaults("en", "timeline"),
+    },
+  },
+  {
+    id: "blocks",
+    label: "Blocks",
+    path: "/blocks",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: metadataDefaults("zh", "blocks"),
+      en: metadataDefaults("en", "blocks"),
+    },
+  },
+  {
+    id: "components",
+    label: "Components",
+    path: "/components",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: metadataDefaults("zh", "components"),
+      en: metadataDefaults("en", "components"),
+    },
+  },
+  {
+    id: "sponsors",
+    label: "Sponsors",
+    path: "/sponsors",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: sponsorsDefaults("zh"),
+      en: sponsorsDefaults("en"),
+    },
+  },
+  {
+    id: "stats",
+    label: "Stats",
+    path: "/stats",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: statsDefaults("zh"),
+      en: statsDefaults("en"),
+    },
+  },
+  {
+    id: "chat",
+    label: "Chat",
+    path: "/chat",
+    locales: LOCALES,
+    variables: PROFILE_VARIABLES,
+    onPage: false,
+    defaults: {
+      zh: chatDefaults("zh"),
+      en: chatDefaults("en"),
     },
   },
 ] as const satisfies readonly SeoPageConfig[]

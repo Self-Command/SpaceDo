@@ -14,7 +14,7 @@ SpaceDo 是 BY9700 的个人作品集、写作空间和内容管理系统。站�
 - PostgreSQL CMS，覆盖主页内容、博客、媒体、页面文案和站点设置
 - 完整运营后台：推荐语、时间线、赞助、Craft、Blocks/Components 元数据、简历、统计、问答和 Site Control
 - Plate 编辑器，支持 Markdown 快捷语法、斜杠命令、表格、媒体、评论和协作扩展
-- Plate 官方 AI 菜单，通过服务端 OpenRouter 路由提供改写、续写、翻译、摘要等能力
+- assistant-ui AI 写作助手，支持流式对话、选区上下文、修改预览、人工确认、停止和重试
 - 博客双语版本、草稿/发布状态、封面、置顶、Slug 和描述
 - 媒体库、引用追踪、上传和 `/media/<key>` 文件服务
 - SEO、OpenGraph、RSS、Sitemap、`llms.txt`、逐页 Markdown 输出和 vCard
@@ -24,7 +24,7 @@ SpaceDo 是 BY9700 的个人作品集、写作空间和内容管理系统。站�
 
 - Next.js 16 App Router、React 19、TypeScript
 - Tailwind CSS v4、shadcn/ui、Radix UI
-- Plate 53.5、Plate AI、Markdown、Slash、Autoformat
+- Plate 53.5、assistant-ui、Vercel AI SDK、Markdown、Slash、Autoformat
 - Drizzle ORM、PostgreSQL
 - Better Auth、GitHub OAuth
 - Vercel AI SDK、OpenRouter

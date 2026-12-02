@@ -32,14 +32,26 @@ Their personal content, credentials, images, and resumes were not copied.
 
 ## Plate Editor
 
-The admin rich-text editor and AI writing menu use the MIT-licensed
+The admin rich-text editor uses the MIT-licensed
 [Plate](https://platejs.org) editor and its official registry components.
 
 - Source: `https://github.com/udecode/plate`
 - Release used: `v53.5.2`
 - Commit: `7e03dbf6a3998ab752372edcaaf17f2cecdcbbc7`
-- Included packages: Plate core, Plate AI, SlashCommand, Autoformat, Markdown,
+- Included packages: Plate core, SlashCommand, Autoformat, Markdown,
   Media, Table, Suggestion, Comments and the official editor registry kits.
 
 Only import paths, the project's Markdown persistence, admin authentication,
-OpenRouter provider configuration, locale copy and form integration are adapted.
+locale copy and form integration are adapted.
+
+## assistant-ui
+
+The AI writing panel uses the MIT-licensed
+[assistant-ui](https://github.com/assistant-ui/assistant-ui) React registry
+components and runtime.
+
+- Source: `https://github.com/assistant-ui/assistant-ui`
+- Included packages: `@assistant-ui/react`, `@assistant-ui/ai-sdk`,
+  `@assistant-ui/react-markdown`
+- The editor remains Plate. assistant-ui supplies the chat surface, streaming
+  state, tool-call rendering and approval flow.

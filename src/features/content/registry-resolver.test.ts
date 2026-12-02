@@ -1,0 +1,129 @@
+import { describe, expect, it } from "vitest"
+
+import type { Block } from "@/features/blocks/data/blocks"
+import type { Doc } from "@/features/doc/types/document"
+
+import {
+  resolvePublicBlocks,
+  resolvePublicComponentDocs,
+  type RegistryOverrideLike,
+} from "./registry-resolver"
+
+function block(name: string, title: string): Block {
+  return {
+    categories: ["marketing"],
+    description: `${title} source`,
+    name,
+    title,
+  } as Block
+}
+
+function doc(slug: string, title: string): Doc {
+  return {
+    content: "",
+    metadata: {
+      category: "components",
+      createdAt: "2026-01-01",
+      description: `${title} source`,
+      title,
+      updatedAt: "2026-01-01",
+    },
+    slug,
+  }
+}
+
+function override(
+  name: string,
+  input: Partial<RegistryOverrideLike> = {}
+): RegistryOverrideLike {
+  return {
+    category: "",
+    description: "",
+    enabled: true,
+    href: "",
+    name,
+    previewMediaId: null,
+    sortOrder: 0,
+    title: "",
+    updatedAt: "2026-01-01T00:00:00.000Z",
+    ...input,
+  }
+}
+
+describe("registry public resolver", () => {
+  it("hides disabled blocks and applies order", () => {
+    const result = resolvePublicBlocks(
+      [block("a", "A"), block("b", "B"), block("c", "C")],
+      [
+        override("a", { sortOrder: 2 }),
+        override("b", { enabled: false }),
+        override("c", { sortOrder: 1 }),
+      ]
+    )
+
+    expect(result.map((item) => item.name)).toEqual(["c", "a"])
+  })
+
+  it("applies title, description, href and preview to blocks", () => {
+    const [result] = resolvePublicBlocks(
+      [block("a", "A")],
+      [
+        override("a", {
+          category: "application",
+          description: "New description",
+          href: "/custom",
+          previewMediaId: "media-1",
+          title: "New title",
+        }),
+      ],
+      new Map([["media-1", { key: "preview.png" }]])
+    )
+
+    expect(result).toMatchObject({
+      categories: ["application"],
+      description: "New description",
+      hasDescriptionOverride: true,
+      hasTitleOverride: true,
+      overrideHref: "/custom",
+      overridePreviewUrl: "/media/preview.png",
+      title: "New title",
+    })
+  })
+
+  it("uses the newest duplicate override deterministically", () => {
+    const [result] = resolvePublicBlocks(
+      [block("a", "A")],
+      [
+        override("a", {
+          title: "Older",
+          updatedAt: "2026-01-01T00:00:00.000Z",
+        }),
+        override("a", {
+          title: "Newer",
+          updatedAt: "2026-02-01T00:00:00.000Z",
+        }),
+      ]
+    )
+
+    expect(result.title).toBe("Newer")
+  })
+
+  it("applies component metadata, href and order", () => {
+    const result = resolvePublicComponentDocs(
+      [doc("a", "A"), doc("b", "B")],
+      [
+        override("a", { href: "/external-a", sortOrder: 2 }),
+        override("b", { title: "B override", sortOrder: 1 }),
+      ]
+    )
+
+    expect(result[0]).toMatchObject({
+      metadata: { title: "B override" },
+      slug: "b",
+    })
+    expect(result[1]).toMatchObject({
+      overrideHref: "/external-a",
+      slug: "a",
+    })
+  })
+})

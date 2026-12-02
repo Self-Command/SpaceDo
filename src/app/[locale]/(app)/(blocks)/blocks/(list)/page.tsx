@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import {
+  getCustomPageMetadata,
   getMetadataCopy,
-  getPageMetadata,
   localizedPath,
 } from "@/i18n/metadata"
 import { routing } from "@/i18n/routing"
@@ -15,8 +15,9 @@ import { getWebsiteJsonLdId } from "@/config/json-ld"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
-import type { Block } from "@/features/blocks/data/blocks"
 import { getPublicBlocks } from "@/features/content/registry-content"
+import type { PublicBlock } from "@/features/content/registry-content"
+import { getPageSeo } from "@/features/page-text/data/queries"
 
 export const dynamic = "force-static"
 export const revalidate = false
@@ -26,11 +27,12 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/blocks">): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  return getPageMetadata(locale, "/blocks", "blocks")
+  const copy = await getPageSeo("blocks", locale)
+  return getCustomPageMetadata(locale, "/blocks", copy)
 }
 
 function getCollectionPageJsonLd(
-  blocks: Block[],
+  blocks: PublicBlock[],
   copy: { description: string; title: string },
   locale: "zh" | "en"
 ): WithContext<CollectionPage> {
@@ -53,7 +55,7 @@ function getCollectionPageJsonLd(
         url: absoluteUrl(
           localizedPath(
             locale,
-            `/blocks/${block.categories?.[0]}/${block.name}`
+            `/blocks/${block.sourceCategories?.[0] ?? block.categories?.[0]}/${block.name}`
           )
         ),
       })),

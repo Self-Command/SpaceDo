@@ -5,8 +5,8 @@ import { normalizeStaticValue } from "platejs"
 import { Plate, usePlateEditor } from "platejs/react"
 
 import { EditorKit } from "@/registry/blocks/editor-ai/components/editor/editor-kit"
-import { SettingsDialog } from "@/registry/components/editor/settings-dialog"
 import { Editor, EditorContainer } from "@/registry/ui/editor"
+import { AIEditorAssistantProvider } from "@/features/admin/editor-ai/ai-assistant-provider"
 
 export function PlateEditor() {
   const editor = usePlateEditor({
@@ -15,13 +15,13 @@ export function PlateEditor() {
   })
 
   return (
-    <Plate editor={editor}>
-      <EditorContainer>
-        <Editor variant="demo" />
-      </EditorContainer>
-
-      <SettingsDialog />
-    </Plate>
+    <AIEditorAssistantProvider editor={editor}>
+      <Plate editor={editor}>
+        <EditorContainer>
+          <Editor variant="demo" />
+        </EditorContainer>
+      </Plate>
+    </AIEditorAssistantProvider>
   )
 }
 

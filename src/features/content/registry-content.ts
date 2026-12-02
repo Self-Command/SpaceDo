@@ -5,12 +5,22 @@ import { registryOverride } from "@/db/schema/marketing"
 import type { AppLocale } from "@/i18n/routing"
 import { and, asc, eq } from "drizzle-orm"
 
-import type { Block } from "@/features/blocks/data/blocks"
 import { getBlocks } from "@/features/blocks/data/blocks"
 import { getComponentDocs } from "@/features/doc/data/documents"
-import type { Doc } from "@/features/doc/types/document"
+import { getMediaItemsByIds } from "@/features/media/data/media"
+
+import {
+  dedupeOverrides,
+  resolvePublicBlocks,
+  resolvePublicComponentDocs,
+  type PreviewLookup,
+  type PublicBlock,
+  type PublicComponentDoc,
+  type RegistryOverrideLike,
+} from "./registry-resolver"
 
 export type RegistryOverride = typeof registryOverride.$inferSelect
+export type { PublicBlock, PublicComponentDoc }
 
 async function getOverrides(locale: AppLocale, kind: "block" | "component") {
   try {
@@ -20,8 +30,7 @@ async function getOverrides(locale: AppLocale, kind: "block" | "component") {
       .where(
         and(
           eq(registryOverride.locale, locale),
-          eq(registryOverride.kind, kind),
-          eq(registryOverride.enabled, true)
+          eq(registryOverride.kind, kind)
         )
       )
       .orderBy(asc(registryOverride.sortOrder))
@@ -30,51 +39,53 @@ async function getOverrides(locale: AppLocale, kind: "block" | "component") {
   }
 }
 
-function applyBlockOverride(block: Block, override?: RegistryOverride): Block {
-  if (!override) return block
+async function getPreviewUrls(
+  overrides: RegistryOverride[]
+): Promise<PreviewLookup> {
+  const ids = overrides
+    .map((override) => override.previewMediaId)
+    .filter((id): id is string => Boolean(id))
 
-  return {
-    ...block,
-    title: override.title || block.title,
-    description: override.description || block.description,
-    categories: override.category ? [override.category] : block.categories,
+  if (ids.length === 0) return new Map<string, { key: string }>()
+
+  try {
+    return await getMediaItemsByIds(ids)
+  } catch {
+    return new Map<string, { key: string }>()
   }
 }
 
 export async function getPublicBlocks(
   locale: AppLocale,
   category?: string
-): Promise<Block[]> {
-  const blocks = getBlocks(category)
+): Promise<PublicBlock[]> {
+  const blocks = getBlocks()
   const overrides = await getOverrides(locale, "block")
-  const map = new Map(overrides.map((override) => [override.name, override]))
+  const map = dedupeOverrides(overrides)
+  const previews = await getPreviewUrls([...map.values()])
 
-  return blocks
-    .filter((block) => map.get(block.name)?.enabled !== false)
-    .map((block) => applyBlockOverride(block, map.get(block.name)))
+  const resolved = resolvePublicBlocks(
+    blocks,
+    [...map.values()] as RegistryOverrideLike[],
+    previews
+  )
+
+  return category
+    ? resolved.filter((block) => block.categories?.includes(category))
+    : resolved
 }
 
 export async function getPublicComponentDocs(
   locale: AppLocale
-): Promise<Doc[]> {
+): Promise<PublicComponentDoc[]> {
   const docs = getComponentDocs(locale)
   const overrides = await getOverrides(locale, "component")
-  const map = new Map(overrides.map((override) => [override.name, override]))
+  const map = dedupeOverrides(overrides)
+  const previews = await getPreviewUrls([...map.values()])
 
-  return docs
-    .filter((doc) => map.get(doc.slug)?.enabled !== false)
-    .map((doc) => {
-      const override = map.get(doc.slug)
-      if (!override) return doc
-
-      return {
-        ...doc,
-        metadata: {
-          ...doc.metadata,
-          title: override.title || doc.metadata.title,
-          description: override.description || doc.metadata.description,
-          category: override.category || doc.metadata.category,
-        },
-      }
-    })
+  return resolvePublicComponentDocs(
+    docs,
+    [...map.values()] as RegistryOverrideLike[],
+    previews
+  )
 }

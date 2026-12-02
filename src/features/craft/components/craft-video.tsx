@@ -37,6 +37,7 @@ export function CraftVideo({
   const shouldPlay =
     isInView &&
     (playback === "playing" || (playback === "auto" && !prefersReducedMotion))
+  const frameAspect = height > width ? "aspect-[4/5]" : "aspect-video"
 
   // Whenever the video won't play on its own, the button stays visible so
   // there is always a way to start it.
@@ -78,16 +79,19 @@ export function CraftVideo({
 
   return (
     <div
-      className={cn("group/craft-video relative overflow-hidden", className)}
+      className={cn(
+        "group/craft-video relative w-full overflow-hidden bg-muted",
+        frameAspect,
+        className
+      )}
     >
       {/* The recordings start with a row of black pixels. Pulling the video up
       1px under the clip hides it: the videos are wider than they display, so
       1px always covers at least one source row. */}
       <video
         ref={videoRef}
-        className="-mt-px h-auto w-full rounded-[inherit] bg-muted bg-cover"
+        className="absolute -top-px left-0 h-[calc(100%+1px)] w-full rounded-[inherit] bg-muted bg-cover bg-center object-cover"
         style={{
-          aspectRatio: `${width} / ${height}`,
           // Safari hides the poster once play() is called and shows the
           // background until the first frame decodes.
           backgroundImage: poster ? `url(${poster})` : undefined,

@@ -66,7 +66,7 @@ export function TestimonialAvatarImg({
   return (
     <img
       data-slot="testimonial-avatar-img"
-      className={cn("size-8 rounded-full select-none", className)}
+      className={cn("size-8 rounded-full object-cover select-none", className)}
       src={src}
       alt={alt}
       {...props}

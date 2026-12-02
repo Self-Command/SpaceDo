@@ -1,37 +1,59 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useRef, useState, useTransition } from "react"
 import { useTranslations } from "next-intl"
 
-import { Field, FieldContent, FieldLabel } from "@/components/ui/field"
 import { Switch } from "@/components/ui/switch"
 import { toast } from "@/components/ui/toast"
-import { HOME_SECTIONS } from "@/features/portfolio/lib/home-sections"
+import {
+  resolveHomeSectionLayout,
+  type HomeSectionPreference,
+  type HomeSectionsSettings,
+} from "@/features/portfolio/lib/home-sections"
 
 import { FormSection } from "../components/form/form-layout"
+import { SortableList } from "../components/form/sortable-list"
 import { saveHomeSectionsAction } from "./actions"
 
 export function HomeSectionsForm({
   initial,
 }: {
-  initial: Record<string, boolean>
+  initial: HomeSectionsSettings
 }) {
   const t = useTranslations("admin")
-  const [values, setValues] = useState(initial)
+  const [items, setItems] = useState(() =>
+    resolveHomeSectionLayout(initial, true)
+  )
+  const latest = useRef(items)
   const [isPending, startTransition] = useTransition()
 
-  const toggle = (id: string, visible: boolean) => {
-    const next = { ...values, [id]: visible }
-    setValues(next)
+  const persist = (next: HomeSectionPreference[]) => {
     startTransition(async () => {
-      const result = await saveHomeSectionsAction(next)
+      const result = await saveHomeSectionsAction({
+        ...Object.fromEntries(
+          next.map((section) => [section.id, section.visible])
+        ),
+        order: next.map((section) => section.id),
+      })
       if (result.ok) {
         toast.add({ type: "success", title: t("settings.saved") })
       } else {
-        setValues(values)
         toast.add({ type: "error", title: t("common.checkFields") })
       }
     })
+  }
+
+  const update = (next: HomeSectionPreference[]) => {
+    latest.current = next
+    setItems(next)
+  }
+
+  const toggle = (id: HomeSectionPreference["id"], visible: boolean) => {
+    const next = items.map((section) =>
+      section.id === id ? { ...section, visible } : section
+    )
+    update(next)
+    persist(next)
   }
 
   return (
@@ -39,27 +61,29 @@ export function HomeSectionsForm({
       title={t("settings.sections")}
       description={t("settings.sectionsHint")}
     >
-      <div className="flex flex-col overflow-hidden rounded-xl border border-line">
-        {HOME_SECTIONS.map((section) => (
-          <Field
-            key={section.id}
-            orientation="horizontal"
-            className="border-b border-line px-4 py-3 last:border-b-0"
-          >
-            <FieldContent>
-              <FieldLabel htmlFor={`section-${section.id}`}>
-                {t(`settings.homeSections.${section.id}`)}
-              </FieldLabel>
-            </FieldContent>
+      <SortableList
+        items={items}
+        getId={(section) => section.id}
+        dragLabel={t("common.dragToReorder")}
+        onReorder={update}
+        onCommit={() => persist(latest.current)}
+        renderItem={(section) => (
+          <div className="flex min-h-12 items-center justify-between gap-4 px-4 py-3">
+            <label
+              htmlFor={`section-${section.id}`}
+              className="text-sm font-medium"
+            >
+              {t(`settings.homeSections.${section.id}`)}
+            </label>
             <Switch
               id={`section-${section.id}`}
-              checked={values[section.id] !== false}
+              checked={section.visible}
               disabled={isPending}
               onCheckedChange={(checked) => toggle(section.id, checked)}
             />
-          </Field>
-        ))}
-      </div>
+          </div>
+        )}
+      />
     </FormSection>
   )
 }

@@ -44,6 +44,8 @@ const eslintConfig = defineConfig([
     "src/registry/components/editor/**",
     "src/registry/plate-ui/**",
     "src/registry/ui/**",
+    // Vendored assistant-ui registry components.
+    "src/components/assistant-ui/**",
   ]),
 ])
 

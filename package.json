@@ -56,6 +56,9 @@
     "@ai-sdk/openai-compatible": "3.0.97",
     "@ai-sdk/react": "^4.0.190",
     "@ariakit/react": "^0.4.44",
+    "@assistant-ui/ai-sdk": "^0.0.20",
+    "@assistant-ui/react": "^0.15.38",
+    "@assistant-ui/react-markdown": "^0.14.26",
     "@base-ui/react": "^1.9.0",
     "@base-ui/utils": "^0.5.0",
     "@bprogress/next": "^3.2.12",
@@ -172,11 +175,13 @@
     "sonner": "^2.0.8",
     "tailwind-scrollbar-hide": "^4.0.0",
     "torph": "^0.1.3",
+    "tw-shimmer": "^0.4.14",
     "uploadthing": "7.7.4",
     "use-file-picker": "2.1.2",
     "vcard-creator": "^0.7.2",
     "web-haptics": "^0.0.6",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@formatjs/icu-messageformat-parser": "^3.5.23",

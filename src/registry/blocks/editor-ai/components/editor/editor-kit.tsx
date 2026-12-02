@@ -3,7 +3,6 @@
 import { TrailingBlockPlugin, type Value } from "platejs"
 import { useEditorRef, type TPlateEditor } from "platejs/react"
 
-import { AIKit } from "@/registry/components/editor/plugins/ai-kit"
 import { AlignKit } from "@/registry/components/editor/plugins/align-kit"
 import { AutoformatKit } from "@/registry/components/editor/plugins/autoformat-kit"
 import { BasicBlocksKit } from "@/registry/components/editor/plugins/basic-blocks-kit"
@@ -14,7 +13,6 @@ import { CalloutKit } from "@/registry/components/editor/plugins/callout-kit"
 import { CodeBlockKit } from "@/registry/components/editor/plugins/code-block-kit"
 import { ColumnKit } from "@/registry/components/editor/plugins/column-kit"
 import { CommentKit } from "@/registry/components/editor/plugins/comment-kit"
-import { CopilotKit } from "@/registry/components/editor/plugins/copilot-kit"
 import { CursorOverlayKit } from "@/registry/components/editor/plugins/cursor-overlay-kit"
 import { DateKit } from "@/registry/components/editor/plugins/date-kit"
 import { DiscussionKit } from "@/registry/components/editor/plugins/discussion-kit"
@@ -39,9 +37,6 @@ import { TocKit } from "@/registry/components/editor/plugins/toc-kit"
 import { ToggleKit } from "@/registry/components/editor/plugins/toggle-kit"
 
 export const EditorKit = [
-  ...CopilotKit,
-  ...AIKit,
-
   // Elements
   ...BasicBlocksKit,
   ...CodeBlockKit,

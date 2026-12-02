@@ -44,6 +44,7 @@ export function CraftGallery({
   const tiles = images.slice(0, MAX_TILES)
   const hiddenCount = count - tiles.length
   const isPortrait = images[0].height > images[0].width
+  const singleImageAspect = isPortrait ? "aspect-[4/5]" : "aspect-video"
 
   return (
     // Closing on an image past the last tile morphs back into the "+N" tile.
@@ -76,7 +77,8 @@ export function CraftGallery({
                 count === 3 && "first:row-span-2",
                 count > 1 && count < 4 && "first:rounded-es-xl",
                 count > 2 && "nth-2:rounded-se-xl",
-                count > 3 && "nth-3:rounded-es-xl"
+                count > 3 && "nth-3:rounded-es-xl",
+                count === 1 && singleImageAspect
               )}
             >
               {({ imageRef }) => (
@@ -85,7 +87,7 @@ export function CraftGallery({
                     ref={imageRef}
                     className={cn(
                       "rounded-[inherit] bg-muted outline -outline-offset-1 outline-foreground/10 select-none",
-                      count === 1 ? "h-auto w-full" : "size-full object-cover"
+                      "size-full object-cover"
                     )}
                     src={image.src}
                     alt={image.alt}

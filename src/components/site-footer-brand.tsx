@@ -117,7 +117,7 @@ function WordmarkText({
       x={VIEWBOX_WIDTH / 2}
       y={VIEWBOX_HEIGHT / 2}
       fill={fill}
-      fontFamily={WORDMARK_FONT_FAMILY}
+      style={{ fontFamily: WORDMARK_FONT_FAMILY }}
       fontSize={FONT_SIZE}
       fontWeight={600}
       textAnchor="middle"

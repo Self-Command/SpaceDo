@@ -1,12 +1,16 @@
 import nextDynamic from "next/dynamic"
+import { headers } from "next/headers"
 import { notFound } from "next/navigation"
+import { stripLocalePrefix } from "@/i18n/path"
 import { routing } from "@/i18n/routing"
 import { hasLocale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 
+import { isPathEnabled } from "@/config/features"
 import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
 import { SiteHeader } from "@/components/site-header"
+import { getPublicFeatureFlags } from "@/features/content/site-config-content"
 
 const ScrollToTop = nextDynamic(() =>
   import("@/components/scroll-to-top").then((mod) => mod.ScrollToTop)
@@ -29,6 +33,16 @@ export default async function AppLayout({
 
   const locale = requestedLocale
   setRequestLocale(locale)
+  const requestHeaders = await headers()
+  const requestPath = requestHeaders.get("x-spacedo-pathname")
+
+  if (requestPath) {
+    const { pathname } = stripLocalePrefix(requestPath)
+    const features = await getPublicFeatureFlags()
+    if (!isPathEnabled(pathname, features)) {
+      notFound()
+    }
+  }
 
   return (
     // References:

@@ -295,7 +295,7 @@ export function PostEditor({
               render={({ field }) => (
                 <MediaField
                   value={cover}
-                  previewClassName="size-12"
+                  previewLayout="landscape"
                   onChange={(item) => {
                     setCover(item)
                     field.onChange(item?.id ?? null)

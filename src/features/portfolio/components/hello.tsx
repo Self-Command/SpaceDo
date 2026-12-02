@@ -10,7 +10,7 @@ import {
 
 const ID = "hello"
 
-export async function Hello() {
+export async function Hello({ about }: { about?: string }) {
   const t = await getTranslations("home")
   const portfolio = await getTranslations("portfolio")
 
@@ -23,7 +23,7 @@ export async function Hello() {
 
       <PanelContent>
         <div className="typeset typeset-description [&_li]:ps-0.5 [&_ul]:ps-3.5">
-          <Markdown>{portfolio("user.about")}</Markdown>
+          <Markdown>{about ?? portfolio("user.about")}</Markdown>
         </div>
       </PanelContent>
 

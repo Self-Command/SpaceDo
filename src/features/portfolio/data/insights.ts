@@ -3,6 +3,7 @@ import "server-only"
 import { unstable_cache } from "next/cache"
 
 import type { AnalyticsSettings } from "@/features/content/content-config"
+import { getPublicIntegrations } from "@/features/content/site-config-content"
 
 import { getContentConfig, PORTFOLIO_TAG } from "./queries"
 
@@ -44,7 +45,8 @@ const TOP_PAGES_LIMIT = 10
 async function fetchInsights<T>(
   endpoint: string,
   config: AnalyticsSettings,
-  range?: DateRange
+  range?: DateRange,
+  baseUrl = "https://api.openpanel.dev"
 ): Promise<T | null> {
   try {
     const projectId =
@@ -57,7 +59,7 @@ async function fetchInsights<T>(
     if (!projectId || !clientId || !clientSecret) return null
 
     const url = new URL(
-      `https://api.openpanel.dev/insights/${projectId}/${endpoint}`
+      `${baseUrl.replace(/\/+$/, "")}/insights/${projectId}/${endpoint}`
     )
 
     if (range) {
@@ -89,9 +91,15 @@ async function fetchInsights<T>(
  */
 async function fetchTopPages(
   range: DateRange,
-  config: AnalyticsSettings
+  config: AnalyticsSettings,
+  baseUrl?: string
 ): Promise<InsightsPage[]> {
-  const pages = await fetchInsights<InsightsPage[]>("pages", config, range)
+  const pages = await fetchInsights<InsightsPage[]>(
+    "pages",
+    config,
+    range,
+    baseUrl
+  )
 
   return (pages ?? [])
     .map(({ path, pageviews }) => ({ path, pageviews }))
@@ -101,10 +109,30 @@ async function fetchTopPages(
 
 export const getInsights = unstable_cache(
   async (): Promise<InsightsResponse | null> => {
-    const config = (await getContentConfig()).analytics
-    if (!config.enabled || !config.insightsEnabled) return null
+    const [contentConfig, integrations] = await Promise.all([
+      getContentConfig(),
+      getPublicIntegrations(),
+    ])
+    const config = {
+      ...contentConfig.analytics,
+      openpanelProjectId:
+        integrations.insights?.projectId ||
+        contentConfig.analytics.openpanelProjectId,
+    }
+    if (
+      !config.enabled ||
+      !config.insightsEnabled ||
+      integrations.insights?.enabled === false
+    ) {
+      return null
+    }
 
-    const overview = await fetchInsights<OverviewResponse>("overview", config)
+    const overview = await fetchInsights<OverviewResponse>(
+      "overview",
+      config,
+      undefined,
+      integrations.insights?.endpoint
+    )
 
     if (overview === null) {
       return null
@@ -118,7 +146,7 @@ export const getInsights = unstable_cache(
         (item) => item.date.slice(0, 10) < overview.endDate
       ),
       topPages: config.showTopPages
-        ? await fetchTopPages(overview, config)
+        ? await fetchTopPages(overview, config, integrations.insights?.endpoint)
         : [],
     }
   },

@@ -280,9 +280,16 @@ export function mapPostSummary(post: PostSummary): Doc {
 }
 
 export function mapPostDetail(post: PostDetail): Doc {
+  const summary = mapPostSummary(post)
+
   return {
-    ...mapPostSummary(post),
+    ...summary,
     content: post.content,
+    metadata: {
+      ...summary.metadata,
+      coverWidth: post.coverWidth || undefined,
+      coverHeight: post.coverHeight || undefined,
+    },
   }
 }
 

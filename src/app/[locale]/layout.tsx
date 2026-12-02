@@ -1,5 +1,6 @@
 import "@/styles/globals.css"
 
+import type { CSSProperties } from "react"
 import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
 import Script from "next/script"
@@ -14,15 +15,27 @@ import { getMessages, setRequestLocale } from "next-intl/server"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { WebSite, WithContext } from "schema-dts"
 
-import { getWebsiteJsonLdId, personJsonLd } from "@/config/json-ld"
+import { getTypographyCssVariables } from "@/config/fonts"
+import { getPersonJsonLd, getWebsiteJsonLdId } from "@/config/json-ld"
 import { META_THEME_COLORS, SITE_INFO } from "@/config/site"
 import { fontVariables } from "@/lib/fonts"
 import { isNoindex } from "@/lib/indexing"
 import { JsonLdScript } from "@/lib/json-ld"
 import { Providers } from "@/components/providers"
 import { SwarmCursors } from "@/components/swarm-cursors"
+import {
+  getPublicProfile,
+  getPublicSocialLinks,
+} from "@/features/content/public-content"
+import {
+  getPublicAppearance,
+  getPublicFeatureFlags,
+} from "@/features/content/site-config-content"
 
-function getWebSiteJsonLd(locale: "zh" | "en"): WithContext<WebSite> {
+function getWebSiteJsonLd(
+  locale: "zh" | "en",
+  person: ReturnType<typeof getPersonJsonLd>
+): WithContext<WebSite> {
   const copy = getMetadataCopy(locale, "home")
   return {
     "@context": "https://schema.org",
@@ -32,7 +45,7 @@ function getWebSiteJsonLd(locale: "zh" | "en"): WithContext<WebSite> {
     url: `${SITE_INFO.url}${localizedPath(locale, "/")}`,
     description: copy.description,
     inLanguage: locale === "zh" ? "zh-CN" : "en",
-    author: personJsonLd,
+    author: person,
   }
 }
 
@@ -62,7 +75,7 @@ export async function generateMetadata({
     notFound()
   }
 
-  const metadata = getSiteMetadata(locale)
+  const metadata = await getSiteMetadata(locale)
   return isNoindex()
     ? { ...metadata, robots: { index: false, follow: false } }
     : metadata
@@ -94,12 +107,22 @@ export default async function RootLayout({
 
   const locale = requestedLocale
   setRequestLocale(locale)
-  const loadedMessages = await getMessages({ locale })
+  const [loadedMessages, profile, socialLinks, appearance, features] =
+    await Promise.all([
+      getMessages({ locale }),
+      getPublicProfile(locale),
+      getPublicSocialLinks(),
+      getPublicAppearance(),
+      getPublicFeatureFlags(),
+    ])
+  const person = getPersonJsonLd(profile, socialLinks)
 
   return (
     <html
       lang={locale === "zh" ? "zh-CN" : "en"}
       className={fontVariables}
+      data-cover-grayscale={appearance.grayscaleCovers ? "true" : "false"}
+      style={getTypographyCssVariables(appearance.typography) as CSSProperties}
       suppressHydrationWarning
     >
       <head>
@@ -123,7 +146,7 @@ export default async function RootLayout({
             `,
           }}
         />
-        <JsonLdScript data={getWebSiteJsonLd(locale)} />
+        <JsonLdScript data={getWebSiteJsonLd(locale, person)} />
       </head>
 
       <body>
@@ -147,7 +170,7 @@ export default async function RootLayout({
           }}
           timeZone="Asia/Shanghai"
         >
-          <Providers>
+          <Providers features={features}>
             <NuqsAdapter>{children}</NuqsAdapter>
             <SwarmCursors />
           </Providers>

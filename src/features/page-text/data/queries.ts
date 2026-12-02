@@ -109,7 +109,11 @@ export async function getSiteSeo(
   locale: Locale
 ): Promise<Record<SiteSeoKey, string>> {
   const fallbackPages = [
-    ...new Set(SITE_SEO_FIELDS.map((field) => field.fallback)),
+    ...new Set(
+      SITE_SEO_FIELDS.map((field) =>
+        "fallback" in field ? field.fallback : undefined
+      ).filter((page): page is SeoPageId => Boolean(page))
+    ),
   ]
   const [settings, profile, ...fallbacks] = await Promise.all([
     getSiteSettings(),
@@ -128,7 +132,12 @@ export async function getSiteSeo(
         settings.siteSeo[field.key]?.trim() || getSiteSeoDefault(field, locale),
         values,
         { multiline: field.keepParagraphs }
-      ) || descriptions[field.fallback],
+      ) ||
+        ((field as { fallback?: SeoPageId }).fallback
+          ? descriptions[
+              (field as { fallback?: SeoPageId }).fallback as SeoPageId
+            ]
+          : ""),
     ])
   ) as Record<SiteSeoKey, string>
 }

@@ -31,7 +31,7 @@ import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
-import { FEATURES, isPathEnabled } from "@/config/features"
+import { FEATURES, isPathEnabled, type FeatureFlags } from "@/config/features"
 import { trackEvent } from "@/lib/events"
 import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
@@ -103,12 +103,14 @@ export function CommandMenu({
   bookmarks,
   socialLinks,
   enabledHotkeys = false,
+  features = FEATURES,
 }: {
   docs: DocPreview[]
   blocks: BlockItem[]
   bookmarks: BookmarkPreview[]
   socialLinks?: SocialLinkData[]
   enabledHotkeys?: boolean
+  features?: FeatureFlags
 }) {
   const t = useTranslations("nav")
   const tResume = useTranslations("resume")
@@ -217,8 +219,8 @@ export function CommandMenu({
       },
     ]
 
-    return items.filter((item) => isPathEnabled(item.href))
-  }, [t])
+    return items.filter((item) => isPathEnabled(item.href, features))
+  }, [features, t])
 
   const portfolioLinks = useMemo<CommandLinkItem[]>(
     () => [
@@ -264,7 +266,7 @@ export function CommandMenu({
 
   const otherLinkItems = useMemo<CommandLinkItem[]>(
     () => [
-      ...(FEATURES.resume
+      ...(features.resume
         ? [
             {
               title: tResume("open"),
@@ -295,7 +297,7 @@ export function CommandMenu({
         openInNewTab: true,
       },
     ],
-    [t, tResume]
+    [features, t, tResume]
   )
 
   const { setTheme } = useTheme()
@@ -399,7 +401,7 @@ export function CommandMenu({
   )
 
   const componentsGroup = useMemo(() => {
-    if (!FEATURES.components || !components || components.length === 0) {
+    if (!features.components || !components || components.length === 0) {
       return null
     }
 
@@ -424,10 +426,10 @@ export function CommandMenu({
         })}
       </CommandGroup>
     )
-  }, [components, handleOpenLink, t])
+  }, [components, features.components, handleOpenLink, t])
 
   const blocksGroup = useMemo(() => {
-    if (!FEATURES.blocks || !blocks || blocks.length === 0) {
+    if (!features.blocks || !blocks || blocks.length === 0) {
       return null
     }
 
@@ -457,11 +459,11 @@ export function CommandMenu({
         })}
       </CommandGroup>
     )
-  }, [blocks, handleOpenLink, tBlocks])
+  }, [blocks, features.blocks, handleOpenLink, tBlocks])
 
   const blogLinks = useMemo(
     () =>
-      FEATURES.blog
+      features.blog
         ? docs
             .filter((doc) => doc.category === "blog")
             .map<CommandLinkItem>((doc) => ({
@@ -471,11 +473,11 @@ export function CommandMenu({
               keywords: ["blog"],
             }))
         : [],
-    [docs]
+    [docs, features.blog]
   )
 
   const bookmarksGroup = useMemo(() => {
-    if (!FEATURES.bookmarks || !bookmarks || bookmarks.length === 0) {
+    if (!features.bookmarks || !bookmarks || bookmarks.length === 0) {
       return null
     }
 
@@ -505,7 +507,7 @@ export function CommandMenu({
         })}
       </CommandGroup>
     )
-  }, [bookmarks, handleOpenLink, t])
+  }, [bookmarks, features.bookmarks, handleOpenLink, t])
 
   const handleLinkHighlight = useCallback((link: CommandLinkItem) => {
     setSelectedCommandKind(link.kind)

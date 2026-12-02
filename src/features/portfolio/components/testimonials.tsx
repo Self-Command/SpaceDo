@@ -43,7 +43,7 @@ export function Testimonials({ items }: { items?: TestimonialType[] } = {}) {
   const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
   const play = isPageInView && isInView && isDesktop
   const testimonials =
-    items && items.length > 0
+    items !== undefined
       ? items
           .slice()
           .sort((a, b) => Number(a.order ?? 999) - Number(b.order ?? 999))
@@ -174,19 +174,20 @@ const TestimonialItem = memo(function TestimonialItem({
   showIcon = false,
 }: TestimonialType & { className?: string; showIcon?: boolean }) {
   return (
-    <Testimonial className={cn("group/testimonial relative", className)}>
+    <Testimonial
+      className={cn("group/testimonial relative", className)}
+      data-cover-interactive
+    >
       <TestimonialQuote className="font-serif text-base">
         <p>
-          <Twemoji className="grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] group-hover/testimonial:grayscale-0 group-has-focus-visible/testimonial:grayscale-0">
-            {quote}
-          </Twemoji>
+          <Twemoji className="cover-media">{quote}</Twemoji>
         </p>
       </TestimonialQuote>
 
       <TestimonialAuthor>
         <TestimonialAvatar>
           <TestimonialAvatarImg
-            className="grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] group-hover/testimonial:grayscale-0 group-has-focus-visible/testimonial:grayscale-0"
+            className="cover-media"
             src={authorAvatar}
             alt={authorName}
             loading="lazy"

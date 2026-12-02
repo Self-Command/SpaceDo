@@ -125,7 +125,7 @@ The admin supports:
 - projects
 - tech stack
 - bookmarks
-- blog with a Plate Markdown editor, slash commands and the official AIKit
+- blog with a Plate Markdown editor, slash commands and the assistant-ui AI panel
 - media library
 - page text/SEO
 - home section settings
@@ -168,8 +168,17 @@ generic HTML editor.
 The blog writing surface fills the remaining viewport height and uses a
 sticky toolbar with an independently scrolling canvas and metadata sidebar.
 
-AI writing uses Plate's official `@platejs/ai` menu through
-`/api/ai/command`, with the same OpenRouter integration as `/chat`. Set:
+AI writing uses the MIT-licensed `assistant-ui` runtime in a floating,
+collapsible panel. The editor itself stays Plate; only the AI surface is
+replaced. The assistant receives the current document and selection through a
+frontend tool, streams responses, and can propose an edit with
+`apply_editor_change`. Every proposed edit is shown as a preview and is only
+written after the user confirms it. The panel also provides quick actions for
+continue, polish, shorten, outline and translation.
+
+The server route is `/api/ai/assistant`; it accepts the caller's
+OpenAI-compatible endpoint/key/model or falls back to the encrypted AI Provider
+stored in the console. No mock/faker output is used. Set the server fallback:
 
 ```dotenv
 OPENROUTER_API_KEY=
@@ -178,12 +187,12 @@ EDITOR_MODEL_OVERRIDE=
 
 Get a key at <https://openrouter.ai/keys>.
 
-The editor's Settings dialog accepts a custom OpenAI-compatible
-`Endpoint / Base URL` and API key. Saving the settings loads the provider's
-`/models` response into the model picker; the selected model is passed to the
-server-side command route.
+The editor's AI Settings dialog accepts a custom OpenAI-compatible
+`Endpoint / Base URL` and API key. Saving the settings stores the browser
+override locally and loads the provider's `/models` response into the model
+picker; a blank key keeps using the encrypted server configuration.
 
-Available AI actions include continue, rewrite, polish, shorten, expand, tone,
-grammar, Chinese/English translation, custom instructions, blog title, slug,
-summary and SEO description. Results stream into a preview and are only applied
-when the user explicitly confirms.
+The assistant can read the full document and selection, continue or rewrite
+content, polish, shorten, expand, change tone, fix grammar, translate, and
+produce outlines. It must call the editor tools and cannot silently mutate the
+document.

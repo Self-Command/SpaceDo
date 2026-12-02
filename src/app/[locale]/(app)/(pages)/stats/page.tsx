@@ -14,6 +14,8 @@ import {
   PageHeadingTagline,
   PageHeadingTitle,
 } from "@/components/page-heading"
+import { getPublicIntegrations } from "@/features/content/site-config-content"
+import { getPageSeo } from "@/features/page-text/data/queries"
 import { getContentConfig } from "@/features/portfolio/data/queries"
 import {
   WakatimeDashboard,
@@ -33,11 +35,8 @@ export async function generateMetadata({
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
 
-  const t = await getTranslations("wakatime")
-  return getCustomPageMetadata(locale, "/stats", {
-    title: t("meta.title"),
-    description: t("meta.description"),
-  })
+  const copy = await getPageSeo("stats", locale)
+  return getCustomPageMetadata(locale, "/stats", copy)
 }
 
 export default async function StatsPage({
@@ -52,15 +51,19 @@ export default async function StatsPage({
 
   const { range: rangeParam } = await searchParams
   const range = parseWakatimeRange(rangeParam)
-  const [t, nav, contentConfig] = await Promise.all([
+  const [t, nav, contentConfig, integrations] = await Promise.all([
     getTranslations("wakatime"),
     getTranslations("nav"),
     getContentConfig(),
+    getPublicIntegrations(),
   ])
-  const result =
-    !contentConfig.analytics.enabled || !contentConfig.analytics.wakatimeEnabled
-      ? ({ status: "disabled" } as const)
-      : await getWakatimeSnapshot(range, contentConfig.analytics.wakatimeApiKey)
+  const wakatimeEnabled =
+    contentConfig.analytics.enabled &&
+    contentConfig.analytics.wakatimeEnabled &&
+    integrations.wakatime?.enabled !== false
+  const result = !wakatimeEnabled
+    ? ({ status: "disabled" } as const)
+    : await getWakatimeSnapshot(range, contentConfig.analytics.wakatimeApiKey)
   const formatLocale = toFormatLocale(requestedLocale)
 
   return (

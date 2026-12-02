@@ -1,8 +1,6 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { getDb, schema } from "@/db"
-import { eq } from "drizzle-orm"
 
 import {
   invalidResult,
@@ -10,12 +8,14 @@ import {
   type ActionResult,
 } from "@/features/admin/lib/actions"
 import { requireAdmin } from "@/features/admin/lib/session"
+import { updateSiteSettings } from "@/features/admin/lib/site-settings"
 import { mergeContentConfig } from "@/features/content/content-config"
 import type {
   AnalyticsSettings,
   ChatSettings,
   ResumeSettings,
 } from "@/features/content/content-config"
+import { encryptContentSecrets } from "@/features/content/content-secrets"
 import { getContentConfig } from "@/features/portfolio/data/queries"
 
 import {
@@ -31,11 +31,9 @@ async function saveSection<T>(
   await requireAdmin()
   const current = mergeContentConfig(await getContentConfig())
   const next = { ...current, [section]: value }
+  const persisted = encryptContentSecrets(next)
 
-  await getDb()
-    .update(schema.siteSettings)
-    .set({ contentConfig: next })
-    .where(eq(schema.siteSettings.id, 1))
+  await updateSiteSettings({ contentConfig: persisted })
 
   refreshPortfolio("/console/" + section)
   for (const path of [

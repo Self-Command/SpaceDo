@@ -45,6 +45,7 @@ import {
 } from "./actions"
 import type {
   CraftAdminRow,
+  RegistryCatalogAdminRow,
   RegistryOverrideAdminRow,
   SponsorAdminRow,
   TestimonialAdminRow,
@@ -265,12 +266,14 @@ export function MarketingManager({
   sponsors,
   crafts,
   registry,
+  registryCatalog,
 }: {
   testimonials: TestimonialAdminRow[]
   timeline: TimelineAdminRow[]
   sponsors: SponsorAdminRow[]
   crafts: CraftAdminRow[]
   registry: RegistryOverrideAdminRow[]
+  registryCatalog: RegistryCatalogAdminRow[]
 }) {
   const [tab, setTab] = useState<Tab>("testimonials")
 
@@ -298,7 +301,9 @@ export function MarketingManager({
       {tab === "timeline" && <TimelineSection rows={timeline} />}
       {tab === "sponsors" && <SponsorsSection rows={sponsors} />}
       {tab === "craft" && <CraftSection rows={crafts} />}
-      {tab === "registry" && <RegistrySection rows={registry} />}
+      {tab === "registry" && (
+        <RegistrySection catalog={registryCatalog} rows={registry} />
+      )}
     </>
   )
 }
@@ -1061,7 +1066,13 @@ function CraftSection({ rows }: { rows: CraftAdminRow[] }) {
   )
 }
 
-function RegistrySection({ rows }: { rows: RegistryOverrideAdminRow[] }) {
+function RegistrySection({
+  catalog,
+  rows,
+}: {
+  catalog: RegistryCatalogAdminRow[]
+  rows: RegistryOverrideAdminRow[]
+}) {
   const [draft, setDraft] = useState<RegistryOverrideInput>(emptyRegistry)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [preview, setPreview] = useState<MediaItem | null>(null)
@@ -1085,6 +1096,29 @@ function RegistrySection({ rows }: { rows: RegistryOverrideAdminRow[] }) {
       enabled: row.enabled,
     })
     setPreview(row.preview)
+  }
+  const selectCatalogItem = (key: string | null) => {
+    if (!key) return
+
+    const item = catalog.find(
+      (candidate) =>
+        `${candidate.kind}:${candidate.name}:${candidate.locale}` === key
+    )
+    if (!item) return
+
+    setEditingId(item.id)
+    setDraft({
+      kind: item.kind,
+      name: item.name,
+      locale: item.locale,
+      title: item.title,
+      description: item.description,
+      category: item.category,
+      href: item.href,
+      previewMediaId: item.previewMediaId,
+      enabled: item.enabled,
+    })
+    setPreview(item.preview)
   }
   const save = () => {
     const next = registryOverrideSchema.safeParse({
@@ -1119,6 +1153,35 @@ function RegistrySection({ rows }: { rows: RegistryOverrideAdminRow[] }) {
       description="为代码注册表项配置标题、描述、分类、预览图、排序和可见性。"
       onCreate={startCreate}
     >
+      <Field className="mb-4">
+        <FieldLabel>从代码注册表选择</FieldLabel>
+        <Select
+          value={
+            draft.name
+              ? `${draft.kind}:${draft.name}:${draft.locale}`
+              : undefined
+          }
+          onValueChange={selectCatalogItem}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="选择已有 Block / Component" />
+          </SelectTrigger>
+          <SelectContent>
+            {catalog.map((item) => {
+              const key = `${item.kind}:${item.name}:${item.locale}`
+              return (
+                <SelectItem key={key} value={key}>
+                  {item.kind === "block" ? "Block" : "Component"} ·{" "}
+                  {item.locale} · {item.sourceTitle} ({item.name})
+                </SelectItem>
+              )
+            })}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          选择后自动填入注册表名称和来源信息；名称输入框只用于代码中不存在的自定义条目。
+        </p>
+      </Field>
       <div className="mb-5 flex flex-col gap-3">
         {rows.map((row, index) => (
           <div

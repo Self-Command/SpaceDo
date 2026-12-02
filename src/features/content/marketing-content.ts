@@ -8,6 +8,7 @@ import {
   testimonial,
   timelineMilestone,
 } from "@/db/schema/marketing"
+import { siteSettings } from "@/db/schema/portfolio"
 import type { AppLocale } from "@/i18n/routing"
 import { and, asc, eq } from "drizzle-orm"
 
@@ -29,6 +30,12 @@ export async function getPublicMarketingContent(
 
   try {
     const db = getDb()
+    const [settings] = await db
+      .select({ seededAt: siteSettings.contentSeededAt })
+      .from(siteSettings)
+      .limit(1)
+    if (!settings?.seededAt) return null
+
     const [
       testimonialRows,
       timelineRows,

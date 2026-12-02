@@ -10,6 +10,7 @@ import {
   type ActionResult,
 } from "@/features/admin/lib/actions"
 import { requireAdmin } from "@/features/admin/lib/session"
+import { updateSiteSettings } from "@/features/admin/lib/site-settings"
 import {
   getDefaultTemplate,
   getSeoPage,
@@ -126,16 +127,13 @@ export async function saveSiteSeoAction(
     const value = parsed.data[field.key] ?? ""
     const unknown = findUnknownVariables(value, SITE_SEO_VARIABLES)
     if (unknown.length > 0) fieldErrors[field.key] = unknown.join(", ")
-    if (value) stored[field.key] = value
+    stored[field.key] = value
   }
   if (Object.keys(fieldErrors).length > 0) {
     return { ok: false, error: "Unknown variables", fieldErrors }
   }
 
-  await getDb()
-    .update(schema.siteSettings)
-    .set({ siteSeo: stored })
-    .where(eq(schema.siteSettings.id, 1))
+  await updateSiteSettings({ siteSeo: stored })
 
   refreshPortfolio("/console/page-text")
   return { ok: true }

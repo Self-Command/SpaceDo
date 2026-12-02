@@ -112,6 +112,6 @@ export type BookmarkData = {
 }
 
 export type SiteSettingsData = {
-  homeSections: Record<string, boolean>
+  homeSections: Record<string, boolean | string[] | undefined>
   siteSeo: Partial<Record<string, string>>
 }

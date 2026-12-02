@@ -1,7 +1,9 @@
+import { Fragment } from "react"
 import dynamic from "next/dynamic"
 import { Link } from "@/i18n/navigation"
 import { getTranslations } from "next-intl/server"
 
+import { isNavEnabled } from "@/config/features"
 import { Separator } from "@/components/ui/separator"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { NavDesktop } from "@/components/nav-desktop"
@@ -39,7 +41,7 @@ export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
       getPublicBlogPosts(locale),
       getPublicBookmarks(locale),
       getPublicSocialLinks(),
-      getPublicNavigation(),
+      getPublicNavigation(locale),
       getPublicFeatureFlags(),
     ])
   const docs = [
@@ -48,14 +50,18 @@ export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
     ),
     ...blogDocs,
   ]
-  const mainNav = navigation.main.map(({ key, href, title }) => ({
-    title: title ?? t(key),
-    href,
-  }))
-  const moreNav = navigation.more.map(({ key, href, title }) => ({
-    title: title ?? t(key),
-    href,
-  }))
+  const mainNav = navigation.main
+    .filter(({ key }) => isNavEnabled(key, features))
+    .map(({ key, href, title }) => ({
+      title: title ?? t(key),
+      href,
+    }))
+  const moreNav = navigation.more
+    .filter(({ key }) => isNavEnabled(key, features))
+    .map(({ key, href, title }) => ({
+      title: title ?? t(key),
+      href,
+    }))
 
   // Minimize data serialized to client component - only send necessary fields
   const docPreviews: DocPreview[] = docs.map((doc) => ({
@@ -70,6 +76,29 @@ export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
     title: bookmark.title,
     url: bookmark.url,
   }))
+  const renderAction = (key: (typeof navigation.actions)[number]["key"]) => {
+    switch (key) {
+      case "command":
+        return (
+          <CommandMenu
+            docs={docPreviews}
+            blocks={blocks}
+            bookmarks={bookmarkPreviewItems}
+            socialLinks={socialLinks}
+            features={features}
+            enabledHotkeys
+          />
+        )
+      case "github":
+        return <NavItemGitHub locale={locale} />
+      case "language":
+        return <LanguageSwitcher />
+      case "sound":
+        return features.sound ? <SoundToggle /> : null
+      case "theme":
+        return <ThemeToggle />
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 h-(--header-height) max-w-screen overflow-x-clip bg-background px-2 pt-1">
@@ -83,32 +112,32 @@ export async function SiteHeader({ locale }: { locale: "zh" | "en" }) {
         <div className="flex-1" />
 
         <NavDesktop items={mainNav} />
-        <NavMore items={moreNav} label={t("more")} />
+        <NavMore items={moreNav} label={navigation.moreLabel ?? t("more")} />
 
         <div className="flex items-center max-sm:*:data-[slot=command-menu-trigger]:hidden">
-          <Separator
-            orientation="vertical"
-            className="mr-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
-          />
-          <CommandMenu
-            docs={docPreviews}
-            blocks={blocks}
-            bookmarks={bookmarkPreviewItems}
-            socialLinks={socialLinks}
-            enabledHotkeys
-          />
-          <Separator
-            orientation="vertical"
-            className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
-          />
-          <NavItemGitHub locale={locale} />
-          <Separator
-            orientation="vertical"
-            className="mx-2 data-vertical:h-5 data-vertical:self-center"
-          />
-          <LanguageSwitcher />
-          {features.sound && <SoundToggle />}
-          <ThemeToggle />
+          {navigation.actions.map((action) => (
+            <Fragment key={action.key}>
+              {action.key === "command" && (
+                <Separator
+                  orientation="vertical"
+                  className="mr-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
+                />
+              )}
+              {action.key === "github" && (
+                <Separator
+                  orientation="vertical"
+                  className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
+                />
+              )}
+              {renderAction(action.key)}
+              {action.key === "github" && (
+                <Separator
+                  orientation="vertical"
+                  className="mx-2 data-vertical:h-5 data-vertical:self-center"
+                />
+              )}
+            </Fragment>
+          ))}
         </div>
 
         {/* <div className="absolute top-[-3.5px] left-[-4.5px] z-2 flex size-2 border border-line bg-background" /> */}

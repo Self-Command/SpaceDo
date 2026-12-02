@@ -54,7 +54,7 @@ test('rejects deletion before the provider remove runs', async () => {
 
     await assert.rejects(
       service.remove({ id: 1, documentId: 'doc-1' }),
-      /Media sync request failed \(409\)/
+      /cannot be deleted/
     );
     assert.equal(removed, false);
     assert.equal(service.marker, 'preserved');

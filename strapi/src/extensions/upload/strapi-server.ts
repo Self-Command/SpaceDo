@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { errors } from '@strapi/utils';
 
 import { guardSiteDelete } from '../../utils/media-sync';
 
@@ -42,7 +43,13 @@ export default (plugin: UploadPlugin) => {
         if (!documentId) {
           throw new Error(`Cannot resolve Strapi documentId for file ${file.id}`);
         }
-        await guardSiteDelete(documentId);
+        try {
+          await guardSiteDelete(documentId);
+        } catch {
+          throw new errors.ForbiddenError(
+            'This file cannot be deleted because the site could not confirm that it is unused.'
+          );
+        }
         return remove(file);
       },
     };

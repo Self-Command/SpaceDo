@@ -40,9 +40,7 @@ async function main() {
   })
 
   console.log(JSON.stringify(report, null, 2))
-  if (report.failed.length > 0) {
-    process.exitCode = 1
-  }
+  process.exit(report.failed.length > 0 ? 1 : 0)
 }
 
 main().catch((error: unknown) => {

@@ -187,11 +187,16 @@ jobs:
           rsync -az --delete release/ "${DEPLOY_USER}@${DEPLOY_HOST}:${release}/"
           ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
             set -euo pipefail
-            previous=\$(readlink -f /var/www/strapi/current || true)
+            previous=\$(readlink /var/www/strapi/current || true)
+            case \"\$previous\" in
+              /var/www/strapi/releases/*) ;;
+              *) previous='' ;;
+            esac
             rm -rf '${release}/public/uploads'
             ln -s /var/www/strapi/shared/uploads '${release}/public/uploads'
             chown -R strapi:strapi /var/www/strapi
             ln -sfn '${release}' /var/www/strapi/current
+            test \"\$(readlink /var/www/strapi/current)\" = '${release}'
             ln -sfn /etc/nginx/sites-available/media.spacedo.org.conf /etc/nginx/sites-enabled/media.spacedo.org.conf
             nginx -t
             systemctl reload nginx

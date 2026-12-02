@@ -23,7 +23,6 @@ import { fontVariables } from "@/lib/fonts"
 import { isNoindex } from "@/lib/indexing"
 import { JsonLdScript } from "@/lib/json-ld"
 import { Providers } from "@/components/providers"
-import { SwarmCursors } from "@/components/swarm-cursors"
 import {
   getPublicProfile,
   getPublicSocialLinks,
@@ -178,7 +177,6 @@ export default async function RootLayout({
         >
           <Providers features={features}>
             <NuqsAdapter>{children}</NuqsAdapter>
-            <SwarmCursors />
           </Providers>
         </NextIntlClientProvider>
       </body>

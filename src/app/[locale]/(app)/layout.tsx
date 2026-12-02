@@ -10,6 +10,7 @@ import { isPathEnabled } from "@/config/features"
 import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
 import { SiteHeader } from "@/components/site-header"
+import { SwarmCursors } from "@/components/swarm-cursors"
 import { getPublicFeatureFlags } from "@/features/content/site-config-content"
 
 const ScrollToTop = nextDynamic(() =>
@@ -61,6 +62,7 @@ export default async function AppLayout({
       </div>
       <SiteBottomNav locale={locale} />
       <ScrollToTop />
+      <SwarmCursors />
     </div>
   )
 }

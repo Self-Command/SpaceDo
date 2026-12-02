@@ -16,6 +16,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { WebSite, WithContext } from "schema-dts"
 
 import { getTypographyCssVariables } from "@/config/fonts"
+import { getImageFitCssVariables } from "@/config/image-fit"
 import { getPersonJsonLd, getWebsiteJsonLdId } from "@/config/json-ld"
 import { META_THEME_COLORS, SITE_INFO } from "@/config/site"
 import { fontVariables } from "@/lib/fonts"
@@ -122,7 +123,12 @@ export default async function RootLayout({
       lang={locale === "zh" ? "zh-CN" : "en"}
       className={fontVariables}
       data-cover-grayscale={appearance.grayscaleCovers ? "true" : "false"}
-      style={getTypographyCssVariables(appearance.typography) as CSSProperties}
+      style={
+        {
+          ...getTypographyCssVariables(appearance.typography),
+          ...getImageFitCssVariables(appearance.imageFit),
+        } as CSSProperties
+      }
       suppressHydrationWarning
     >
       <head>

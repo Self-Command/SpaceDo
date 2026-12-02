@@ -16,12 +16,14 @@ export type RegistryOverrideLike = {
 export type PublicBlock = Block & {
   hasDescriptionOverride?: boolean
   hasTitleOverride?: boolean
+  isCustom?: boolean
   overrideHref?: string
   overridePreviewUrl?: string
   sourceCategories?: string[]
 }
 
 export type PublicComponentDoc = Doc & {
+  isCustom?: boolean
   overrideHref?: string
   overridePreviewUrl?: string
 }
@@ -63,8 +65,9 @@ export function resolvePublicBlocks(
 ): PublicBlock[] {
   const map = dedupeOverrides(overrides)
   const sourceOrder = new Map(blocks.map((block, index) => [block.name, index]))
+  const sourceNames = new Set(blocks.map((block) => block.name))
 
-  return blocks
+  const resolved = blocks
     .filter((block) => map.get(block.name)?.enabled !== false)
     .map((block) => {
       const override = map.get(block.name)
@@ -91,15 +94,40 @@ export function resolvePublicBlocks(
         ...(url ? { overridePreviewUrl: url } : {}),
       }
     })
-    .sort((a, b) => {
-      const orderA = map.get(a.name)?.sortOrder ?? sourceOrder.get(a.name) ?? 0
-      const orderB = map.get(b.name)?.sortOrder ?? sourceOrder.get(b.name) ?? 0
+  const custom = [...map.values()]
+    .filter(
+      (override) =>
+        override.enabled &&
+        !sourceNames.has(override.name) &&
+        Boolean(override.href)
+    )
+    .map((override) => {
+      const url = previewUrl(override, previews)
 
-      return (
-        orderA - orderB ||
-        (sourceOrder.get(a.name) ?? 0) - (sourceOrder.get(b.name) ?? 0)
-      )
+      return {
+        categories: [override.category || "custom"],
+        description: override.description,
+        name: override.name,
+        title: override.title || override.name,
+        type: "registry:block",
+        hasDescriptionOverride: Boolean(override.description),
+        hasTitleOverride: Boolean(override.title),
+        isCustom: true,
+        overrideHref: override.href,
+        ...(url ? { overridePreviewUrl: url } : {}),
+      } as unknown as PublicBlock
     })
+
+  return [...resolved, ...custom].sort((a, b) => {
+    const orderA = map.get(a.name)?.sortOrder ?? sourceOrder.get(a.name) ?? 0
+    const orderB = map.get(b.name)?.sortOrder ?? sourceOrder.get(b.name) ?? 0
+
+    return (
+      orderA - orderB ||
+      (sourceOrder.get(a.name) ?? 0) - (sourceOrder.get(b.name) ?? 0) ||
+      a.name.localeCompare(b.name)
+    )
+  })
 }
 
 export function resolvePublicComponentDocs(
@@ -109,8 +137,9 @@ export function resolvePublicComponentDocs(
 ): PublicComponentDoc[] {
   const map = dedupeOverrides(overrides)
   const sourceOrder = new Map(docs.map((doc, index) => [doc.slug, index]))
+  const sourceNames = new Set(docs.map((doc) => doc.slug))
 
-  return docs
+  const resolved = docs
     .filter((doc) => map.get(doc.slug)?.enabled !== false)
     .map((doc) => {
       const override = map.get(doc.slug)
@@ -130,13 +159,41 @@ export function resolvePublicComponentDocs(
         },
       }
     })
-    .sort((a, b) => {
-      const orderA = map.get(a.slug)?.sortOrder ?? sourceOrder.get(a.slug) ?? 0
-      const orderB = map.get(b.slug)?.sortOrder ?? sourceOrder.get(b.slug) ?? 0
+  const custom = [...map.values()]
+    .filter(
+      (override) =>
+        override.enabled &&
+        !sourceNames.has(override.name) &&
+        Boolean(override.href)
+    )
+    .map((override) => {
+      const url = previewUrl(override, previews)
+      const updatedAt = new Date(override.updatedAt).toISOString()
 
-      return (
-        orderA - orderB ||
-        (sourceOrder.get(a.slug) ?? 0) - (sourceOrder.get(b.slug) ?? 0)
-      )
+      return {
+        content: "",
+        metadata: {
+          category: override.category || "components",
+          createdAt: updatedAt,
+          description: override.description,
+          title: override.title || override.name,
+          updatedAt,
+        },
+        slug: override.name,
+        isCustom: true,
+        overrideHref: override.href,
+        ...(url ? { overridePreviewUrl: url } : {}),
+      } as unknown as PublicComponentDoc
     })
+
+  return [...resolved, ...custom].sort((a, b) => {
+    const orderA = map.get(a.slug)?.sortOrder ?? sourceOrder.get(a.slug) ?? 0
+    const orderB = map.get(b.slug)?.sortOrder ?? sourceOrder.get(b.slug) ?? 0
+
+    return (
+      orderA - orderB ||
+      (sourceOrder.get(a.slug) ?? 0) - (sourceOrder.get(b.slug) ?? 0) ||
+      a.slug.localeCompare(b.slug)
+    )
+  })
 }

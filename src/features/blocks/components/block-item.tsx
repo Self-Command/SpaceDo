@@ -2,6 +2,7 @@ import type { Route } from "next"
 import Link from "next/link"
 import { getPathname } from "@/i18n/navigation"
 
+import { imageFitStyle } from "@/config/image-fit"
 import type { PublicBlock } from "@/features/content/registry-content"
 
 import { BLOCK_MOCKUPS } from "./mockups"
@@ -39,7 +40,8 @@ export function BlockItem({
           <img
             src={block.overridePreviewUrl}
             alt={block.title || block.name}
-            className="size-full object-cover"
+            className="size-full"
+            style={imageFitStyle("blockPreview")}
           />
         </div>
       ) : Mockup ? (

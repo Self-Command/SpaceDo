@@ -8,6 +8,7 @@ import {
   SparklesIcon,
 } from "lucide-react"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { Button } from "@/components/ui/button"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -765,6 +766,9 @@ function SponsorsSection({ rows }: { rows: SponsorAdminRow[] }) {
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
           />
+          <p className="text-xs text-muted-foreground">
+            自定义 slug 仅支持小写字母、数字和连字符，并必须填写演示或详情链接。
+          </p>
         </Field>
         <Field>
           <FieldLabel>链接</FieldLabel>
@@ -1077,6 +1081,12 @@ function RegistrySection({
   const [editingId, setEditingId] = useState<string | null>(null)
   const [preview, setPreview] = useState<MediaItem | null>(null)
   const [isPending, startTransition] = useTransition()
+  const catalogKeys = new Set(
+    catalog.map((item) => `${item.kind}:${item.name}:${item.locale}`)
+  )
+  const draftIsCustom = !catalogKeys.has(
+    `${draft.kind}:${draft.name}:${draft.locale}`
+  )
   const startCreate = () => {
     setEditingId(null)
     setDraft(emptyRegistry())
@@ -1126,16 +1136,23 @@ function RegistrySection({
       previewMediaId: preview?.id ?? null,
     })
     if (!next.success) {
-      toast.add({ type: "error", title: "请检查名称" })
+      toast.add({ type: "error", title: "请检查 Registry 字段" })
+      return
+    }
+    if (draftIsCustom && !next.data.href) {
+      toast.add({
+        type: "error",
+        title: "自定义 Block / Component 必须填写演示或详情链接",
+      })
       return
     }
     startTransition(async () => {
       const result = await saveRegistryOverrideAction(editingId, next.data)
       if (!result.ok) {
-        toast.add({ type: "error", title: "保存失败" })
+        toast.add({ type: "error", title: result.error })
         return
       }
-      toast.add({ type: "success", title: "Registry 元数据已保存" })
+      toast.add({ type: "success", title: "Registry 条目已保存" })
       window.location.reload()
     })
   }
@@ -1150,7 +1167,7 @@ function RegistrySection({
   return (
     <SectionShell
       title="Blocks / Components"
-      description="为代码注册表项配置标题、描述、分类、预览图、排序和可见性。"
+      description="管理代码注册表项，也可以新增自定义 Block / Component，并配置预览图、详情链接、分类、排序和可见性。"
       onCreate={startCreate}
     >
       <Field className="mb-4">
@@ -1180,6 +1197,7 @@ function RegistrySection({
         </Select>
         <p className="text-xs text-muted-foreground">
           选择后自动填入注册表名称和来源信息；名称输入框只用于代码中不存在的自定义条目。
+          自定义条目必须填写可访问的演示或详情链接。
         </p>
       </Field>
       <div className="mb-5 flex flex-col gap-3">
@@ -1194,7 +1212,11 @@ function RegistrySection({
                 {row.title || row.name}
               </p>
               <p className="truncate text-xs text-muted-foreground">
-                {row.kind} · {row.category} · {row.enabled ? "显示" : "隐藏"}
+                {row.kind} ·{" "}
+                {catalogKeys.has(`${row.kind}:${row.name}:${row.locale}`)
+                  ? "代码注册表"
+                  : "自定义"}{" "}
+                · {row.category || "未分类"} · {row.enabled ? "显示" : "隐藏"}
               </p>
             </div>
             <Button
@@ -1328,7 +1350,8 @@ function MediaThumb({ item }: { item: MediaItem | null }) {
       <img
         src={`/media/${item.key}`}
         alt={item.alt || item.fileName}
-        className="size-full object-cover"
+        className="size-full"
+        style={imageFitStyle("mediaThumbnail")}
       />
     </div>
   )

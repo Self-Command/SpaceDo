@@ -52,6 +52,7 @@ export function AIEditorAssistantProvider({
   children: React.ReactNode
 }) {
   const [open, setOpen] = React.useState(false)
+  const [settingsOpen, setSettingsOpen] = React.useState(false)
   const [config, setConfig] = React.useState<AIProviderConfig>(() => {
     if (typeof window === "undefined") {
       return {
@@ -107,12 +108,15 @@ export function AIEditorAssistantProvider({
         <AssistantRuntimeProvider runtime={runtime} config={auiConfig}>
           <EditorInstructions />
           <AssistantModal
-            anchorClassName="aui-modal-anchor fixed end-4 bottom-20 size-11"
             hideTrigger={false}
             open={open}
             onOpenChange={setOpen}
+            onOpenSettings={() => setSettingsOpen(true)}
           />
-          <AIProviderSettingsDialog />
+          <AIProviderSettingsDialog
+            open={settingsOpen}
+            onOpenChange={setSettingsOpen}
+          />
           {children}
         </AssistantRuntimeProvider>
       </AIEditorAssistantContext.Provider>

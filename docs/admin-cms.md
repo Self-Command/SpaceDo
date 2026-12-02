@@ -135,6 +135,36 @@ The admin supports:
 - chat/copilot model, prompt, feature and rate-limit configuration
 - navigation, footer, feature flags, numbers, recognition and advanced site configuration
 - server-side AI provider endpoint/model configuration with encrypted API keys
+- custom Blocks / Components in addition to code-backed registry entries
+
+## Image Presentation
+
+`/console/site-config` exposes a scene-based image fit registry. Each scene can
+use `cover`, `contain`, `fill`, `none`, or `scale-down` independently:
+
+- blog list covers
+- blog detail hero images
+- Craft images and video frames
+- Block previews
+- Component previews
+- avatars
+- company and sponsor logos
+- media-library thumbnails
+
+The values are stored in `site_config.appearance.imageFit`, emitted as CSS
+custom properties by the root layout, and consumed by reusable image renderers.
+Administrators can therefore change presentation without editing components or
+CSS.
+
+## Registry Entries
+
+Blocks and Components have two layers:
+
+- Code-backed registry items remain the source of implementation and demos.
+- Database-backed custom entries can be added from `/console/marketing` with a
+  slug, localized title/description, category, preview image and demo/detail
+  link. Custom entries require a valid link and appear in the same ordered
+  public lists as code-backed items.
 
 ## Content And Integration Settings
 
@@ -168,10 +198,11 @@ generic HTML editor.
 The blog writing surface fills the remaining viewport height and uses a
 sticky toolbar with an independently scrolling canvas and metadata sidebar.
 
-AI writing uses the MIT-licensed `assistant-ui` runtime in a floating,
-collapsible panel. The editor itself stays Plate; only the AI surface is
-replaced. The assistant receives the current document and selection through a
-frontend tool, streams responses, and can propose an edit with
+AI writing uses the MIT-licensed `assistant-ui` runtime in a draggable,
+resizable floating panel on desktop and a full-screen, safe-area-aware sheet on
+mobile. The editor itself stays Plate; only the AI surface is replaced. The
+assistant receives the current document and selection through a frontend tool,
+streams responses, and can propose an edit with
 `apply_editor_change`. Every proposed edit is shown as a preview and is only
 written after the user confirms it. The panel also provides quick actions for
 continue, polish, shorten, outline and translation.

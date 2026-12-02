@@ -17,6 +17,10 @@ import {
   type FontCategory,
 } from "@/config/fonts"
 import {
+  DEFAULT_IMAGE_FIT_SETTINGS,
+  IMAGE_FIT_VALUES,
+} from "@/config/image-fit"
+import {
   FOOTER_ITEMS,
   HEADER_ACTIONS,
   MAIN_NAV,
@@ -133,9 +137,10 @@ const SECTIONS: Section[] = [
     key: "appearance",
     title: "外观与字体",
     description:
-      "封面悬停颜色、全局正文字体、标题字体、页面文字 Logo 和动态签名字体。",
+      "封面悬停颜色、各场景图片展示模式、全局正文/标题字体、页面文字 Logo 和动态签名字体。",
     defaultValue: {
       grayscaleCovers: false,
+      imageFit: { ...DEFAULT_IMAGE_FIT_SETTINGS },
       typography: { ...DEFAULT_TYPOGRAPHY },
     },
   },
@@ -208,12 +213,18 @@ const SECTIONS: Section[] = [
 const FIELD_LABELS: Record<string, string> = {
   actions: "页头动作",
   award: "奖项详情",
+  avatar: "头像",
+  blockPreview: "Block 预览图",
+  componentPreview: "Component 预览图",
+  blogCard: "博客列表封面",
+  blogHero: "博客详情头图",
   body: "说明",
   category: "分类",
   columns: "分栏",
   copyright: "版权",
   credential: "凭证详情",
   date: "日期",
+  default: "默认图片",
   description: "描述",
   descriptionEn: "英文描述",
   descriptionZh: "中文描述",
@@ -223,6 +234,7 @@ const FIELD_LABELS: Record<string, string> = {
   grade: "级别",
   grayscaleCovers: "封面默认黑白（悬浮恢复颜色）",
   href: "链接",
+  imageFit: "图片展示模式",
   items: "页脚字段",
   key: "标识",
   kind: "类型",
@@ -231,6 +243,7 @@ const FIELD_LABELS: Record<string, string> = {
   labelZh: "中文标签",
   links: "链接",
   logo: "页面文字 Logo",
+  mediaThumbnail: "媒体库缩略图",
   mono: "代码字体",
   moreLabelEn: "More 英文标题",
   moreLabelZh: "More 中文标题",
@@ -246,6 +259,7 @@ const FIELD_LABELS: Record<string, string> = {
   titleEn: "英文标题",
   titleZh: "中文标题",
   typography: "字体系统",
+  craft: "Craft 图片与视频",
   valueEn: "英文内容",
   valueZh: "中文内容",
   value: "数值",
@@ -422,6 +436,26 @@ function getFieldOptions(
 
   if (sectionKey === "footer" && fieldKey === "key" && path[0] === "items") {
     return FOOTER_ITEM_OPTIONS.map(([value, label]) => ({ label, value }))
+  }
+
+  if (
+    sectionKey === "appearance" &&
+    path[0] === "imageFit" &&
+    Object.hasOwn(DEFAULT_IMAGE_FIT_SETTINGS, fieldKey)
+  ) {
+    return IMAGE_FIT_VALUES.map((value) => ({
+      label:
+        value === "cover"
+          ? "裁切填充（cover）"
+          : value === "contain"
+            ? "完整显示（contain）"
+            : value === "fill"
+              ? "拉伸填满（fill）"
+              : value === "none"
+                ? "原始尺寸（none）"
+                : "缩小适应（scale-down）",
+      value,
+    }))
   }
 
   if (

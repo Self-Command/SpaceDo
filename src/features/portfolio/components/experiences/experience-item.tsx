@@ -2,6 +2,7 @@ import Image from "next/image"
 import { addQueryParams } from "@/utils/url"
 import { getTranslations } from "next-intl/server"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { UTM_PARAMS } from "@/config/site"
 
 import type { Experience } from "../../types/experiences"
@@ -41,6 +42,7 @@ export async function ExperienceItem({
               height={24}
               quality={100}
               className="cover-media rounded-full"
+              style={imageFitStyle("logo", "contain")}
               unoptimized
               aria-hidden
             />

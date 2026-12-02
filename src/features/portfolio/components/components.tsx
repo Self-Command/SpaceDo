@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -65,6 +66,14 @@ export async function Components() {
               <ComponentItem
                 href={(c.overrideHref ?? `/components/${c.slug}`) as Route}
               >
+                {c.overridePreviewUrl && (
+                  <img
+                    src={c.overridePreviewUrl}
+                    alt=""
+                    className="size-8 shrink-0 rounded-md border border-line bg-muted"
+                    style={imageFitStyle("componentPreview")}
+                  />
+                )}
                 <ComponentItemTitle as="h3">
                   {c.metadata.title}
                 </ComponentItemTitle>

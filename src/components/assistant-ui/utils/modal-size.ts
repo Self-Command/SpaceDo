@@ -18,7 +18,6 @@ type ResizeDrag = {
   readonly y: number
   readonly width: number
   readonly height: number
-  readonly direction: 1 | -1
   last: ModalSize | null
 }
 
@@ -70,9 +69,6 @@ const storeSize = (size: ModalSize | null) => {
   }
 }
 
-const isRtl = (element: Element) =>
-  getComputedStyle(element).direction === "rtl"
-
 export const useModalSize = (contentRef: RefObject<HTMLDivElement | null>) => {
   const [size, setSize] = useState(readStoredSize)
   const dragRef = useRef<ResizeDrag | null>(null)
@@ -87,8 +83,8 @@ export const useModalSize = (contentRef: RefObject<HTMLDivElement | null>) => {
     event: PointerEvent<HTMLElement>
   ) =>
     clampSize({
-      width: drag.width - (event.clientX - drag.x) * drag.direction,
-      height: drag.height - (event.clientY - drag.y),
+      width: drag.width + (event.clientX - drag.x),
+      height: drag.height + (event.clientY - drag.y),
     })
 
   const takeDrag = (event: PointerEvent<HTMLElement>) => {
@@ -117,7 +113,6 @@ export const useModalSize = (contentRef: RefObject<HTMLDivElement | null>) => {
           y: event.clientY,
           width: rect.width,
           height: rect.height,
-          direction: isRtl(content) ? -1 : 1,
           last: null,
         }
         event.currentTarget.setPointerCapture(event.pointerId)
@@ -151,12 +146,11 @@ export const useModalSize = (contentRef: RefObject<HTMLDivElement | null>) => {
           return
         }
         const step = event.shiftKey ? RESIZE_STEP * 4 : RESIZE_STEP
-        const rtl = isRtl(content)
         const changes: Record<string, readonly [number, number]> = {
-          ArrowUp: [0, step],
-          ArrowDown: [0, -step],
-          [rtl ? "ArrowRight" : "ArrowLeft"]: [step, 0],
-          [rtl ? "ArrowLeft" : "ArrowRight"]: [-step, 0],
+          ArrowUp: [0, -step],
+          ArrowDown: [0, step],
+          ArrowLeft: [-step, 0],
+          ArrowRight: [step, 0],
         }
         const change = changes[event.key]
         if (!change) return

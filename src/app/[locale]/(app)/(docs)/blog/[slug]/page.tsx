@@ -10,6 +10,7 @@ import { hasLocale } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import type { BlogPosting as PageSchema, WithContext } from "schema-dts"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
@@ -325,7 +326,8 @@ export default async function Page({
                   style={{ aspectRatio: `${coverWidth} / ${coverHeight}` }}
                 >
                   <Image
-                    className="size-full object-cover"
+                    className="size-full"
+                    style={imageFitStyle("blogHero")}
                     src={doc.metadata.image}
                     alt={doc.metadata.title}
                     width={coverWidth}

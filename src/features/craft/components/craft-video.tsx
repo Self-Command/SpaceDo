@@ -5,6 +5,7 @@ import type { Transition } from "motion/react"
 import { motion, useInView } from "motion/react"
 import { useTranslations } from "next-intl"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { cn } from "@/lib/utils"
 import { useMediaQuery } from "@/hooks/use-media-query"
 
@@ -90,8 +91,9 @@ export function CraftVideo({
       1px always covers at least one source row. */}
       <video
         ref={videoRef}
-        className="absolute -top-px left-0 h-[calc(100%+1px)] w-full rounded-[inherit] bg-muted bg-cover bg-center object-cover"
+        className="absolute -top-px left-0 h-[calc(100%+1px)] w-full rounded-[inherit] bg-muted bg-cover bg-center"
         style={{
+          ...imageFitStyle("craft"),
           // Safari hides the poster once play() is called and shows the
           // background until the first frame decodes.
           backgroundImage: poster ? `url(${poster})` : undefined,

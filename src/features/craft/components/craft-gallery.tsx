@@ -4,6 +4,7 @@ import type { ImageProps } from "next/image"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { cn } from "@/lib/utils"
 import {
   Lightbox,
@@ -86,9 +87,9 @@ export function CraftGallery({
                   <Image
                     ref={imageRef}
                     className={cn(
-                      "rounded-[inherit] bg-muted outline -outline-offset-1 outline-foreground/10 select-none",
-                      "size-full object-cover"
+                      "size-full rounded-[inherit] bg-muted outline -outline-offset-1 outline-foreground/10 select-none"
                     )}
+                    style={imageFitStyle("craft")}
                     src={image.src}
                     alt={image.alt}
                     width={image.width}

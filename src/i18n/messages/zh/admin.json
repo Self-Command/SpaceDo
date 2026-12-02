@@ -625,6 +625,7 @@
     "close": "关闭 AI 写作助手",
     "newChat": "新对话",
     "threads": "历史对话",
+    "move": "拖动 AI 面板",
     "resize": "调整 AI 面板大小",
     "copy": "复制",
     "refresh": "重新生成",

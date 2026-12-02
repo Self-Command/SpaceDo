@@ -5,6 +5,7 @@ import { addQueryParams } from "@/utils/url"
 import { ArrowUpRightIcon } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { SPONSORSHIP_URL, UTM_PARAMS } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { cn } from "@/lib/utils"
@@ -199,7 +200,8 @@ function SponsorsGroup({
                 <img
                   src={item.logoUrl}
                   alt=""
-                  className="max-h-12 w-full max-w-50 object-contain"
+                  className="max-h-12 w-full max-w-50"
+                  style={imageFitStyle("logo", "contain")}
                 />
               ) : (
                 <span className="truncate font-medium">{item.name}</span>

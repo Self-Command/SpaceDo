@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
+import { imageFitStyle } from "@/config/image-fit"
 import type { User } from "@/features/portfolio/types/user"
 
 import { BrandMarkIsometric } from "./brand-mark-isometric"
@@ -21,12 +22,14 @@ export async function ProfileHeader({ profile }: { profile: User }) {
           <div className="-mx-px my-0 flex outline-none">
             <div className="relative z-10 size-30 rounded-full min-[24rem]:size-32 sm:size-40">
               <img
-                className="block size-full rounded-[inherit] object-cover select-none dark:hidden"
+                className="block size-full rounded-[inherit] select-none dark:hidden"
+                style={imageFitStyle("avatar")}
                 src={profile.avatarOutline}
                 alt={a11y("avatarOutline")}
               />
               <img
-                className="hidden size-full rounded-[inherit] object-cover select-none dark:block"
+                className="hidden size-full rounded-[inherit] select-none dark:block"
+                style={imageFitStyle("avatar")}
                 src={profile.avatarMonochrome}
                 alt={a11y("avatarMonochrome")}
               />

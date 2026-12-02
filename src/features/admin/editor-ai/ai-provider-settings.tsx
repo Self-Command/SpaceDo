@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Eye, EyeOff, Loader2, RefreshCw, Settings } from "lucide-react"
+import { Eye, EyeOff, Loader2, RefreshCw } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
@@ -23,10 +23,15 @@ import {
 
 import { useAIProviderSettings } from "./ai-provider-context"
 
-export function AIProviderSettingsDialog() {
+export function AIProviderSettingsDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
   const t = useTranslations("admin")
   const { config, saveConfig } = useAIProviderSettings()
-  const [open, setOpen] = React.useState(false)
   const [endpoint, setEndpoint] = React.useState(config.endpoint)
   const [apiKey, setApiKey] = React.useState(config.apiKey)
   const [model, setModel] = React.useState(config.model)
@@ -110,142 +115,134 @@ export function AIProviderSettingsDialog() {
 
     saveConfig(next)
     setError(null)
-    setOpen(false)
+    onOpenChange(false)
   }
 
   return (
-    <>
-      <Button
-        type="button"
-        size="icon"
-        variant="outline"
-        aria-label={t("editorAi.settings")}
-        className="fixed right-4 bottom-4 z-40 size-11 rounded-full shadow-lg"
-        onClick={() => {
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (next) {
           setEndpoint(config.endpoint)
           setApiKey(config.apiKey)
           setModel(config.model)
           setError(null)
-          setOpen(true)
-        }}
-      >
-        <Settings className="size-4" />
-      </Button>
+        }
+        onOpenChange(next)
+      }}
+    >
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{t("editorAi.settings")}</DialogTitle>
+          <DialogDescription>
+            {t("editorAi.settingsDescription")}
+          </DialogDescription>
+        </DialogHeader>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-lg">
-          <DialogHeader>
-            <DialogTitle>{t("editorAi.settings")}</DialogTitle>
-            <DialogDescription>
-              {t("editorAi.settingsDescription")}
-            </DialogDescription>
-          </DialogHeader>
+        <form className="space-y-5" onSubmit={handleSubmit}>
+          <div className="space-y-2">
+            <Label htmlFor="ai-provider-endpoint">
+              {t("editorAi.endpoint")}
+            </Label>
+            <Input
+              id="ai-provider-endpoint"
+              value={endpoint}
+              onChange={(event) => setEndpoint(event.target.value)}
+              placeholder="https://openrouter.ai/api/v1"
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
 
-          <form className="space-y-5" onSubmit={handleSubmit}>
-            <div className="space-y-2">
-              <Label htmlFor="ai-provider-endpoint">
-                {t("editorAi.endpoint")}
-              </Label>
+          <div className="space-y-2">
+            <Label htmlFor="ai-provider-key">{t("editorAi.apiKey")}</Label>
+            <div className="relative">
               <Input
-                id="ai-provider-endpoint"
-                value={endpoint}
-                onChange={(event) => setEndpoint(event.target.value)}
-                placeholder="https://openrouter.ai/api/v1"
+                id="ai-provider-key"
+                value={apiKey}
+                onChange={(event) => setApiKey(event.target.value)}
+                type={showKey ? "text" : "password"}
+                placeholder={t("editorAi.keyPlaceholder")}
                 autoComplete="off"
                 spellCheck={false}
+                className="pr-10"
               />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="ai-provider-key">{t("editorAi.apiKey")}</Label>
-              <div className="relative">
-                <Input
-                  id="ai-provider-key"
-                  value={apiKey}
-                  onChange={(event) => setApiKey(event.target.value)}
-                  type={showKey ? "text" : "password"}
-                  placeholder={t("editorAi.keyPlaceholder")}
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="pr-10"
-                />
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  className="absolute top-0 right-0 h-full"
-                  aria-label={
-                    showKey ? t("editorAi.hideKey") : t("editorAi.showKey")
-                  }
-                  onClick={() => setShowKey((value) => !value)}
-                >
-                  {showKey ? (
-                    <EyeOff className="size-4" />
-                  ) : (
-                    <Eye className="size-4" />
-                  )}
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {t("editorAi.keyHint")}
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="ai-provider-model">{t("editorAi.model")}</Label>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  disabled={loadingModels || !endpoint.trim()}
-                  onClick={() => void fetchModels()}
-                >
-                  {loadingModels ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <RefreshCw className="size-3.5" />
-                  )}
-                  {loadingModels
-                    ? t("editorAi.loadingModels")
-                    : t("editorAi.refreshModels")}
-                </Button>
-              </div>
-              <Input
-                id="ai-provider-model"
-                list="ai-provider-model-list"
-                value={model}
-                onChange={(event) => setModel(event.target.value)}
-                placeholder={t("editorAi.modelPlaceholder")}
-                autoComplete="off"
-                spellCheck={false}
-              />
-              <datalist id="ai-provider-model-list">
-                {models.map((item) => (
-                  <option key={item} value={item} />
-                ))}
-              </datalist>
-            </div>
-
-            {error && (
-              <p className="text-sm text-destructive" role="alert">
-                {error}
-              </p>
-            )}
-
-            <DialogFooter>
               <Button
                 type="button"
-                variant="outline"
-                onClick={() => setOpen(false)}
+                size="icon-sm"
+                variant="ghost"
+                className="absolute top-0 right-0 h-full"
+                aria-label={
+                  showKey ? t("editorAi.hideKey") : t("editorAi.showKey")
+                }
+                onClick={() => setShowKey((value) => !value)}
               >
-                {t("common.cancel")}
+                {showKey ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </Button>
-              <Button type="submit">{t("common.save")}</Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
-    </>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {t("editorAi.keyHint")}
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="ai-provider-model">{t("editorAi.model")}</Label>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={loadingModels || !endpoint.trim()}
+                onClick={() => void fetchModels()}
+              >
+                {loadingModels ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <RefreshCw className="size-3.5" />
+                )}
+                {loadingModels
+                  ? t("editorAi.loadingModels")
+                  : t("editorAi.refreshModels")}
+              </Button>
+            </div>
+            <Input
+              id="ai-provider-model"
+              list="ai-provider-model-list"
+              value={model}
+              onChange={(event) => setModel(event.target.value)}
+              placeholder={t("editorAi.modelPlaceholder")}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <datalist id="ai-provider-model-list">
+              {models.map((item) => (
+                <option key={item} value={item} />
+              ))}
+            </datalist>
+          </div>
+
+          {error && (
+            <p className="text-sm text-destructive" role="alert">
+              {error}
+            </p>
+          )}
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
+              {t("common.cancel")}
+            </Button>
+            <Button type="submit">{t("common.save")}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   )
 }

@@ -5,6 +5,10 @@ import type { AppLocale } from "@/i18n/routing"
 import { FEATURES } from "@/config/features"
 import { resolveFontChoice, type TypographySettings } from "@/config/fonts"
 import {
+  resolveImageFitSettings,
+  type ImageFitSettings,
+} from "@/config/image-fit"
+import {
   FOOTER_ITEMS,
   HEADER_ACTIONS,
   MAIN_NAV,
@@ -153,6 +157,7 @@ export type IntegrationOverride = {
 
 export type PublicAppearance = {
   grayscaleCovers: boolean
+  imageFit: ImageFitSettings
   typography: TypographySettings
 }
 
@@ -495,6 +500,7 @@ export async function getPublicAppearance(): Promise<PublicAppearance> {
 
   return {
     grayscaleCovers: config.grayscaleCovers === true,
+    imageFit: resolveImageFitSettings(config.imageFit),
     typography: {
       display: resolveFontChoice("display", textValue(typography.display)).id,
       logo: resolveFontChoice("logo", textValue(typography.logo)).id,

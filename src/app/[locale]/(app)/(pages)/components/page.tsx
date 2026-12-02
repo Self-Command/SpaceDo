@@ -8,6 +8,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 import type { CollectionPage, WithContext } from "schema-dts"
 
 import { AD_PLACEMENTS, CARBON_ADS } from "@/config/ads"
+import { imageFitStyle } from "@/config/image-fit"
 import { getWebsiteJsonLdId } from "@/config/json-ld"
 import { registryConfig } from "@/config/registry"
 import { UTM_PARAMS } from "@/config/site"
@@ -239,6 +240,14 @@ function ComponentList({
             <ComponentItem
               href={(c.overrideHref ?? `/components/${c.slug}`) as Route}
             >
+              {c.overridePreviewUrl && (
+                <img
+                  src={c.overridePreviewUrl}
+                  alt=""
+                  className="size-8 shrink-0 rounded-md border border-line bg-muted"
+                  style={imageFitStyle("componentPreview")}
+                />
+              )}
               <ComponentItemTitle as="h3">
                 {c.metadata.title}
               </ComponentItemTitle>

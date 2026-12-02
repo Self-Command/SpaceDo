@@ -126,4 +126,55 @@ describe("registry public resolver", () => {
       slug: "a",
     })
   })
+
+  it("adds custom blocks that are not backed by source code", () => {
+    const result = resolvePublicBlocks(
+      [block("source", "Source")],
+      [
+        override("custom-card", {
+          category: "experiments",
+          description: "Custom block",
+          href: "https://example.com/custom",
+          previewMediaId: "media-1",
+          title: "Custom card",
+        }),
+      ],
+      new Map([["media-1", { key: "custom.png" }]])
+    )
+
+    expect(result.find((item) => item.name === "custom-card")).toMatchObject({
+      categories: ["experiments"],
+      description: "Custom block",
+      isCustom: true,
+      overrideHref: "https://example.com/custom",
+      overridePreviewUrl: "/media/custom.png",
+      title: "Custom card",
+    })
+  })
+
+  it("adds custom components and ignores custom rows without an href", () => {
+    const result = resolvePublicComponentDocs(
+      [doc("source", "Source")],
+      [
+        override("custom-component", {
+          href: "/custom-component",
+          sortOrder: 1,
+          title: "Custom component",
+        }),
+        override("missing-link", { title: "Missing link" }),
+      ]
+    )
+
+    expect(result.map((item) => item.slug)).toEqual([
+      "source",
+      "custom-component",
+    ])
+    expect(
+      result.find((item) => item.slug === "custom-component")
+    ).toMatchObject({
+      isCustom: true,
+      metadata: { title: "Custom component" },
+      overrideHref: "/custom-component",
+    })
+  })
 })

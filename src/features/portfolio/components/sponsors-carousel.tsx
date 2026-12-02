@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { LogosCarousel } from "@/registry/components/logos-carousel"
 import { SPONSORS } from "@/features/sponsor/data"
 import type { PublicSponsor } from "@/features/sponsor/types"
@@ -81,7 +82,8 @@ function SponsorMark({
       <img
         src={sponsor.logoUrl}
         alt={sponsor.name}
-        className="h-auto w-full object-contain"
+        className="h-auto w-full"
+        style={imageFitStyle("logo", "contain")}
       />
     )
   }

@@ -19,6 +19,8 @@ import {
 } from "@/features/admin/lib/actions"
 import { nextSortOrder, saveOrder } from "@/features/admin/lib/order"
 import { requireAdmin } from "@/features/admin/lib/session"
+import { getBlocks } from "@/features/blocks/data/blocks"
+import { getComponentDocs } from "@/features/doc/data/documents"
 import { clearMediaUsage, syncMediaUsage } from "@/features/media/data/media"
 
 import {
@@ -240,6 +242,29 @@ export async function saveRegistryOverrideAction(
 
   const db = getDb()
   const values = parsed.data
+  const isCodeItem =
+    values.kind === "block"
+      ? getBlocks().some((item) => item.name === values.name)
+      : getComponentDocs(values.locale).some(
+          (item) => item.slug === values.name
+        )
+
+  if (!isCodeItem) {
+    if (!values.href) {
+      return {
+        ok: false,
+        error: "Custom registry items require an href",
+      }
+    }
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(values.name)) {
+      return {
+        ok: false,
+        error:
+          "Custom registry slugs use lowercase letters, numbers and dashes",
+      }
+    }
+  }
+
   let rowId = id ? uuid.parse(id) : null
 
   if (rowId) {

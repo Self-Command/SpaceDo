@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react"
+import type { ComponentProps, CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -61,12 +61,18 @@ export function TestimonialAvatarImg({
   className,
   src,
   alt,
+  style,
   ...props
 }: ComponentProps<"img">) {
   return (
     <img
       data-slot="testimonial-avatar-img"
-      className={cn("size-8 rounded-full object-cover select-none", className)}
+      className={cn("size-8 rounded-full select-none", className)}
+      style={{
+        objectFit:
+          "var(--image-fit-avatar, cover)" as CSSProperties["objectFit"],
+        ...style,
+      }}
       src={src}
       alt={alt}
       {...props}

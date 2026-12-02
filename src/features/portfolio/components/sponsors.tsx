@@ -1,6 +1,7 @@
 import { addQueryParams } from "@/utils/url"
 import { getTranslations } from "next-intl/server"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { SponsorItem } from "@/features/sponsor/components/sponsor-item"
@@ -57,7 +58,8 @@ export async function Sponsors({
                   <img
                     src={item.logoUrl}
                     alt={item.name}
-                    className="size-full max-h-20 object-contain"
+                    className="size-full max-h-20"
+                    style={imageFitStyle("logo", "contain")}
                   />
                 ) : (
                   <span className="px-4 font-medium">{item.name}</span>

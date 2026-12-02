@@ -625,6 +625,7 @@
     "close": "Close AI writing assistant",
     "newChat": "New chat",
     "threads": "Threads",
+    "move": "Move AI panel",
     "resize": "Resize AI panel",
     "copy": "Copy",
     "refresh": "Regenerate",

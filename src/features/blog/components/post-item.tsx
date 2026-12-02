@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation"
 import { formatDate, toFormatLocale } from "@/utils/format"
 import { useLocale, useTranslations } from "next-intl"
 
+import { imageFitStyle } from "@/config/image-fit"
 import type { Doc } from "@/features/doc/types/document"
 
 type HeadingTypes = "h2" | "h3" | "h4"
@@ -32,7 +33,8 @@ export function PostItem({
       {post.metadata.image && (
         <div className="relative aspect-1200/630 w-full overflow-hidden rounded-(--image-radius) bg-muted select-none [--image-radius:0]">
           <Image
-            className="cover-media size-full rounded-[inherit] object-cover"
+            className="cover-media size-full rounded-[inherit]"
+            style={imageFitStyle("blogCard")}
             src={post.metadata.image}
             alt={post.metadata.title}
             width={1200}

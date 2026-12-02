@@ -1,5 +1,6 @@
 import { FileTextIcon } from "lucide-react"
 
+import { imageFitStyle } from "@/config/image-fit"
 import { cn } from "@/lib/utils"
 
 import { getMediaUrl } from "../lib/constants"
@@ -34,9 +35,13 @@ export function MediaThumbnail({
           draggable={false}
           className={cn(
             "size-full",
-            fit === "cover" ? "object-cover" : "object-contain",
-            item.mimeType === "image/svg+xml" && "object-contain p-[12%]"
+            item.mimeType === "image/svg+xml" && "p-[12%]"
           )}
+          style={
+            fit === "contain" || item.mimeType === "image/svg+xml"
+              ? { objectFit: "contain" }
+              : imageFitStyle("mediaThumbnail")
+          }
         />
       ) : (
         <div className="flex flex-col items-center gap-2 text-muted-foreground">

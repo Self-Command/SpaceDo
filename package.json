@@ -36,6 +36,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx --env-file-if-exists=.env.local src/db/seed-cli.ts",
     "db:verify": "tsx --env-file-if-exists=.env.local src/db/verify-seed.ts",
+    "media:migrate-strapi": "tsx --conditions=react-server --env-file-if-exists=.env.local src/scripts/migrate-media-to-strapi.mts",
     "smoke:admin": "tsx --env-file-if-exists=.env.local src/scripts/smoke-admin.mts",
     "db:studio": "drizzle-kit studio",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,mdx}\" --cache",

@@ -39,6 +39,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".ncdai/**",
+    "strapi/**",
     // Vendored Plate editor/AI registry files are kept byte-for-byte with
     // the upstream registry; project integration code remains linted.
     "src/registry/components/editor/**",

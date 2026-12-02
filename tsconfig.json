@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -23,9 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     }
   },
   "include": [
@@ -35,9 +29,8 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "./src/scripts/build-registry.mts",
-    "./src/scripts/sync-numbers.mts"
+    "./src/scripts/sync-numbers.mts",
+    "./src/scripts/migrate-media-to-strapi.mts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules", "strapi"]
 }

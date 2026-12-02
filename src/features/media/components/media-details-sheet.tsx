@@ -127,6 +127,14 @@ function MediaDetails({
               </dd>
             </>
           )}
+          <dt>{t("media.folder")}</dt>
+          <dd className="font-mono text-xs/5">
+            {item.folderPath || t("media.rootFolder")}
+          </dd>
+          <dt>{t("media.storage")}</dt>
+          <dd className="font-mono text-xs/5">
+            {item.provider === "strapi" ? "Strapi" : "Local"}
+          </dd>
           <dt>URL</dt>
           <dd className="flex items-center gap-1">
             <a

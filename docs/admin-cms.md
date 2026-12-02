@@ -187,6 +187,57 @@ The console also exposes system-level content controls:
 - `/console/chat`: public Q&A enablement, OpenAI-compatible endpoint/key/model,
   custom system instructions, history/output limits, and rate limits.
 
+## Strapi Media Service
+
+The full media library runs as a separate Strapi 5 service:
+
+- Admin: `https://media.spacedo.org/admin`
+- API: `https://media.spacedo.org/api`
+- Health: `https://media.spacedo.org/api/media-sync/health`
+- Service: `strapi.service`
+- Releases: `/var/www/strapi/releases`
+- Shared uploads: `/var/www/strapi/shared/uploads`
+
+The site keeps provider-aware mirror rows in `media`, so existing UUID
+references and delete protection remain valid. New uploads from the site go to
+Strapi. The site console exposes folder filtering and links to the full Strapi
+media library for bulk operations, cropping, and folder management.
+
+Required GitHub Actions configuration:
+
+- Secret `STRAPI_ENV_FILE`: complete contents of `/etc/strapi/strapi.env`
+- Variables `DEPLOY_HOST` and `DEPLOY_USER`: reuse the site deployment values
+- Secrets `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS`: reuse the site deployment
+
+The Strapi deployment workflow runs a PostgreSQL 18 compatibility preflight,
+builds with Node 22, publishes an immutable release, checks
+`/api/media-sync/health`, and switches back to the previous release if the
+health check fails.
+
+First-time server setup:
+
+```bash
+sudo -u postgres createuser --login strapi_media
+sudo -u postgres createdb --owner=strapi_media strapi_media
+sudo -u postgres psql -c \
+  "ALTER ROLE strapi_media PASSWORD 'replace-with-database-password';"
+```
+
+Create a content API token in Strapi Admin under Settings, API Tokens. The site
+server uses it for uploads, deletes, alt updates, and API fallback. A custom
+token is preferred; a full-access token is acceptable for initial bootstrap.
+The token is stored only in the server-side `STRAPI_MEDIA_API_TOKEN` variable.
+
+The `STRAPI_ENV_FILE` GitHub secret must contain the full production contents
+of `/etc/strapi/strapi.env`, including the database password and the same
+`STRAPI_MEDIA_INTERNAL_SECRET` used by the Next.js service.
+
+The internal bridge header name is part of the contract between
+`src/features/media/lib/internal-auth.ts` and
+`strapi/src/utils/media-sync.ts`. Both files must use the same header name;
+changing one without the other makes Strapi list, delete guard, and lifecycle
+synchronization fail with 401.
+
 The chat model field is provider-driven: the console fetches tool-capable
 models from the configured endpoint instead of accepting a hand-written model
 ID. The browser calls the admin-authenticated `/api/console/chat/models`

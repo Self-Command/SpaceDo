@@ -1,0 +1,27 @@
+[Unit]
+Description=Strapi media service
+Documentation=https://github.com/Self-Command/SpaceDo
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=strapi
+Group=strapi
+WorkingDirectory=/var/www/strapi/current
+EnvironmentFile=/etc/strapi/strapi.env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=1536
+ExecStart=/usr/bin/node /var/www/strapi/current/node_modules/@strapi/strapi/bin/strapi.js start
+Restart=always
+RestartSec=5
+TimeoutStartSec=60
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/www/strapi/current /var/www/strapi/shared/uploads
+
+[Install]
+WantedBy=multi-user.target

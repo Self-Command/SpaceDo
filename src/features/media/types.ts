@@ -1,5 +1,7 @@
 import type { MediaKind } from "./lib/constants"
 
+export type MediaProvider = "local" | "strapi"
+
 /** Serializable media record passed to client components. */
 export type MediaItem = {
   id: string
@@ -11,6 +13,11 @@ export type MediaItem = {
   width: number | null
   height: number | null
   alt: string
+  provider: MediaProvider
+  externalId: string | null
+  externalUrl: string | null
+  folderId: string | null
+  folderPath: string | null
   /** ISO date string. */
   createdAt: string
   usageCount: number

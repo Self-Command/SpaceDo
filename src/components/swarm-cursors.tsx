@@ -1,6 +1,12 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { usePathname } from "next/navigation"
 import Script from "next/script"
 import { stripLocalePrefix } from "@/i18n/path"
@@ -15,6 +21,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
+import { createPortal } from "react-dom"
 
 import styles from "./swarm-cursors.module.css"
 
@@ -39,6 +46,10 @@ const INITIAL_SNAPSHOT: SwarmSnapshot = {
   total: 0,
   tour: false,
 }
+
+const subscribeToPortal = () => () => {}
+const getPortalNode = () => document.body
+const getServerPortalNode = () => null
 
 type Quote = {
   source?: string
@@ -161,6 +172,11 @@ export function SwarmCursors() {
   const [snapshot, setSnapshot] = useState<SwarmSnapshot>(INITIAL_SNAPSHOT)
   const [quote, setQuote] = useState<Quote | null>(null)
   const [typedQuote, setTypedQuote] = useState("")
+  const portalNode = useSyncExternalStore(
+    subscribeToPortal,
+    getPortalNode,
+    getServerPortalNode
+  )
   const snapshotRef = useRef(snapshot)
   const consolePathname = stripLocalePrefix(pathname).pathname
   const consolePath =
@@ -190,6 +206,33 @@ export function SwarmCursors() {
     setIsUnavailable(false)
     setIsRunning(window.SwarmCursors?.isRunning() ?? false)
   }, [])
+
+  useEffect(() => {
+    if (isReady) return
+
+    // A layout remount can keep the script loaded without firing onReady again.
+    // Polling the public API keeps the dock usable after client navigation.
+    const timer = window.setInterval(() => {
+      if (window.SwarmCursors) handleReady()
+    }, 100)
+
+    return () => window.clearInterval(timer)
+  }, [handleReady, isReady])
+
+  useEffect(() => {
+    if (!consolePath) return
+
+    // The console has no dock. Leaving the full-screen rebuild layer behind
+    // would cover the console and block every control.
+    window.SwarmCursors?.stop(false)
+  }, [consolePath])
+
+  useEffect(
+    () => () => {
+      window.SwarmCursors?.stop(false)
+    },
+    []
+  )
 
   useEffect(() => {
     const handleStart = () => {
@@ -380,223 +423,235 @@ export function SwarmCursors() {
         onReady={handleReady}
       />
 
-      <div
-        className={styles.dock}
-        data-swarm-dock
-        data-swarm-ignore
-        data-state={
-          isUnavailable
-            ? "unavailable"
-            : !isReady
-              ? "initializing"
-              : isRunning
-                ? snapshot.complete
-                  ? "complete"
-                  : "running"
-                : "idle"
-        }
-        role="toolbar"
-        aria-label={t("swarm.region")}
-      >
-        <div className={styles.shell}>
-          <span className={styles.aurora} aria-hidden />
-          <span className={styles.sheen} aria-hidden />
-          <span className={styles.rim} aria-hidden />
+      {portalNode &&
+        createPortal(
+          <div
+            className={styles.dock}
+            data-swarm-dock
+            data-swarm-ignore
+            data-state={
+              isUnavailable
+                ? "unavailable"
+                : !isReady
+                  ? "initializing"
+                  : isRunning
+                    ? snapshot.complete
+                      ? "complete"
+                      : "running"
+                    : "idle"
+            }
+            role="toolbar"
+            aria-label={t("swarm.region")}
+          >
+            <div className={styles.shell}>
+              <span className={styles.aurora} aria-hidden />
+              <span className={styles.sheen} aria-hidden />
+              <span className={styles.rim} aria-hidden />
 
-          <div className={styles.identity}>
-            <span className={styles.orb} aria-hidden>
-              <SparklesIcon />
-            </span>
-            <span className={styles.brand}>{t("swarm.brand")}</span>
-            <span className={styles.divider} aria-hidden />
-            <span className={styles.statusDot} aria-hidden />
-            <span className={styles.status} aria-live="polite">
-              {status}
-            </span>
-          </div>
-
-          {!isRunning && isReady && !isUnavailable && quote && (
-            <div className={styles.quoteArea}>
-              <p className={styles.quote} aria-hidden>
-                <span>{typedQuote}</span>
-                <span className={styles.quoteCursor} aria-hidden />
-              </p>
-              {quote.source && (
-                <span className={styles.quoteSource}>— {quote.source}</span>
-              )}
-              <span className={styles.srOnly} aria-live="polite">
-                {quote.text}
-              </span>
-            </div>
-          )}
-
-          {isRunning && (
-            <>
-              <div className={styles.metrics}>
-                <span className={styles.metric}>
-                  <strong>{snapshot.agents}</strong>
-                  <span>{t("swarm.agentUnit")}</span>
+              <div className={styles.identity}>
+                <span className={styles.orb} aria-hidden>
+                  <SparklesIcon />
                 </span>
+                <span className={styles.brand}>{t("swarm.brand")}</span>
                 <span className={styles.divider} aria-hidden />
-                <span className={styles.metric}>
-                  <strong>
-                    {snapshot.done.toLocaleString()} /{" "}
-                    {snapshot.total.toLocaleString()}
-                  </strong>
-                  <span>{t("swarm.layerUnit")}</span>
+                <span className={styles.statusDot} aria-hidden />
+                <span className={styles.status} aria-live="polite">
+                  {status}
                 </span>
-                {snapshot.complete && snapshot.duration > 0 && (
-                  <>
+              </div>
+
+              {!isRunning && isReady && !isUnavailable && quote && (
+                <div className={styles.quoteArea}>
+                  <p className={styles.quote} aria-hidden>
+                    <span>{typedQuote}</span>
+                    <span className={styles.quoteCursor} aria-hidden />
+                  </p>
+                  {quote.source && (
+                    <span className={styles.quoteSource}>— {quote.source}</span>
+                  )}
+                  <span className={styles.srOnly} aria-live="polite">
+                    {quote.text}
+                  </span>
+                </div>
+              )}
+
+              {isRunning && (
+                <>
+                  <div className={styles.metrics}>
+                    <span className={styles.metric}>
+                      <strong>{snapshot.agents}</strong>
+                      <span>{t("swarm.agentUnit")}</span>
+                    </span>
                     <span className={styles.divider} aria-hidden />
                     <span className={styles.metric}>
-                      <strong>{snapshot.duration.toFixed(1)}</strong>
-                      <span>{t("swarm.secondUnit")}</span>
+                      <strong>
+                        {snapshot.done.toLocaleString()} /{" "}
+                        {snapshot.total.toLocaleString()}
+                      </strong>
+                      <span>{t("swarm.layerUnit")}</span>
                     </span>
+                    {snapshot.complete && snapshot.duration > 0 && (
+                      <>
+                        <span className={styles.divider} aria-hidden />
+                        <span className={styles.metric}>
+                          <strong>{snapshot.duration.toFixed(1)}</strong>
+                          <span>{t("swarm.secondUnit")}</span>
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <div className={styles.progressArea}>
+                    <div
+                      className={styles.progressTrack}
+                      role="progressbar"
+                      aria-label={t("swarm.progress")}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(progress)}
+                    >
+                      <span
+                        className={styles.progressBar}
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+
+                    {!snapshot.complete && snapshot.total > 0 && (
+                      <span className={styles.hint}>
+                        {t("swarm.scrollHint")}
+                      </span>
+                    )}
+                  </div>
+                </>
+              )}
+
+              <div className={styles.actions}>
+                {!isReady || isUnavailable ? (
+                  <button
+                    className={styles.action}
+                    type="button"
+                    disabled
+                    aria-label={status}
+                    title={status}
+                  >
+                    <SparklesIcon aria-hidden />
+                    <span>{status}</span>
+                  </button>
+                ) : !isRunning ? (
+                  <>
+                    <button
+                      className={styles.primary}
+                      type="button"
+                      data-action="start"
+                      aria-label={t("swarm.start")}
+                      title={t("swarm.start")}
+                      onClick={start}
+                    >
+                      <PlayIcon aria-hidden />
+                      <span>{t("swarm.start")}</span>
+                    </button>
+                    <span className={styles.hotkey}>{t("swarm.hotkey")}</span>
+                  </>
+                ) : snapshot.complete ? (
+                  <>
+                    <button
+                      className={styles.action}
+                      type="button"
+                      data-action="replay"
+                      aria-label={t("swarm.replay")}
+                      title={t("swarm.replay")}
+                      onClick={replay}
+                    >
+                      <RotateCcwIcon aria-hidden />
+                      <span>{t("swarm.replay")}</span>
+                    </button>
+                    <button
+                      className={styles.primary}
+                      type="button"
+                      data-action="live"
+                      aria-label={t("swarm.live")}
+                      title={t("swarm.live")}
+                      onClick={live}
+                    >
+                      <PlayIcon aria-hidden />
+                      <span>{t("swarm.live")}</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      className={styles.action}
+                      data-active={snapshot.tour}
+                      type="button"
+                      data-action="tour"
+                      aria-pressed={snapshot.tour}
+                      aria-label={
+                        snapshot.tour ? t("swarm.touring") : t("swarm.tour")
+                      }
+                      title={
+                        snapshot.tour ? t("swarm.touring") : t("swarm.tour")
+                      }
+                      onClick={toggleTour}
+                    >
+                      <ScanEyeIcon aria-hidden />
+                      <span>
+                        {snapshot.tour ? t("swarm.touring") : t("swarm.tour")}
+                      </span>
+                    </button>
+                    <button
+                      className={styles.action}
+                      type="button"
+                      data-action="speed"
+                      aria-label={t("swarm.speedLabel")}
+                      title={t("swarm.speedLabel")}
+                      onClick={cycleSpeed}
+                    >
+                      <GaugeIcon aria-hidden />
+                      <span>{snapshot.speed}×</span>
+                    </button>
+                    <button
+                      className={styles.action}
+                      data-active={!snapshot.sound}
+                      type="button"
+                      data-action="sound"
+                      aria-pressed={snapshot.sound}
+                      aria-label={t("swarm.sound")}
+                      title={
+                        snapshot.sound
+                          ? t("swarm.soundOff")
+                          : t("swarm.soundOn")
+                      }
+                      onClick={toggleSound}
+                    >
+                      {snapshot.sound ? (
+                        <Volume2Icon aria-hidden />
+                      ) : (
+                        <VolumeXIcon aria-hidden />
+                      )}
+                      <span className={styles.optional}>
+                        {snapshot.sound
+                          ? t("swarm.soundOn")
+                          : t("swarm.soundOff")}
+                      </span>
+                    </button>
+                    <button
+                      className={styles.action}
+                      type="button"
+                      data-action="exit"
+                      aria-label={t("swarm.exit")}
+                      title={t("swarm.exit")}
+                      onClick={exit}
+                    >
+                      <XIcon aria-hidden />
+                      <span className={styles.optional}>{t("swarm.exit")}</span>
+                    </button>
                   </>
                 )}
               </div>
-
-              <div className={styles.progressArea}>
-                <div
-                  className={styles.progressTrack}
-                  role="progressbar"
-                  aria-label={t("swarm.progress")}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.round(progress)}
-                >
-                  <span
-                    className={styles.progressBar}
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-
-                {!snapshot.complete && snapshot.total > 0 && (
-                  <span className={styles.hint}>{t("swarm.scrollHint")}</span>
-                )}
-              </div>
-            </>
-          )}
-
-          <div className={styles.actions}>
-            {!isReady || isUnavailable ? (
-              <button
-                className={styles.action}
-                type="button"
-                disabled
-                aria-label={status}
-                title={status}
-              >
-                <SparklesIcon aria-hidden />
-                <span>{status}</span>
-              </button>
-            ) : !isRunning ? (
-              <>
-                <button
-                  className={styles.primary}
-                  type="button"
-                  data-action="start"
-                  aria-label={t("swarm.start")}
-                  title={t("swarm.start")}
-                  onClick={start}
-                >
-                  <PlayIcon aria-hidden />
-                  <span>{t("swarm.start")}</span>
-                </button>
-                <span className={styles.hotkey}>{t("swarm.hotkey")}</span>
-              </>
-            ) : snapshot.complete ? (
-              <>
-                <button
-                  className={styles.action}
-                  type="button"
-                  data-action="replay"
-                  aria-label={t("swarm.replay")}
-                  title={t("swarm.replay")}
-                  onClick={replay}
-                >
-                  <RotateCcwIcon aria-hidden />
-                  <span>{t("swarm.replay")}</span>
-                </button>
-                <button
-                  className={styles.primary}
-                  type="button"
-                  data-action="live"
-                  aria-label={t("swarm.live")}
-                  title={t("swarm.live")}
-                  onClick={live}
-                >
-                  <PlayIcon aria-hidden />
-                  <span>{t("swarm.live")}</span>
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  className={styles.action}
-                  data-active={snapshot.tour}
-                  type="button"
-                  data-action="tour"
-                  aria-pressed={snapshot.tour}
-                  aria-label={
-                    snapshot.tour ? t("swarm.touring") : t("swarm.tour")
-                  }
-                  title={snapshot.tour ? t("swarm.touring") : t("swarm.tour")}
-                  onClick={toggleTour}
-                >
-                  <ScanEyeIcon aria-hidden />
-                  <span>
-                    {snapshot.tour ? t("swarm.touring") : t("swarm.tour")}
-                  </span>
-                </button>
-                <button
-                  className={styles.action}
-                  type="button"
-                  data-action="speed"
-                  aria-label={t("swarm.speedLabel")}
-                  title={t("swarm.speedLabel")}
-                  onClick={cycleSpeed}
-                >
-                  <GaugeIcon aria-hidden />
-                  <span>{snapshot.speed}×</span>
-                </button>
-                <button
-                  className={styles.action}
-                  data-active={!snapshot.sound}
-                  type="button"
-                  data-action="sound"
-                  aria-pressed={snapshot.sound}
-                  aria-label={t("swarm.sound")}
-                  title={
-                    snapshot.sound ? t("swarm.soundOff") : t("swarm.soundOn")
-                  }
-                  onClick={toggleSound}
-                >
-                  {snapshot.sound ? (
-                    <Volume2Icon aria-hidden />
-                  ) : (
-                    <VolumeXIcon aria-hidden />
-                  )}
-                  <span className={styles.optional}>
-                    {snapshot.sound ? t("swarm.soundOn") : t("swarm.soundOff")}
-                  </span>
-                </button>
-                <button
-                  className={styles.action}
-                  type="button"
-                  data-action="exit"
-                  aria-label={t("swarm.exit")}
-                  title={t("swarm.exit")}
-                  onClick={exit}
-                >
-                  <XIcon aria-hidden />
-                  <span className={styles.optional}>{t("swarm.exit")}</span>
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
+            </div>
+          </div>,
+          portalNode
+        )}
     </>
   )
 }

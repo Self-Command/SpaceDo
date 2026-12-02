@@ -59,6 +59,30 @@ async function waitForDock(page) {
   )
 }
 
+async function assertDockOnTop(page, label) {
+  const result = await page.evaluate(() => {
+    const dock = document.querySelector("[data-swarm-dock]")
+    if (!dock) return { contains: false, target: null }
+
+    const rect = dock.getBoundingClientRect()
+    const target = document.elementFromPoint(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2
+    )
+
+    return {
+      contains: Boolean(target && dock.contains(target)),
+      target: target?.tagName ?? null,
+    }
+  })
+
+  if (!result.contains) {
+    throw new Error(
+      `${label}: dock is covered (top element: ${result.target ?? "none"})`
+    )
+  }
+}
+
 async function waitForEngine(page) {
   await page.waitForFunction(
     () => Boolean(window.__swarmRebuild?.app?.engine?.started),
@@ -164,6 +188,7 @@ async function verifyRoute(browser, route) {
   }
 
   await startFromDock(page)
+  await assertDockOnTop(page, route)
   await page.waitForFunction(
     () => {
       const dock = document.querySelector("[data-swarm-dock]")
@@ -211,6 +236,7 @@ async function verifyDockControls(browser) {
     })
     await page.waitForSelector("[data-swarm-dock] button[data-action=start]")
     await startFromDock(page)
+    await assertDockOnTop(page, "dock controls")
 
     await page.waitForFunction(
       () => {
@@ -271,6 +297,69 @@ async function verifyDockControls(browser) {
     console.log("PASS persistent dock controls")
   } finally {
     await context.close()
+  }
+}
+
+async function verifyClientNavigation(browser) {
+  for (const viewport of [
+    { name: "desktop", width: 1440, height: 1000 },
+    {
+      name: "mobile",
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    },
+  ]) {
+    const context = await browser.createBrowserContext()
+    const page = await context.newPage()
+    const errors = []
+    page.on("pageerror", (error) => errors.push(error.message))
+    const { name, ...viewportOptions } = viewport
+
+    try {
+      await page.setViewport(viewportOptions)
+      await page.goto(`${baseUrl}/`, {
+        waitUntil: "networkidle0",
+        timeout: 45_000,
+      })
+      await waitForIdleDock(page, "启动重建")
+      await startFromDock(page)
+      await assertDockOnTop(page, `${name} client navigation start`)
+
+      await page.evaluate(() => window.next.router.push("/blog"))
+      await page.waitForFunction(() => location.pathname === "/blog", {
+        timeout: 15_000,
+      })
+      await assertDockOnTop(page, `${name} client navigation /blog`)
+
+      await page.evaluate(() => window.next.router.push("/console/login"))
+      await page.waitForFunction(() => location.pathname === "/console/login", {
+        timeout: 15_000,
+      })
+      await page.waitForFunction(
+        () => document.querySelector("swarm-rebuild") === null,
+        { timeout: 10_000 }
+      )
+
+      await page.evaluate(() => window.next.router.push("/"))
+      await page.waitForFunction(() => location.pathname === "/", {
+        timeout: 15_000,
+      })
+      await waitForIdleDock(page, "启动重建")
+      await assertDockOnTop(page, `${name} client navigation returned`)
+
+      if (errors.length > 0) {
+        throw new Error(
+          `${name} client navigation errors: ${errors.join(" | ")}`
+        )
+      }
+
+      console.log(`PASS ${name} client navigation keeps the dock usable`)
+    } finally {
+      await context.close()
+    }
   }
 }
 
@@ -490,6 +579,7 @@ async function main() {
     }
 
     await verifyDockControls(browser)
+    await verifyClientNavigation(browser)
     await verifyQueryAndHotkey(browser)
     await verifyQuoteCycle(browser)
     await verifyCompletion(browser)

@@ -7,6 +7,7 @@ import enChat from "./messages/en/chat.json"
 import enCommon from "./messages/en/common.json"
 import enComponentsUi from "./messages/en/components-ui.json"
 import enCraft from "./messages/en/craft.json"
+import enCustomRegistry from "./messages/en/custom-registry.json"
 import enErrors from "./messages/en/errors.json"
 import enFooter from "./messages/en/footer.json"
 import enHome from "./messages/en/home.json"
@@ -28,6 +29,7 @@ import zhChat from "./messages/zh/chat.json"
 import zhCommon from "./messages/zh/common.json"
 import zhComponentsUi from "./messages/zh/components-ui.json"
 import zhCraft from "./messages/zh/craft.json"
+import zhCustomRegistry from "./messages/zh/custom-registry.json"
 import zhErrors from "./messages/zh/errors.json"
 import zhFooter from "./messages/zh/footer.json"
 import zhHome from "./messages/zh/home.json"
@@ -51,6 +53,7 @@ export const messages = {
     portfolio: zhPortfolio,
     blocks: zhBlocks,
     craft: zhCraft,
+    customRegistry: zhCustomRegistry,
     blog: zhBlog,
     bookmarks: zhBookmarks,
     insights: zhInsights,
@@ -74,6 +77,7 @@ export const messages = {
     portfolio: enPortfolio,
     blocks: enBlocks,
     craft: enCraft,
+    customRegistry: enCustomRegistry,
     blog: enBlog,
     bookmarks: enBookmarks,
     insights: enInsights,

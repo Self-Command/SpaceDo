@@ -46,6 +46,7 @@ export type RegistryCatalogAdminRow = {
   preview: MediaItem | null
   previewMediaId: string | null
   sortOrder: number
+  sourceCode: string
   sourceCategory: string
   sourceDescription: string
   sourceTitle: string
@@ -122,6 +123,7 @@ export async function getMarketingForAdmin(): Promise<{
       preview,
       previewMediaId: override?.previewMediaId ?? null,
       sortOrder: override?.sortOrder ?? index,
+      sourceCode: override?.sourceCode ?? "",
       sourceCategory: source.category,
       sourceDescription: source.description,
       sourceTitle: source.title,

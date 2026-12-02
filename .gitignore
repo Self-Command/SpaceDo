@@ -46,3 +46,6 @@ next-env.d.ts
 
 # ncdai
 .ncdai
+
+# generated registry preview runtime
+/public/registry-runtime.js

@@ -2,6 +2,7 @@ import "server-only"
 
 import { getDb } from "@/db"
 import { registryOverride } from "@/db/schema/marketing"
+import { getPathname } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { and, asc, eq } from "drizzle-orm"
 
@@ -21,6 +22,31 @@ import {
 
 export type RegistryOverride = typeof registryOverride.$inferSelect
 export type { PublicBlock, PublicComponentDoc }
+
+export async function getPublicCustomRegistryEntry(
+  locale: AppLocale,
+  kind: "block" | "component",
+  name: string
+) {
+  try {
+    const [row] = await getDb()
+      .select()
+      .from(registryOverride)
+      .where(
+        and(
+          eq(registryOverride.locale, locale),
+          eq(registryOverride.kind, kind),
+          eq(registryOverride.name, name),
+          eq(registryOverride.enabled, true)
+        )
+      )
+      .limit(1)
+
+    return row?.sourceCode.trim() ? row : null
+  } catch {
+    return null
+  }
+}
 
 async function getOverrides(locale: AppLocale, kind: "block" | "component") {
   try {
@@ -67,7 +93,14 @@ export async function getPublicBlocks(
   const resolved = resolvePublicBlocks(
     blocks,
     [...map.values()] as RegistryOverrideLike[],
-    previews
+    previews,
+    {
+      customHref: (kind, name) =>
+        getPathname({
+          locale,
+          href: `/registry/${kind}/${name}`,
+        }),
+    }
   )
 
   return category
@@ -86,6 +119,13 @@ export async function getPublicComponentDocs(
   return resolvePublicComponentDocs(
     docs,
     [...map.values()] as RegistryOverrideLike[],
-    previews
+    previews,
+    {
+      customHref: (kind, name) =>
+        getPathname({
+          locale,
+          href: `/registry/${kind}/${name}`,
+        }),
+    }
   )
 }

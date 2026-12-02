@@ -55,3 +55,12 @@ components and runtime.
   `@assistant-ui/react-markdown`
 - The editor remains Plate. assistant-ui supplies the chat surface, streaming
   state, tool-call rendering and approval flow.
+
+## Registry Code Editor And Sandbox
+
+- `@uiw/react-codemirror` and `@codemirror/lang-javascript` (MIT) provide the
+  TypeScript/TSX editor.
+- `@babel/standalone` (MIT) compiles custom TSX in the browser before it is
+  executed inside a sandboxed iframe.
+- `@tailwindcss/browser` and `esbuild` generate the local preview runtime.
+  Custom code never receives same-origin access to the console.

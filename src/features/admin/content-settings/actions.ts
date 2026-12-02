@@ -9,6 +9,8 @@ import {
 } from "@/features/admin/lib/actions"
 import { requireAdmin } from "@/features/admin/lib/session"
 import { updateSiteSettings } from "@/features/admin/lib/site-settings"
+import { pickBestModelMatch } from "@/features/chat/lib/model-match"
+import { fetchChatModels } from "@/features/chat/lib/models"
 import { mergeContentConfig } from "@/features/content/content-config"
 import type {
   AnalyticsSettings,
@@ -81,8 +83,33 @@ export async function saveChatSettingsAction(
   const parsed = chatSettingsSchema.safeParse(value)
   if (!parsed.success) return invalidResult(parsed.error)
   const current = await getContentConfig()
+  const apiKey = parsed.data.apiKey || current.chat.apiKey
+  const endpoint = parsed.data.endpoint || current.chat.endpoint
+
+  let models: string[]
+  try {
+    models = await fetchChatModels(endpoint, apiKey, { refresh: true })
+  } catch (error) {
+    return {
+      ok: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not validate the chat provider.",
+    }
+  }
+
+  const model = pickBestModelMatch(parsed.data.model, models) ?? models[0] ?? ""
+  if (!model) {
+    return {
+      ok: false,
+      error: "The provider returned no tool-capable models.",
+    }
+  }
+
   return saveSection("chat", {
     ...parsed.data,
-    apiKey: parsed.data.apiKey || current.chat.apiKey,
+    apiKey,
+    model,
   })
 }

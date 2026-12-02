@@ -30,6 +30,8 @@
     "rateLimited": "A lot of questions at once. Give it a moment and try again.",
     "sessionEnded": "This conversation has reached its turn limit. Start a new one.",
     "blocked": "That is not something this chat can answer. Ask me about the site's projects or experience instead.",
+    "providerAuth": "The chat provider API key is invalid or expired. Ask the site administrator to update it.",
+    "providerUnavailable": "The chat model provider is temporarily unavailable. Try again later.",
     "generic": "Chat is temporarily unavailable. Try again later."
   },
   "unavailable": {

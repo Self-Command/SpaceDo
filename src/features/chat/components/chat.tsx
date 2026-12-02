@@ -20,6 +20,9 @@ function textOf(message: UIMessage) {
 
 function errorCode(error: Error | undefined) {
   if (!error) return null
+  if (error.message.includes("providerAuth")) return "providerAuth"
+  if (error.message.includes("providerUnavailable"))
+    return "providerUnavailable"
   try {
     const parsed = JSON.parse(error.message) as { error?: unknown }
     return typeof parsed.error === "string" ? parsed.error : "generic"
@@ -56,7 +59,9 @@ export function Chat({ locale }: { locale: "zh" | "en" }) {
     code === "unavailable" ||
     code === "rateLimited" ||
     code === "sessionEnded" ||
-    code === "blocked"
+    code === "blocked" ||
+    code === "providerAuth" ||
+    code === "providerUnavailable"
       ? code
       : "generic"
   const errorMessage = code ? t(`errors.${errorKey}`) : null

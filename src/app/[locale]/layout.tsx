@@ -171,6 +171,7 @@ export default async function RootLayout({
             resume: loadedMessages.resume,
             wakatime: loadedMessages.wakatime,
             chat: loadedMessages.chat,
+            customRegistry: loadedMessages.customRegistry,
             admin: loadedMessages.admin,
           }}
           timeZone="Asia/Shanghai"

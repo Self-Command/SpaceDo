@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 
 import { imageFitStyle } from "@/config/image-fit"
+import { CUSTOM_REGISTRY_CODE_TEMPLATE } from "@/config/registry-code"
 import { Button } from "@/components/ui/button"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -52,6 +53,7 @@ import type {
   TestimonialAdminRow,
   TimelineAdminRow,
 } from "./queries"
+import { RegistryCodeEditor } from "./registry-code-editor"
 import {
   craftSchema,
   registryOverrideSchema,
@@ -129,6 +131,7 @@ const emptyRegistry = (): RegistryOverrideInput => ({
   locale: "zh",
   title: "",
   description: "",
+  sourceCode: CUSTOM_REGISTRY_CODE_TEMPLATE,
   category: "",
   href: "",
   previewMediaId: null,
@@ -766,9 +769,6 @@ function SponsorsSection({ rows }: { rows: SponsorAdminRow[] }) {
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
           />
-          <p className="text-xs text-muted-foreground">
-            自定义 slug 仅支持小写字母、数字和连字符，并必须填写演示或详情链接。
-          </p>
         </Field>
         <Field>
           <FieldLabel>链接</FieldLabel>
@@ -1100,6 +1100,7 @@ function RegistrySection({
       locale: row.locale as "zh" | "en",
       title: row.title,
       description: row.description,
+      sourceCode: row.sourceCode,
       category: row.category,
       href: row.href,
       previewMediaId: row.previewMediaId,
@@ -1123,6 +1124,7 @@ function RegistrySection({
       locale: item.locale,
       title: item.title,
       description: item.description,
+      sourceCode: item.sourceCode,
       category: item.category,
       href: item.href,
       previewMediaId: item.previewMediaId,
@@ -1139,13 +1141,14 @@ function RegistrySection({
       toast.add({ type: "error", title: "请检查 Registry 字段" })
       return
     }
-    if (draftIsCustom && !next.data.href) {
+    if (draftIsCustom && !next.data.sourceCode.trim() && !next.data.href) {
       toast.add({
         type: "error",
-        title: "自定义 Block / Component 必须填写演示或详情链接",
+        title: "自定义 Block / Component 必须填写组件源码或详情链接",
       })
       return
     }
+    if (!draftIsCustom) next.data.sourceCode = ""
     startTransition(async () => {
       const result = await saveRegistryOverrideAction(editingId, next.data)
       if (!result.ok) {
@@ -1167,7 +1170,7 @@ function RegistrySection({
   return (
     <SectionShell
       title="Blocks / Components"
-      description="管理代码注册表项，也可以新增自定义 Block / Component，并配置预览图、详情链接、分类、排序和可见性。"
+      description="管理代码注册表项，也可以直接在后台编写自定义 Block / Component 的 TSX 源码，实时预览后发布。"
       onCreate={startCreate}
     >
       <Field className="mb-4">
@@ -1197,7 +1200,7 @@ function RegistrySection({
         </Select>
         <p className="text-xs text-muted-foreground">
           选择后自动填入注册表名称和来源信息；名称输入框只用于代码中不存在的自定义条目。
-          自定义条目必须填写可访问的演示或详情链接。
+          自定义条目可写组件源码，也可以填写外部演示链接。
         </p>
       </Field>
       <div className="mb-5 flex flex-col gap-3">
@@ -1268,6 +1271,10 @@ function RegistrySection({
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
           />
+          <p className="text-xs text-muted-foreground">
+            自定义 slug
+            仅支持小写字母、数字和连字符；未填写链接时使用系统内置详情页。
+          </p>
         </Field>
         <Field>
           <FieldLabel>语言</FieldLabel>
@@ -1308,6 +1315,19 @@ function RegistrySection({
             rows={3}
           />
         </Field>
+        {draftIsCustom ? (
+          <Field className="md:col-span-2">
+            <FieldLabel>组件源码与实时预览</FieldLabel>
+            <RegistryCodeEditor
+              value={draft.sourceCode}
+              onChange={(sourceCode) => setDraft({ ...draft, sourceCode })}
+            />
+          </Field>
+        ) : (
+          <div className="rounded-xl border border-dashed border-line p-4 text-sm text-muted-foreground md:col-span-2">
+            当前条目的实现代码来自源码注册表。这里只管理公开列表中的标题、描述、分类、预览、排序和显隐。
+          </div>
+        )}
         <Field>
           <FieldLabel>预览图</FieldLabel>
           <MediaField

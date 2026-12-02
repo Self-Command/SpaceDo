@@ -30,7 +30,7 @@ export default async function AdminChatPage() {
         title={t("chatSettings.title")}
         description={t("chatSettings.description")}
       />
-      <ChatSettingsForm initial={initial} />
+      <ChatSettingsForm initial={initial} hasApiKey={Boolean(chat.apiKey)} />
     </AdminPage>
   )
 }

@@ -1,0 +1,9 @@
+{
+  "blockLabel": "Custom block",
+  "componentLabel": "Custom component",
+  "backToBlocks": "Back to blocks",
+  "backToComponents": "Back to components",
+  "preview": "Live preview",
+  "source": "Component source",
+  "category": "Category"
+}

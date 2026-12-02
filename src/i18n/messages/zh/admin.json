@@ -112,6 +112,16 @@
     "endpoint": "API Endpoint / Base URL",
     "apiKey": "API Key",
     "model": "模型",
+    "modelHint": "保存 Endpoint 和 API Key 后自动获取支持工具调用的模型，无需手动填写模型 ID。",
+    "modelSearch": "搜索模型",
+    "modelLoading": "正在获取模型…",
+    "modelLoaded": "已加载 {count} 个可用模型",
+    "modelLoadFailed": "模型获取失败：{error}",
+    "refreshModels": "刷新模型",
+    "selectModel": "选择模型",
+    "modelRequired": "请先选择一个可用模型。",
+    "apiKeyConfigured": "已配置；留空保持现有 Key",
+    "apiKeyPlaceholder": "输入 API Key",
     "systemPrompt": "附加系统提示词",
     "limits": "请求限制",
     "limitsHint": "控制历史、输出、步数和频率限制。",
@@ -633,6 +643,12 @@
     "loadingEarlier": "正在加载更早消息",
     "youSaid": "你说",
     "assistantSaid": "AI 说"
+  },
+  "customRegistry": {
+    "code": "组件源码",
+    "preview": "实时预览",
+    "characters": "{count} 字符",
+    "codeHint": "编写自包含的 TSX 组件，入口必须是 CustomPreview。React 和常用 hooks 会自动注入，无需 import；可使用 Tailwind 类名。代码在隔离的无同源 iframe 中运行。"
   },
   "errors": {
     "notConfigured": "后台尚未配置。",

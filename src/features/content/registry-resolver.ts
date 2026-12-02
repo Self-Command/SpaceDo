@@ -9,6 +9,7 @@ export type RegistryOverrideLike = {
   name: string
   previewMediaId: string | null
   sortOrder: number
+  sourceCode?: string
   title: string
   updatedAt: Date | string
 }
@@ -29,6 +30,10 @@ export type PublicComponentDoc = Doc & {
 }
 
 export type PreviewLookup = ReadonlyMap<string, { key: string }>
+
+export type RegistryResolveOptions = {
+  customHref?: (kind: "block" | "component", name: string) => string
+}
 
 export function dedupeOverrides<T extends RegistryOverrideLike>(
   overrides: T[]
@@ -61,7 +66,8 @@ function previewUrl(
 export function resolvePublicBlocks(
   blocks: Block[],
   overrides: RegistryOverrideLike[],
-  previews: PreviewLookup = new Map()
+  previews: PreviewLookup = new Map(),
+  options: RegistryResolveOptions = {}
 ): PublicBlock[] {
   const map = dedupeOverrides(overrides)
   const sourceOrder = new Map(blocks.map((block, index) => [block.name, index]))
@@ -99,10 +105,18 @@ export function resolvePublicBlocks(
       (override) =>
         override.enabled &&
         !sourceNames.has(override.name) &&
-        Boolean(override.href)
+        Boolean(
+          override.href ||
+          (override.sourceCode?.trim() &&
+            options.customHref?.("block", override.name))
+        )
     )
     .map((override) => {
       const url = previewUrl(override, previews)
+      const href =
+        override.href ||
+        options.customHref?.("block", override.name) ||
+        undefined
 
       return {
         categories: [override.category || "custom"],
@@ -113,7 +127,7 @@ export function resolvePublicBlocks(
         hasDescriptionOverride: Boolean(override.description),
         hasTitleOverride: Boolean(override.title),
         isCustom: true,
-        overrideHref: override.href,
+        ...(href ? { overrideHref: href } : {}),
         ...(url ? { overridePreviewUrl: url } : {}),
       } as unknown as PublicBlock
     })
@@ -133,7 +147,8 @@ export function resolvePublicBlocks(
 export function resolvePublicComponentDocs(
   docs: Doc[],
   overrides: RegistryOverrideLike[],
-  previews: PreviewLookup = new Map()
+  previews: PreviewLookup = new Map(),
+  options: RegistryResolveOptions = {}
 ): PublicComponentDoc[] {
   const map = dedupeOverrides(overrides)
   const sourceOrder = new Map(docs.map((doc, index) => [doc.slug, index]))
@@ -164,10 +179,18 @@ export function resolvePublicComponentDocs(
       (override) =>
         override.enabled &&
         !sourceNames.has(override.name) &&
-        Boolean(override.href)
+        Boolean(
+          override.href ||
+          (override.sourceCode?.trim() &&
+            options.customHref?.("component", override.name))
+        )
     )
     .map((override) => {
       const url = previewUrl(override, previews)
+      const href =
+        override.href ||
+        options.customHref?.("component", override.name) ||
+        undefined
       const updatedAt = new Date(override.updatedAt).toISOString()
 
       return {
@@ -181,7 +204,7 @@ export function resolvePublicComponentDocs(
         },
         slug: override.name,
         isCustom: true,
-        overrideHref: override.href,
+        ...(href ? { overrideHref: href } : {}),
         ...(url ? { overridePreviewUrl: url } : {}),
       } as unknown as PublicComponentDoc
     })

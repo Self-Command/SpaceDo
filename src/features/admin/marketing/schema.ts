@@ -59,6 +59,7 @@ export const registryOverrideSchema = z.object({
   locale: localeSchema,
   title: z.string().trim().max(180).default(""),
   description: z.string().trim().max(2000).default(""),
+  sourceCode: z.string().max(200_000).default(""),
   category: z.string().trim().max(120).default(""),
   href: z
     .string()

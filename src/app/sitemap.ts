@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { getLanguageAlternates, localizedPath } from "@/i18n/metadata"
+import { stripLocalePrefix } from "@/i18n/path"
 
 import { blockCategories } from "@/config/registry"
 import { SITE_INFO } from "@/config/site"
@@ -39,15 +40,47 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         (
           await Promise.all(
             locales.map(async (locale) =>
-              (await getPublicComponentDocs(locale)).map((post) => ({
-                slug: post.slug,
-                lastModified: post.metadata.updatedAt,
-              }))
+              (await getPublicComponentDocs(locale))
+                .filter((post) => !post.isCustom)
+                .map((post) => ({
+                  slug: post.slug,
+                  lastModified: post.metadata.updatedAt,
+                }))
             )
           )
         ).flat(),
         "/components"
       )
+    : []
+
+  const customComponentPages = features.components
+    ? [
+        ...new Map(
+          (
+            await Promise.all(
+              locales.map(async (locale) =>
+                (await getPublicComponentDocs(locale)).filter(
+                  (post) =>
+                    post.isCustom &&
+                    post.overrideHref?.startsWith("/") &&
+                    !post.overrideHref.startsWith("//")
+                )
+              )
+            )
+          )
+            .flat()
+            .map((post) => {
+              const path = stripLocalePrefix(post.overrideHref!).pathname
+              return [
+                path,
+                {
+                  path,
+                  lastModified: post.metadata.updatedAt,
+                },
+              ]
+            })
+        ).values(),
+      ]
     : []
 
   const blockCategoryPages = features.blocks
@@ -66,13 +99,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             )
           )
             .flat()
-            .map((block) => [
-              `${block.categories?.[0] ?? "marketing"}/${block.name}`,
-              {
-                path: `/blocks/${block.categories?.[0] ?? "marketing"}/${block.name}`,
-                lastModified: now,
-              },
-            ])
+            .flatMap((block) => {
+              if (block.isCustom) {
+                if (
+                  !block.overrideHref?.startsWith("/") ||
+                  block.overrideHref.startsWith("//")
+                ) {
+                  return []
+                }
+
+                const path = stripLocalePrefix(block.overrideHref).pathname
+                return [[path, { path, lastModified: now }] as const]
+              }
+
+              const path = `/blocks/${block.categories?.[0] ?? "marketing"}/${block.name}`
+              return [[path, { path, lastModified: now }] as const]
+            })
         ).values(),
       ]
     : []
@@ -100,6 +142,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...routes,
     ...posts,
     ...components,
+    ...customComponentPages,
     ...blockCategoryPages,
     ...blocks,
   ]

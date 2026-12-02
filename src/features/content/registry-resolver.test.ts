@@ -177,4 +177,26 @@ describe("registry public resolver", () => {
       overrideHref: "/custom-component",
     })
   })
+
+  it("builds internal pages for code-backed custom entries", () => {
+    const [result] = resolvePublicBlocks(
+      [],
+      [
+        override("code-only", {
+          sourceCode: "function CustomPreview() { return <div /> }",
+          title: "Code only",
+        }),
+      ],
+      new Map(),
+      {
+        customHref: (kind, name) => `/registry/${kind}/${name}`,
+      }
+    )
+
+    expect(result).toMatchObject({
+      isCustom: true,
+      overrideHref: "/registry/block/code-only",
+      title: "Code only",
+    })
+  })
 })

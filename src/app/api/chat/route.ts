@@ -9,6 +9,7 @@ import { z } from "zod"
 
 import { CHAT_ENDPOINT, CHAT_MODEL } from "@/features/chat/config"
 import { getCorpus } from "@/features/chat/corpus"
+import { ChatProviderError, resolveChatModel } from "@/features/chat/lib/models"
 import { loadSystemPrompt } from "@/features/chat/lib/prompt"
 import { createRateLimiter, getClientIp } from "@/features/chat/lib/rate-limit"
 import { createChatTools } from "@/features/chat/lib/tools"
@@ -137,12 +138,25 @@ export async function POST(request: Request) {
   const prompt = await loadSystemPrompt(locale, entries, settings.systemPrompt)
   const retrieved: typeof entries = []
 
+  const endpoint = settings.endpoint.trim() || CHAT_ENDPOINT
+  let modelId: string
+  try {
+    modelId = await resolveChatModel(
+      endpoint,
+      apiKey,
+      settings.model.trim() || CHAT_MODEL
+    )
+  } catch (error) {
+    if (error instanceof ChatProviderError && error.code === "providerAuth") {
+      return problem("providerAuth", 502)
+    }
+    return problem("providerUnavailable", 502)
+  }
   const provider = createOpenAICompatible({
     apiKey,
-    baseURL: settings.endpoint.trim() || CHAT_ENDPOINT,
+    baseURL: endpoint,
     name: "space-do-chat",
   })
-  const modelId = settings.model.trim() || CHAT_MODEL
   const model = provider(modelId)
   const maxHistoryMessages =
     settings.maxHistoryMessages > 0

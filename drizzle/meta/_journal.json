@@ -85,6 +85,13 @@
       "when": 1796400000000,
       "tag": "0011_admin_content",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796188080779,
+      "tag": "0012_spotty_nightcrawler",
+      "breakpoints": true
     }
   ]
 }

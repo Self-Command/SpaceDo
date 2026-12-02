@@ -30,6 +30,8 @@
     "rateLimited": "问题有点频繁，请等一会儿再问。",
     "sessionEnded": "这次对话已经达到轮数上限，可以开一个新对话。",
     "blocked": "这个问题不适合在这里回答。你可以问我关于本站项目或经历的问题。",
+    "providerAuth": "问答服务的 API Key 无效或已过期，请联系站点管理员更新配置。",
+    "providerUnavailable": "问答模型服务暂时不可用，请稍后再试。",
     "generic": "对话暂时不可用，请稍后再试。"
   },
   "unavailable": {

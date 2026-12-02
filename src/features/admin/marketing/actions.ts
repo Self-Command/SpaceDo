@@ -250,10 +250,10 @@ export async function saveRegistryOverrideAction(
         )
 
   if (!isCodeItem) {
-    if (!values.href) {
+    if (!values.sourceCode.trim() && !values.href) {
       return {
         ok: false,
-        error: "Custom registry items require an href",
+        error: "Custom registry items require component source code or an href",
       }
     }
     if (!/^[a-z0-9][a-z0-9-]*$/.test(values.name)) {

@@ -1,0 +1,1 @@
+ALTER TABLE "registry_override" ADD COLUMN "source_code" text DEFAULT '' NOT NULL;

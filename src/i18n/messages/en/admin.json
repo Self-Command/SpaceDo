@@ -112,6 +112,16 @@
     "endpoint": "API Endpoint / Base URL",
     "apiKey": "API Key",
     "model": "Model",
+    "modelHint": "Models that support tools are loaded automatically after saving an endpoint and API key. No manual model ID is needed.",
+    "modelSearch": "Search models",
+    "modelLoading": "Loading models…",
+    "modelLoaded": "{count} available models loaded",
+    "modelLoadFailed": "Could not load models: {error}",
+    "refreshModels": "Refresh models",
+    "selectModel": "Select a model",
+    "modelRequired": "Select an available model first.",
+    "apiKeyConfigured": "Configured; leave blank to keep the current key",
+    "apiKeyPlaceholder": "Enter an API key",
     "systemPrompt": "Additional system prompt",
     "limits": "Request limits",
     "limitsHint": "Control history, output, steps, and rate limits.",
@@ -633,6 +643,12 @@
     "loadingEarlier": "Loading earlier messages",
     "youSaid": "You said",
     "assistantSaid": "Assistant said"
+  },
+  "customRegistry": {
+    "code": "Component source",
+    "preview": "Live preview",
+    "characters": "{count} characters",
+    "codeHint": "Write a self-contained TSX component with a CustomPreview entry. React and common hooks are injected automatically, so imports are not required. Tailwind classes are supported. Code runs in an isolated cross-origin sandbox."
   },
   "errors": {
     "notConfigured": "The admin is not configured.",

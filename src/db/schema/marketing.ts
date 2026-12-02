@@ -115,9 +115,9 @@ export const craftItem = pgTable(
 )
 
 /**
- * Admin-managed metadata for code-backed registry items. The registry remains
- * the source of implementation code; this table controls listing metadata,
- * ordering and visibility without editing source files.
+ * Registry listings for both code-backed items (metadata overrides only) and
+ * database-backed custom components (`source_code`). Custom code is compiled
+ * and rendered only inside an isolated preview sandbox.
  */
 export const registryOverride = pgTable(
   "registry_override",
@@ -128,6 +128,8 @@ export const registryOverride = pgTable(
     locale: text("locale").notNull().default("zh"),
     title: text("title").notNull().default(""),
     description: text("description").notNull().default(""),
+    /** TSX source for database-backed custom entries; empty for code items. */
+    sourceCode: text("source_code").notNull().default(""),
     category: text("category").notNull().default(""),
     href: text("href").notNull().default(""),
     previewMediaId: uuid("preview_media_id").references(() => media.id, {

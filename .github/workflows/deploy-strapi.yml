@@ -185,41 +185,9 @@ jobs:
           release="/var/www/strapi/releases/${GITHUB_SHA}"
           ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p '${release}'"
           rsync -az --delete release/ "${DEPLOY_USER}@${DEPLOY_HOST}:${release}/"
-          ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
-            set -euo pipefail
-            previous=\$(readlink /var/www/strapi/current || true)
-            case \"\$previous\" in
-              /var/www/strapi/releases/*) ;;
-              *) previous='' ;;
-            esac
-            rm -rf '${release}/public/uploads'
-            ln -s /var/www/strapi/shared/uploads '${release}/public/uploads'
-            chown -R strapi:strapi /var/www/strapi
-            ln -sfn '${release}' /var/www/strapi/current
-            test \"\$(readlink /var/www/strapi/current)\" = '${release}'
-            ln -sfn /etc/nginx/sites-available/media.spacedo.org.conf /etc/nginx/sites-enabled/media.spacedo.org.conf
-            nginx -t
-            systemctl reload nginx
-            systemctl daemon-reload
-            systemctl enable strapi
-            systemctl restart strapi
-            for attempt in $(seq 1 60); do
-              if curl -fsS http://127.0.0.1:1337/api/media-sync/health >/dev/null; then
-                break
-              fi
-              if [ \"\$attempt\" = 60 ]; then
-                systemctl status strapi --no-pager || true
-                journalctl -u strapi -n 120 --no-pager || true
-                if [ -n \"\$previous\" ]; then
-                  ln -sfn \"\$previous\" /var/www/strapi/current
-                  systemctl restart strapi
-                fi
-                exit 1
-              fi
-              sleep 2
-            done
-            ls -1dt /var/www/strapi/releases/* | tail -n +3 | xargs -r rm -rf
-          "
+          scp deploy/strapi/publish.sh "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/strapi-publish.sh"
+          ssh "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "bash /tmp/strapi-publish.sh '${release}'"
 
       - name: Verify HTTPS
         run: |

@@ -22,6 +22,37 @@ const GENERIC_FONTS = [
   "times new roman",
 ] as const
 
+const LOCAL_FONT_VARIABLES: Record<string, string> = {
+  geist: "var(--font-geist-sans)",
+  "geist serif": "var(--font-geist-serif)",
+  "geist mono": "var(--font-paper-mono)",
+  inter: "var(--font-inter)",
+  manrope: "var(--font-manrope)",
+  "space grotesk": "var(--font-space-grotesk)",
+  "bricolage grotesque": "var(--font-bricolage)",
+  "playfair display": "var(--font-playfair)",
+  "instrument serif": "var(--font-instrument-serif)",
+  syne: "var(--font-syne)",
+  monoton: "var(--font-monoton)",
+  "jetbrains mono": "var(--font-jetbrains-mono)",
+  "space mono": "var(--font-space-mono)",
+  caveat: "var(--font-caveat)",
+  "dancing script": "var(--font-dancing-script)",
+  "great vibes": "var(--font-great-vibes)",
+  allura: "var(--font-allura)",
+  "mrs saint delafield": "var(--font-mrs-saint-delafield)",
+  "alex brush": "var(--font-alex-brush)",
+  kalam: "var(--font-kalam)",
+  "ma shan zheng": "var(--font-ma-shan-zheng)",
+}
+
+function localFontValue(value: string) {
+  const family = parseFontFamily(value)
+  return family
+    ? (LOCAL_FONT_VARIABLES[family.toLowerCase()] ?? value)
+    : value
+}
+
 export function extractFontVarsFromTheme(
   theme: RegistryItem
 ): Map<string, string> {
@@ -34,7 +65,7 @@ export function extractFontVarsFromTheme(
     for (const key of FONT_VAR_KEYS) {
       const value = source[key]
       if (typeof value === "string" && value.trim() && !result.has(key)) {
-        result.set(key, value)
+        result.set(key, localFontValue(value))
       }
     }
   }
@@ -43,55 +74,13 @@ export function extractFontVarsFromTheme(
 
 export function applyThemeFonts(
   doc: Document,
-  theme: RegistryItem,
+  _theme: RegistryItem,
   linkId: string
 ): void {
-  const families = extractFontFamilies(theme)
-
-  if (families.length > 0) {
-    const href = buildGoogleFontsUrl(families)
-    let linkEl = doc.getElementById(linkId) as HTMLLinkElement | null
-    if (!linkEl) {
-      linkEl = doc.createElement("link")
-      linkEl.id = linkId
-      linkEl.rel = "stylesheet"
-      doc.head.appendChild(linkEl)
-    }
-    linkEl.href = href
-    return
-  }
-
   const existing = doc.getElementById(linkId)
   if (existing) {
     existing.remove()
   }
-}
-
-function extractFontFamilies(theme: RegistryItem): string[] {
-  const seen = new Set<string>()
-  const families: string[] = []
-
-  const cssVars = theme.cssVars ?? {}
-  const sources = [cssVars.theme, cssVars.light, cssVars.dark]
-
-  for (const source of sources) {
-    if (!source) continue
-
-    for (const key of FONT_VAR_KEYS) {
-      const value = source[key]
-
-      if (typeof value === "string") {
-        const family = parseFontFamily(value)
-
-        if (family && !seen.has(family)) {
-          seen.add(family)
-          families.push(family)
-        }
-      }
-    }
-  }
-
-  return families
 }
 
 function parseFontFamily(value: string): string | null {
@@ -105,12 +94,4 @@ function parseFontFamily(value: string): string | null {
   if (GENERIC_FONTS.includes(name.toLowerCase())) return null
 
   return name
-}
-
-function buildGoogleFontsUrl(families: string[]): string {
-  if (families.length === 0) return ""
-  const params = families
-    .map((f) => `family=${encodeURIComponent(f)}:wght@400;500;600;700`)
-    .join("&")
-  return `https://fonts.googleapis.com/css2?${params}&display=swap`
 }
